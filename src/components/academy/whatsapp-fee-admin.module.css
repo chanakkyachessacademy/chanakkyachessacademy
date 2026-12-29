@@ -1,0 +1,56 @@
+.page {
+  padding-block: 1.75rem 3rem;
+  min-width: 0;
+}
+
+.page h1, .card h2 { margin: 0 0 .5rem; }
+.page p { line-height: 1.55; }
+.feedback:empty { display: none; }
+.error { color: var(--theme-error-650); }
+
+.setup {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem;
+  margin: 1.25rem 0 1rem;
+}
+
+.card {
+  background: var(--theme-elevation-50);
+  border: 1px solid var(--theme-elevation-200);
+  border-radius: .75rem;
+  padding: clamp(1rem, 3vw, 1.5rem);
+  min-width: 0;
+}
+
+.card label { display: grid; gap: .35rem; margin-block: .75rem; font-weight: 600; }
+.card .check { display: flex; align-items: center; gap: .55rem; }
+.card .check input { width: 1.125rem; height: 1.125rem; }
+.card fieldset { border: 1px solid var(--theme-elevation-250); border-radius: .5rem; margin: 1rem 0; }
+.card fieldset legend { padding-inline: .35rem; }
+.card input:not([type='checkbox']), .page button {
+  box-sizing: border-box;
+  min-height: 2.65rem;
+  padding: .5rem .75rem;
+  border: 1px solid var(--theme-elevation-300);
+  border-radius: .45rem;
+  background: var(--theme-input-bg);
+  color: var(--theme-text);
+  font: inherit;
+}
+.page button { background: var(--theme-elevation-150); cursor: pointer; }
+.page button[type='submit'] { background: var(--theme-elevation-800); color: var(--theme-elevation-0); }
+.page button:disabled { opacity: .55; cursor: default; }
+.page :is(input, button, summary, .history):focus-visible { outline: 2px solid var(--theme-success-500); outline-offset: 3px; }
+.actions { display: flex; flex-wrap: wrap; align-items: end; gap: .65rem; margin-block: .75rem; }
+.actions label { margin: 0; }
+.card blockquote { margin: 0 0 1rem; padding: .8rem; background: var(--theme-elevation-100); border-radius: .5rem; }
+.card summary { cursor: pointer; }
+.history { overflow-x: auto; }
+.history table { width: 100%; border-collapse: collapse; }
+.history :is(td, th) { padding: .65rem; border-bottom: 1px solid var(--theme-elevation-200); text-align: left; }
+.history small { display: block; }
+
+@media (max-width: 780px) {
+  .setup { grid-template-columns: 1fr; }
+}

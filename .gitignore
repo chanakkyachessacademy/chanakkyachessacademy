@@ -1,0 +1,36 @@
+build
+dist / media
+node_modules
+.DS_Store
+.env
+.env.*
+!.env.example
+.next
+.vercel
+
+
+public/robots.txt
+public/sitemap*.xml
+
+
+# Playwright
+node_modules/
+/test-results/
+/playwright-report/
+/blob-report/
+/playwright/.cache/
+
+# Generated demo videos and upload assets
+/marketing/client-demo-video/
+
+# Demo recordings, brand exports, and build/stray artifacts
+/channel-brand/
+/client-academy-demo/
+/client-swiss-demo/
+/client-tournament-demo/
+/marketing/
+*.tsbuildinfo
+/\[d.fen
+/b.close())
+/console.log('offline'))
+

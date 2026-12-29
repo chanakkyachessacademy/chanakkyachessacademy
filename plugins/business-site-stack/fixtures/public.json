@@ -1,0 +1,17 @@
+[
+  {
+    "id": "visit",
+    "module": "pages",
+    "title": "Find opening hours",
+    "source": "Illustrative proposal",
+    "role": "Visitor",
+    "startingState": "Published location",
+    "inputs": "Location page",
+    "action": "Open hours without signing in",
+    "expected": "Approved hours visible"
+  },
+  {
+    "id": "staff",
+    "enabled": false
+  }
+]

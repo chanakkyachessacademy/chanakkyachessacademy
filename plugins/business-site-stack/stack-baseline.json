@@ -1,0 +1,64 @@
+{
+  "engines": {
+    "node": ">=22.22.0",
+    "pnpm": "^9 || ^10"
+  },
+  "implementation": {
+    "application": "Next.js App Router",
+    "cms": "Payload CMS",
+    "database": "MongoDB Atlas or local MongoDB",
+    "deployment": "Vercel",
+    "dns": "Cloudflare",
+    "storage": "Cloudflare R2",
+    "email": "Resend",
+    "indiaPayments": "Razorpay INR",
+    "internationalPayments": "Stripe Checkout",
+    "offline": "Dexie over IndexedDB where needed",
+    "ai": "Google Gemini Flash-Lite",
+    "tests": "Playwright and Vitest",
+    "mcp": "Model Context Protocol"
+  },
+  "dependencies": {
+    "next": "16.4.6",
+    "react": "19.2.9",
+    "react-dom": "19.2.9",
+    "payload": "3.94.2",
+    "@payloadcms/next": "3.94.2",
+    "@payloadcms/db-mongodb": "3.94.2",
+    "@payloadcms/richtext-lexical": "3.94.2",
+    "@payloadcms/email-resend": "3.94.2",
+    "@payloadcms/storage-s3": "3.94.2",
+    "graphql": "16.12.0",
+    "sharp": "0.35.6",
+    "dexie": "4.4.7",
+    "razorpay": "2.9.6",
+    "stripe": "23.2.0",
+    "@stripe/stripe-js": "10.4.0",
+    "lucide-react": "0.378.0",
+    "geist": "1.5.1",
+    "class-variance-authority": "0.7.1",
+    "clsx": "2.1.1",
+    "tailwind-merge": "2.6.0"
+  },
+  "optionalCmsDependencies": {
+    "@payloadcms/live-preview-react": "3.94.2",
+    "@payloadcms/plugin-form-builder": "3.94.2",
+    "@payloadcms/plugin-nested-docs": "3.94.2",
+    "@payloadcms/plugin-redirects": "3.94.2",
+    "@payloadcms/plugin-search": "3.94.2",
+    "@payloadcms/plugin-seo": "3.94.2",
+    "next-sitemap": "4.2.3"
+  },
+  "devDependencies": {
+    "typescript": "5.7.3",
+    "tailwindcss": "3.4.19",
+    "autoprefixer": "10.4.23",
+    "postcss": "8.5.23",
+    "@playwright/test": "1.56.1",
+    "playwright": "1.56.1",
+    "vitest": "3.2.3",
+    "tsx": "4.23.15",
+    "eslint": "9.39.2",
+    "eslint-config-next": "16.4.6"
+  }
+}

@@ -1,0 +1,26 @@
+# Chess academy feature plan
+
+The site already supports training batches, courses, recorded lessons, homework and coach feedback, attendance, one-on-one booking, checkout, daily puzzles, leaderboards, friend matches, and Stockfish replay. The work below adds the missing workflows through the existing academy website and design system.
+
+| Feature | Implemented in this update | Follow-up |
+| --- | --- | --- |
+| Computer practice | Use **Play → Play against Stockfish** for 20 levels, both colors, promotions, and analysis of completed games. The practice board also offers human-style play and the separately configured Maia engine. | Install the Maia engine and network on the host. |
+| External game review | Use **Games → Review Chess.com or Lichess games** to save public usernames, sync games into a private archive, and analyze completed games in Stockfish. | Schedule academy maintenance for background imports. |
+| Quizzes | Author and publish a batch quiz in **Admin → Quizzes**. Students use **Dashboard → Academy quizzes** to submit once and view their score. | Add coach-level authoring and class score summaries if needed. |
+| Live classrooms | Set the batch, assigned coach, start time, optional HTTPS meeting link, and active status in **Admin → Classrooms**. Coaches share board positions and arrows and can start embedded video for enrolled students. | Configure the JWT-enabled Jitsi host and test calls in the target environment. |
+| Tournament operations | Enable free or paid sign-up. Set the pairing format in Payload, then preview and publish Swiss, FIDE Dutch, round-robin, or knockout rounds through **Coach → Tournaments**. The public tournament page displays results and standings. | Configure the native pairing engine and Stripe for the corresponding tournament options. |
+| Simultaneous exhibitions | Coaches can host 2–8 boards from **Play → Host a simultaneous exhibition**. Individual boards use private seat links, authenticated moves, and independent optional clocks. Players can reopen their assigned board. | Add spectator views and tournament-style adjudication if required. |
+| Guardian and branch operations | Link guardians for monthly progress reports. Assign managers to branches and use **Coach → Schedule** for the timetable. Set monthly fee schedules, review dues, and pay outstanding fees in **Dashboard → Academy fees**. | Configure maintenance and Stripe in the target environment. |
+| Branding | Set the academy name, logo, and colors in Payload. Select a verified custom hostname for canonical metadata. | Provision the domain and TLS with the hosting provider. |
+
+Run type generation for Payload schema changes, refresh the admin import map when adding or changing components, and run the TypeScript and relevant integration checks. Verify each new workflow from its normal entry point before release.
+
+## Extended workflows
+
+- **Computer practice** now includes a browser-based human-style opponent that samples legal moves using opening development, tactical risk, and the selected level. Signed-in students can also play the human-trained [Maia network](https://github.com/CSSLab/maia-chess) when the separately installed Lc0 binary and network are configured using `MAIA_ENGINE_BINARY` and `MAIA_NETWORK_FILE`.
+- **External games** are kept in private archives of up to 100 completed games per saved provider. Maintenance imports due profiles in bounded batches and backs off on provider errors.
+- **Classroom video** uses room-specific, short-lived tokens for a JWT-enabled Jitsi installation. Configure `CLASSROOM_VIDEO_ORIGIN`, `CLASSROOM_VIDEO_APP_ID`, and `CLASSROOM_VIDEO_SECRET`. Enable the token-based moderation policy on the video server before enabling the feature.
+- **Tournament operations** supports FIDE Dutch pairing through the independently installed [BBP Pairings 6 engine](https://github.com/BieremaBoyzProgramming/bbpPairings/releases/tag/v6.0.0). Set `FIDE_PAIRINGS_BINARY` to its absolute path. This supports a fixed roster, standard game results, and pairing-allocated byes. Arbiter adjustments for late entries, withdrawals, forfeits and official report submission remain external.
+- **Paid entries and fees** use Stripe Checkout for card payments. Configure the Stripe key and webhook secret and enable completed and expired checkout events at `/api/webhooks/stripe`. Paid tournament seats are held until Stripe verifies payment or expiry. Checkouts waiting for provider confirmation block tournament pairing publication.
+- **Academy administration** grants individual accounts schedule editing for assigned branches. Batch and booking checks reject overlapping managed times. The daily maintenance run creates current-month fee records, in-app fee and renewal reminders, and previous-month guardian reports. Configure `CRON_SECRET`. On other hosts, schedule an authenticated GET for `/api/academy/maintenance`; admins can trigger the same work through a same-origin POST.
+- **Branding** is managed in **Admin → Academy Branding**. It controls academy logos and names in the navigation, portal heading, receipt subjects, and accent colors. Hosting and TLS must already be provisioned before adding a hostname to `ACADEMY_VERIFIED_HOSTS`. The CMS can select that hostname for canonical metadata.

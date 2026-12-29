@@ -1,0 +1,17 @@
+[
+  {
+    "id": "sale",
+    "module": "checkout",
+    "title": "Settle invoice",
+    "source": "Illustrative proposal",
+    "role": "Cashier",
+    "startingState": "Open invoice",
+    "inputs": "1000 minor units",
+    "action": "Record cash payment",
+    "expected": "One paid invoice",
+    "recovery": {
+      "action": "Race manual settlement with online confirmation",
+      "expected": "One fulfillment and reconciliation for any excess capture"
+    }
+  }
+]

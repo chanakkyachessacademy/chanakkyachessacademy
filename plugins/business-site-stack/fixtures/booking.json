@@ -1,0 +1,17 @@
+[
+  {
+    "id": "reserve",
+    "module": "appointments",
+    "title": "Reserve a slot",
+    "source": "Illustrative proposal",
+    "role": "Customer",
+    "startingState": "One free slot",
+    "inputs": "Preferred time",
+    "action": "Confirm booking",
+    "expected": "One confirmed reservation",
+    "recovery": {
+      "action": "Submit two simultaneous reservations for the slot",
+      "expected": "One reservation succeeds and the other receives a conflict"
+    }
+  }
+]

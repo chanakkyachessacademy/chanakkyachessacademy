@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <defs>
+    <!-- 3D Gold Gradient for King Body -->
+    <linearGradient id="gold3d" x1="20%" y1="0%" x2="80%" y2="100%">
+      <stop offset="0%" stop-color="#fff8d6" />
+      <stop offset="25%" stop-color="#f59e0b" />
+      <stop offset="50%" stop-color="#d97706" />
+      <stop offset="75%" stop-color="#92400e" />
+      <stop offset="100%" stop-color="#451a03" />
+    </linearGradient>
+    <linearGradient id="specularGlow" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.8" />
+      <stop offset="50%" stop-color="#ffffff" stop-opacity="0.1" />
+      <stop offset="100%" stop-color="#000000" stop-opacity="0.5" />
+    </linearGradient>
+    <radialGradient id="royalGlow" cx="50%" cy="40%" r="50%">
+      <stop offset="0%" stop-color="#fbbf24" stop-opacity="0.6" />
+      <stop offset="60%" stop-color="#d97706" stop-opacity="0.2" />
+      <stop offset="100%" stop-color="#000000" stop-opacity="0" />
+    </radialGradient>
+    <filter id="dropShadow" x="-20%" y="-20%" width="150%" height="150%">
+      <feDropShadow dx="0" dy="18" stdDeviation="16" flood-color="#000000" flood-opacity="0.6" />
+    </filter>
+  </defs>
+
+  <!-- Ambient Shadow Base -->
+  <ellipse cx="256" cy="460" rx="140" ry="24" fill="#000000" opacity="0.45" filter="blur(10px)" />
+
+  <g filter="url(#dropShadow)">
+    <!-- Base Plinth -->
+    <path d="M140 440 C140 420 180 415 256 415 C332 415 372 420 372 440 C372 455 332 462 256 462 C180 462 140 455 140 440 Z" fill="url(#gold3d)" />
+    <path d="M155 422 C165 408 200 400 256 400 C312 400 347 408 357 422 C345 427 305 432 256 432 C207 432 167 427 155 422 Z" fill="#fde68a" opacity="0.8" />
+
+    <!-- Lower Ring Base -->
+    <path d="M170 402 C170 388 200 382 256 382 C312 382 342 388 342 402 L332 418 C305 422 280 424 256 424 C232 424 207 422 180 418 Z" fill="url(#gold3d)" />
+
+    <!-- Stem Column with 3D curves -->
+    <path d="M195 385 C190 320 205 280 215 230 C220 205 225 185 220 170 C235 168 277 168 292 170 C287 185 292 205 297 230 C307 280 322 320 317 385 Z" fill="url(#gold3d)" />
+
+    <!-- Left Specular Light Ribbon on Stem -->
+    <path d="M208 380 C204 325 216 285 226 235 C230 212 233 192 230 174 C237 173 245 173 250 174 C246 195 240 220 234 250 C226 295 220 340 224 380 Z" fill="#ffffff" opacity="0.45" />
+
+    <!-- Middle Collar Ring -->
+    <ellipse cx="256" cy="170" rx="55" ry="14" fill="url(#gold3d)" />
+    <ellipse cx="256" cy="168" rx="50" ry="11" fill="#fffbeb" opacity="0.7" />
+
+    <!-- King's Crown Cupola -->
+    <path d="M200 168 C195 120 220 100 256 95 C292 100 317 120 312 168 C290 174 270 176 256 176 C242 176 222 174 200 168 Z" fill="url(#gold3d)" />
+    
+    <!-- Crown Petals / Jewels -->
+    <circle cx="215" cy="115" r="9" fill="#fde68a" />
+    <circle cx="256" cy="98" r="11" fill="#fffbeb" />
+    <circle cx="297" cy="115" r="9" fill="#fde68a" />
+
+    <!-- Cross Base -->
+    <rect x="246" y="70" width="20" height="30" rx="3" fill="url(#gold3d)" />
+
+    <!-- Sovereign Cross Finial -->
+    <path d="M251 40 L261 40 L261 52 L275 52 L275 62 L261 62 L261 80 L251 80 L251 62 L237 62 L237 52 L251 52 Z" fill="#ffffff" filter="drop-shadow(0 2px 4px rgba(0,0,0,0.4))" />
+    <path d="M253 42 L259 42 L259 54 L273 54 L273 60 L259 60 L259 78 L253 78 L253 60 L239 60 L239 54 L253 54 Z" fill="url(#gold3d)" />
+  </g>
+</svg>

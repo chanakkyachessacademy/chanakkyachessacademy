@@ -1,0 +1,56 @@
+[
+  {
+    "id": "public-home",
+    "role": "guest",
+    "action": "Navigate to the homepage and use the primary navigation.",
+    "expected": "The expected business identity and destination render."
+  },
+  {
+    "id": "cms-publish",
+    "role": "admin",
+    "action": "Publish a disposable page in QA and open it in a guest context.",
+    "expected": "The guest sees the newly published content."
+  },
+  {
+    "id": "offline-draft",
+    "role": "member",
+    "action": "Edit an enabled draft offline, reload, then reconnect.",
+    "expected": "The edit survives reload and is applied once on the server."
+  },
+  {
+    "id": "live-ai",
+    "role": "guest",
+    "action": "Send a synthetic question with a known correct answer.",
+    "expected": "The answer matches the business source and evidence identifies the provider or fallback."
+  },
+  {
+    "id": "r2-media",
+    "role": "admin",
+    "action": "Upload and publish a disposable public image in QA, then open it after restarting or redeploying QA.",
+    "expected": "The published page loads the expected media from persistent R2 storage."
+  },
+  {
+    "id": "resend-email",
+    "role": "admin",
+    "action": "Trigger a transactional email to a QA inbox or local mail sink.",
+    "expected": "The intended test inbox receives one message with the verified sender, expected subject and correct content. Record live delivery or local capture."
+  },
+  {
+    "id": "razorpay-india",
+    "role": "member",
+    "action": "Start an eligible India purchase, pay in Razorpay test mode and redeliver the event.",
+    "expected": "The captured INR amount matches the server order. The buyer gets one payment, entitlement and receipt."
+  },
+  {
+    "id": "stripe-international",
+    "role": "member",
+    "action": "Pay an international order in Stripe test Checkout and redeliver the verified fulfillment event.",
+    "expected": "The Stripe amount and currency match the order, and the buyer gets one payment, entitlement and receipt."
+  },
+  {
+    "id": "payment-cancel",
+    "role": "member",
+    "action": "Cancel each checkout with a separate disposable buyer and revisit the account.",
+    "expected": "Cancellation feedback is visible and the buyer has no paid entitlement or receipt."
+  }
+]

@@ -1,0 +1,29 @@
+[
+  {
+    "id": "attendance",
+    "module": "teaching",
+    "title": "Record attendance",
+    "source": "Illustrative proposal",
+    "role": "Instructor",
+    "startingState": "Assigned cohort with one learner",
+    "inputs": "Today’s session",
+    "action": "Sign in from the session link and mark present",
+    "expected": "Return to the assigned session and persist one attendance record",
+    "denial": {
+      "role": "Unassigned instructor",
+      "action": "Open the same link and attempt an update",
+      "expected": "Access denied and attendance unchanged"
+    }
+  },
+  {
+    "id": "progress",
+    "module": "family",
+    "title": "Read attendance",
+    "source": "Illustrative proposal",
+    "role": "Guardian",
+    "startingState": "Linked learner marked present",
+    "inputs": "Learner profile",
+    "action": "Open attendance history",
+    "expected": "Only linked learner attendance appears"
+  }
+]

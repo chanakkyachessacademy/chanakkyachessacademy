@@ -1,0 +1,4 @@
+interface:
+  display_name: "Website YouTube Client Demo"
+  short_description: "Produce narrated long-form website demos"
+  default_prompt: "Use $website-youtube-client-demo to seed realistic demo data and create a narrated client walkthrough of my website with English and Tamil captions and YouTube chapters. Start every video on the real homepage and explain each click through the result in one smooth take without cuts or joins. Pass all seven recording checks, including two rehearsals. Match Indian English narration and both English and Tamil subtitles to the tested workflow. For authorized Viyaga uploads, resume by video ID, check both subtitle tracks and automatically create, upload and verify the branded video thumbnail."

@@ -1,0 +1,240 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+html {
+  overflow-x: clip;
+}
+
+.academy-room {
+  --primary: 173 87% 24%;
+  --primary-foreground: 0 0% 100%;
+  --ring: var(--primary);
+}
+[data-theme='dark'] .academy-room {
+  --primary: 166 69% 64%;
+  --primary-foreground: 211 54% 11%;
+}
+
+@layer base {
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    font-size: unset;
+    font-weight: unset;
+  }
+
+  :root,
+  [data-theme='dark'] {
+    /* Pure Dark Theme Base (Obsidian & Deep Charcoal) */
+    --background: 240 10% 9%;
+    --foreground: 0 0% 98%;
+
+    --card: 240 8% 13%;
+    --card-foreground: 0 0% 98%;
+
+    --popover: 240 8% 13%;
+    --popover-foreground: 0 0% 98%;
+
+    /* Brand Accent Colors (Configurable via academy.config.ts) */
+    --primary: 43 96% 56%;
+    --primary-foreground: 35 45% 12%;
+
+    /* Neutrals */
+    --secondary: 240 6% 17%;
+    --secondary-foreground: 0 0% 98%;
+
+    --muted: 240 6% 17%;
+    --muted-foreground: 240 5% 65%;
+
+    --accent: 240 6% 17%;
+    --accent-foreground: 0 0% 98%;
+
+    /* Status */
+    --destructive: 0 70% 45%;
+    --destructive-foreground: 0 0% 98%;
+
+    /* UI */
+    --border: 240 6% 20%;
+    --input: 240 6% 22%;
+    --ring: 43 96% 56%;
+
+    --radius: 0.75rem;
+
+    --theme-hue-rotate: 0deg;
+
+    --success: 150 55% 45%;
+    --warning: 38 85% 55%;
+    --error: 0 70% 52%;
+  }
+
+  [data-theme='light'] {
+    /* Refined Light Theme Base (Clean Studio White & Rich Slate) */
+    --background: 240 10% 98%;
+    --foreground: 240 10% 12%;
+
+    --card: 0 0% 100%;
+    --card-foreground: 240 10% 12%;
+
+    --popover: 0 0% 100%;
+    --popover-foreground: 240 10% 12%;
+
+    /* Brand Accent Colors (High-contrast rich gold/amber for light theme) */
+    --primary: 38 92% 40%;
+    --primary-foreground: 0 0% 100%;
+
+    /* Neutrals */
+    --secondary: 240 5% 95%;
+    --secondary-foreground: 240 10% 15%;
+
+    --muted: 240 5% 95%;
+    --muted-foreground: 240 5% 38%;
+
+    --accent: 240 5% 93%;
+    --accent-foreground: 240 10% 15%;
+
+    /* Status */
+    --destructive: 0 75% 55%;
+    --destructive-foreground: 0 0% 100%;
+
+    /* UI */
+    --border: 240 6% 84%;
+    --input: 240 6% 84%;
+    --ring: 38 92% 40%;
+
+    --radius: 0.75rem;
+
+    --theme-hue-rotate: 0deg;
+
+    --success: 150 60% 35%;
+    --warning: 38 85% 42%;
+    --error: 0 75% 48%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground min-h-[100vh] flex flex-col transition-colors duration-200 antialiased;
+  }
+}
+
+html[data-theme='dark'] {
+  color-scheme: dark;
+}
+
+html[data-theme='light'] {
+  color-scheme: light;
+}
+
+@layer utilities {
+  .text-gradient-gold,
+  .text-gradient-brand {
+    background: linear-gradient(135deg, hsl(var(--primary)) 0%, hsl(var(--primary) / 0.88) 50%, hsl(var(--primary) / 0.75) 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+
+  .brand-glow {
+    box-shadow: 0 0 35px -8px hsl(var(--primary) / 0.35);
+  }
+
+  .brand-glow-subtle {
+    box-shadow: 0 0 20px -5px hsl(var(--primary) / 0.18);
+  }
+
+  .theme-piece-filter {
+    filter: hue-rotate(var(--theme-hue-rotate, 0deg)) drop-shadow(0 20px 35px hsl(var(--primary) / 0.35));
+    transition: filter 0.3s ease;
+  }
+
+  .glass-card {
+    background: hsla(var(--card) / 0.8);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border: 1px solid hsla(var(--border) / 0.85);
+  }
+
+  .card-premium {
+    background: hsl(var(--card));
+    border: 1px solid hsl(var(--border));
+    box-shadow: 0 4px 20px -2px rgba(0, 0, 0, 0.05);
+    transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  .card-premium:hover {
+    border-color: hsla(var(--primary) / 0.45);
+    box-shadow: 0 12px 30px -8px rgba(0, 0, 0, 0.1), 0 0 15px -3px hsla(var(--primary) / 0.15);
+    transform: translateY(-2px);
+  }
+
+  /* Shimmer Wave Animation for Skeletons */
+  @keyframes skeleton-shimmer {
+    0% {
+      transform: translateX(-100%);
+    }
+    100% {
+      transform: translateX(100%);
+    }
+  }
+
+  .shimmer-wave {
+    position: relative;
+    overflow: hidden;
+  }
+
+  .shimmer-wave::after {
+    position: absolute;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    left: 0;
+    transform: translateX(-100%);
+    background: linear-gradient(
+      90deg,
+      rgba(255, 255, 255, 0) 0%,
+      rgba(255, 255, 255, 0.08) 20%,
+      rgba(255, 255, 255, 0.16) 50%,
+      rgba(255, 255, 255, 0.08) 80%,
+      rgba(255, 255, 255, 0) 100%
+    );
+    animation: skeleton-shimmer 2s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+    content: '';
+  }
+
+  [data-theme='light'] .shimmer-wave::after {
+    background: linear-gradient(
+      90deg,
+      rgba(0, 0, 0, 0) 0%,
+      rgba(0, 0, 0, 0.03) 20%,
+      rgba(0, 0, 0, 0.08) 50%,
+      rgba(0, 0, 0, 0.03) 80%,
+      rgba(0, 0, 0, 0) 100%
+    );
+  }
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: hsl(var(--background));
+}
+
+::-webkit-scrollbar-thumb {
+  background: hsl(var(--muted));
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: hsl(var(--muted-foreground) / 0.5);
+}

@@ -1,0 +1,20 @@
+{
+  "name": "business-website-tools",
+  "interface": {
+    "displayName": "Business Website Tools"
+  },
+  "plugins": [
+    {
+      "name": "business-site-stack",
+      "source": {
+        "source": "local",
+        "path": "./plugins/business-site-stack"
+      },
+      "policy": {
+        "authentication": "ON_INSTALL",
+        "installation": "AVAILABLE"
+      },
+      "category": "Productivity"
+    }
+  ]
+}

@@ -1,0 +1,131 @@
+/* Payload CMS Admin Theme — Matched to Website (Obsidian & Gold/Amber) */
+
+html[data-theme='light'] {
+  --theme-bg: #f9f9fb;
+  --theme-elevation-0: #ffffff;
+  --theme-elevation-50: #f4f4f6;
+  --theme-elevation-100: #ececf0;
+  --theme-elevation-150: #e2e2e8;
+  --theme-elevation-200: #d4d4dc;
+  --theme-text: #1c1c21;
+  --theme-border-color: #d4d4d8;
+
+  .nav,
+  aside.nav,
+  .template-default__nav,
+  .nav__wrap {
+    background-color: #ffffff !important;
+    border-right: 1px solid #e4e4e7 !important;
+  }
+
+  .nav__link:hover {
+    background-color: #f4f4f5;
+  }
+
+  .nav__link--active,
+  .nav__link[aria-current='page'] {
+    background-color: rgba(194, 120, 3, 0.12);
+    color: #92400e;
+    font-weight: 600;
+  }
+
+  .btn--style-primary {
+    background-color: #c27803;
+    color: #ffffff;
+
+    &:hover {
+      background-color: #a16207;
+    }
+  }
+}
+
+html[data-theme='dark'] {
+  --theme-bg: #151519;
+  --theme-elevation-0: #151519;
+  --theme-elevation-50: #1b1b20;
+  --theme-elevation-100: #1f1f24;
+  --theme-elevation-150: #27272d;
+  --theme-elevation-200: #303036;
+  --theme-text: #fafafa;
+  --theme-border-color: #303036;
+
+  .nav,
+  aside.nav,
+  .template-default__nav,
+  .nav__wrap {
+    background-color: #151519 !important;
+    border-right: 1px solid #27272a !important;
+  }
+
+  .nav__link:hover {
+    background-color: rgba(255, 255, 255, 0.06);
+  }
+
+  .nav__link--active,
+  .nav__link[aria-current='page'] {
+    background-color: rgba(251, 191, 36, 0.15);
+    color: #fbbf24;
+    font-weight: 600;
+  }
+
+  .btn--style-primary {
+    background-color: #fbbf24;
+    color: #2d2111;
+    font-weight: 600;
+
+    &:hover {
+      background-color: #f59e0b;
+    }
+  }
+}
+
+/* Keep wide collection tables scrollable within the Admin content area. */
+.template-default .table {
+  display: block;
+  min-inline-size: 0;
+  max-inline-size: 100%;
+  overflow-x: auto;
+}
+
+.template-default :where(a[href], button, input, select, textarea, summary, [tabindex]):focus-visible {
+  outline: 2px solid var(--theme-text);
+  outline-offset: 2px;
+}
+
+/* Dashboard Cards & Surfaces */
+.card {
+  border-radius: 0.75rem;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+/* Sidebar Group & Link UI/UX Polish */
+.nav__scroll {
+  padding-bottom: 1.5rem;
+  scrollbar-width: thin;
+}
+
+.nav-group {
+  margin-bottom: 0.75rem;
+}
+
+.nav-group__toggle {
+  padding: 0.45rem 0.75rem;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  opacity: 0.75;
+  transition: opacity 0.15s ease;
+
+  &:hover {
+    opacity: 1;
+  }
+}
+
+.nav__link {
+  border-radius: 6px;
+  padding: 0.4rem 0.75rem;
+  margin: 1px 0;
+  font-size: 0.875rem;
+  transition: background-color 0.15s ease, color 0.15s ease;
+}

@@ -1,0 +1,642 @@
+.mg {
+  --ink: #162c41;
+  --sub: #53677a;
+  --paper: white;
+  --wash: #f3f6fa;
+  --rule: #dfe7ed;
+  --mg-accent: #087569;
+  --primary: 173 87% 24%;
+  --primary-foreground: 0 0% 100%;
+  --accent: 168 48% 93%;
+  --accent-foreground: 173 87% 20%;
+  --ring: var(--primary);
+  accent-color: var(--mg-accent);
+  background: var(--wash);
+  color: var(--ink);
+  min-height: 100dvh;
+  display: grid;
+  grid-template-columns: 245px minmax(0, 1fr);
+  font-size: 15px;
+}
+.dark .mg,
+[data-theme='dark'] .mg {
+  --paper: #18293b;
+  --wash: #0b1725;
+  --ink: #edf6ff;
+  --rule: #304457;
+  --sub: #b6c7da;
+  --mg-accent: #64e3c5;
+  --primary: 166 69% 64%;
+  --primary-foreground: 211 54% 11%;
+  --accent: 194 43% 21%;
+  --accent-foreground: 166 69% 76%;
+}
+.mg aside:where(:not(.management-tool *)) {
+  background: #102439;
+  color: #e1ecf7;
+  padding: 18px 14px;
+  position: sticky;
+  top: 0;
+  height: 100dvh;
+  overflow: auto;
+}
+.mg header:where(:not(.management-tool *)),
+.mg aside:where(:not(.management-tool *)) a,
+.mg form:where(:not(.management-tool *)),
+.mg .line,
+.mg footer:where(:not(.management-tool *)),
+.mg .bar {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+.mg aside:where(:not(.management-tool *)) header {
+  padding: 4px 8px 32px;
+}
+.mg .crest {
+  color: #75e5c6;
+  font-size: 32px;
+}
+.mg header:where(:not(.management-tool *)) strong,
+.mg .line > div,
+.mg .search input {
+  flex: 1;
+}
+.mg aside:where(:not(.management-tool *)) a {
+  padding: 13px;
+  border-radius: 10px;
+  margin-bottom: 5px;
+}
+.mg aside:where(:not(.management-tool *)) a:hover,
+.mg aside:where(:not(.management-tool *)) [aria-current] {
+  background: #22475a;
+  color: #95ffdf;
+}
+.mg main:where(:not(.management-tool *)) > header {
+  padding: 16px 4%;
+  background: var(--paper);
+  border-bottom: 1px solid var(--rule);
+}
+.mg section:where(:not(.management-tool *)) {
+  max-width: 1350px;
+  margin: auto;
+  padding: 32px 4%;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 16px;
+  overflow-wrap: anywhere;
+}
+.mg h1:where(:not(.management-tool *)) {
+  font-size: clamp(26px, 3vw, 36px);
+  font-weight: 700;
+  letter-spacing: -0.04em;
+}
+.mg h2:where(:not(.management-tool *)) {
+  font-size: 18px;
+  font-weight: 650;
+  margin: 4px 0 12px;
+}
+.mg p:where(:not(.management-tool *)),
+.mg footer:where(:not(.management-tool *)) {
+  color: var(--sub);
+  font-size: 14px;
+  margin: 6px 0;
+}
+.mg article:where(:not(.management-tool *)),
+.mg details:where(:not(.management-tool *)),
+.mg .metrics > a {
+  background: var(--paper);
+  border: 1px solid var(--rule);
+  padding: 20px;
+  border-radius: 16px;
+  box-shadow: 0 4px 12px #10243904;
+}
+.mg .metrics,
+.mg .gridmg,
+.mg .tools {
+  display: grid;
+  gap: 16px;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+.mg .metrics {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+.mg .fee-totals > div {
+  border: 1px solid var(--rule);
+  background: var(--paper);
+  border-radius: 14px;
+  padding: 14px;
+  overflow-wrap: anywhere;
+}
+.mg .fee-totals dt {
+  font-size: 13px;
+  color: var(--sub);
+}
+.mg .fee-totals dd {
+  font-size: clamp(16px, 1.6vw, 24px);
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+.mg .fee-totals > div:nth-child(2) dd {
+  color: var(--mg-accent);
+}
+.mg section:where(:not(.management-tool *)) a,
+.mg summary:where(:not(.management-tool *)) {
+  color: var(--mg-accent);
+  font-weight: 600;
+  cursor: pointer;
+}
+.mg section:where(:not(.management-tool *)) a:hover {
+  text-decoration: underline;
+}
+.mg .metrics > a:first-child {
+  background: #09695f;
+  color: white;
+}
+.mg .metrics b {
+  display: block;
+  font-size: 32px;
+  margin-top: 14px;
+}
+.mg .bar {
+  margin: 14px 0;
+  text-transform: capitalize;
+}
+.mg .bar span {
+  width: 110px;
+}
+.mg meter:where(:not(.management-tool *)) {
+  display: block;
+  width: 100%;
+  height: 16px;
+  flex: 1;
+  min-width: 30px;
+}
+.mg meter:where(:not(.management-tool *))::-webkit-meter-optimum-value {
+  background: #16ab90;
+}
+.mg input:where(:not(.management-tool *)),
+.mg select:where(:not(.management-tool *)),
+.mg .act,
+.mg small:where(:not(.management-tool *)) {
+  border: 1px solid var(--rule);
+  border-radius: 9px;
+  background: var(--paper);
+  padding: 10px;
+  min-width: 0;
+  max-width: 100%;
+}
+.mg .act {
+  background: #08685f;
+  color: white;
+  padding: 10px 15px;
+  cursor: pointer;
+}
+.mg .act:hover {
+  background: #09564d;
+}
+.mg small:where(:not(.management-tool *)) {
+  background: var(--wash);
+  color: var(--mg-accent);
+  text-transform: capitalize;
+  padding: 5px 10px;
+}
+.mg form:where(:not(.management-tool *)),
+.mg .line,
+.mg footer:where(:not(.management-tool *)) {
+  flex-wrap: wrap;
+}
+.mg label:where(:not(.management-tool *)) {
+  display: grid;
+  gap: 5px;
+}
+.mg details:where(:not(.management-tool *)) form {
+  align-items: end;
+  margin-top: 12px;
+}
+.mg :focus-visible {
+  outline: 3px solid #389be8;
+  outline-offset: 3px;
+}
+.mg .mobile {
+  display: none;
+}
+@media (min-width: 901px) {
+  .mg.compact {
+    grid-template-columns: 78px minmax(0, 1fr);
+  }
+  .mg.compact aside:where(:not(.management-tool *)) :is(span, strong) {
+    display: none;
+  }
+}
+@media (max-width: 1100px) {
+  .mg .metrics {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (max-width: 900px) {
+  .mg {
+    display: block;
+  }
+  .mg aside:where(:not(.management-tool *)),
+  .mg aside:where(:not(.management-tool *)) button {
+    display: none;
+  }
+  .mg.expanded aside:where(:not(.management-tool *)) {
+    display: block;
+    position: fixed;
+    top: 70px;
+    z-index: 10;
+    height: calc(100dvh - 70px);
+    width: min(300px, 100%);
+  }
+  .mg .mobile {
+    display: block;
+  }
+  .mg main:where(:not(.management-tool *)) > header {
+    position: sticky;
+    top: 0;
+    z-index: 11;
+    height: 70px;
+  }
+}
+@media (max-width: 650px) {
+  .mg .gridmg {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .mg header:where(:not(.management-tool *)) {
+    gap: 7px;
+    font-size: 13px;
+  }
+  .mg .line > div,
+  .mg .search input {
+    flex-basis: 100%;
+  }
+  .mg .metrics > a {
+    padding: 14px;
+    font-size: 13px;
+  }
+  .mg section:where(:not(.management-tool *)) {
+    padding-top: 18px;
+  }
+  .mg .line {
+    gap: 9px;
+  }
+}
+
+.mg main:where(:not(.management-tool *)) > header button {
+  color: var(--ink);
+}
+.mg main:where(:not(.management-tool *)) > header button:hover {
+  background: var(--wash);
+}
+.mg .tools a {
+  font-size: 14px;
+}
+
+.mg .management-tool {
+  min-width: 0;
+  padding: clamp(12px, 3vw, 40px);
+  overflow-wrap: anywhere;
+}
+.mg .management-tool h1 {
+  font-size: clamp(1.5rem, 3vw, 2rem);
+  font-weight: 700;
+}
+.mg .management-tool h2 {
+  font-weight: 650;
+}
+.mg > aside nav a {
+  padding: 10px 12px;
+  margin-bottom: 2px;
+}
+.mg .roster-editor form {
+  align-items: end;
+}
+.mg .roster-editor label {
+  min-width: 0;
+  flex: 1 1 210px;
+}
+.mg .roster-editor .days {
+  display: flex;
+  flex-wrap: wrap;
+  width: 100%;
+  gap: 12px;
+}
+.mg .roster-editor .days label {
+  display: flex;
+  align-items: center;
+  flex: 0 0 auto;
+  text-transform: capitalize;
+}
+.mg .management-tool {
+  --theme-bg: var(--paper);
+  --theme-input-bg: var(--paper);
+  --theme-text: var(--ink);
+  --theme-elevation-0: var(--paper);
+  --theme-elevation-50: var(--paper);
+  --theme-elevation-100: color-mix(in srgb, var(--mg-accent) 10%, var(--paper));
+  --theme-elevation-150: var(--wash);
+  --theme-elevation-200: var(--rule);
+  --theme-elevation-250: var(--rule);
+  --theme-elevation-300: var(--rule);
+  --theme-elevation-350: var(--sub);
+  --theme-elevation-700: var(--sub);
+  --theme-elevation-800: var(--ink);
+  --theme-success-500: var(--mg-accent);
+  --theme-success-750: var(--mg-accent);
+  --theme-error-650: color-mix(in srgb, #ee4343 70%, var(--ink));
+  --theme-error-750: var(--theme-error-650);
+}
+.mg section:has(.roster-editor form[aria-busy='true']) .roster-editor form {
+  pointer-events: none;
+  opacity: 0.65;
+}
+.mg .roster-editor form:has(.days) > label {
+  flex-basis: max(160px, 29%);
+}
+.mg .roster-editor form:has(.days) > label:has(input[type='time']) {
+  flex-basis: 45%;
+}
+.mg article:where(:not(.management-tool *)) > .line + .line {
+  margin-top: 14px;
+  padding-top: 14px;
+  border-top: 1px solid var(--rule);
+}
+
+/* Management navigation */
+.mg > main,
+.mg .gridmg > *,
+.mg .line > div {
+  min-width: 0;
+}
+.mg > aside {
+  scrollbar-width: thin;
+  scrollbar-color: #446079 transparent;
+  font-size: 14px;
+}
+.mg > aside header {
+  padding: 0 8px 16px;
+  line-height: 1.3;
+}
+.mg > aside svg {
+  flex-shrink: 0;
+}
+.mg > aside button,
+.mg > main > header button {
+  cursor: pointer;
+}
+.mg > aside .crest {
+  background: #94efcf;
+  color: #102439;
+  border-radius: 11px;
+  width: 38px;
+  text-align: center;
+  flex-shrink: 0;
+}
+.mg .mg-group {
+  display: block;
+  margin: 19px 12px 6px;
+  font-size: 11px;
+  text-transform: uppercase;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  color: #99b2c8;
+}
+.mg > aside nav a {
+  gap: 11px;
+  padding: 10px;
+  line-height: 1.35;
+}
+.mg > aside nav a[aria-current] {
+  background: #174d50;
+  color: #aeffe4;
+  box-shadow: inset 3px 0 #64e3c5;
+  font-weight: 650;
+}
+.mg .mg-find {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  border: 1px solid #41566b;
+  background: #1b334a;
+  border-radius: 10px;
+  padding: 0 10px;
+}
+.mg .mg-find input {
+  background: transparent;
+  border: 0;
+  padding: 10px 0;
+  width: 100%;
+  color: white;
+  color-scheme: dark;
+}
+.mg .mg-find input::placeholder {
+  color: #b8cbdc;
+}
+.mg .mg-parent {
+  font-weight: 450;
+  color: var(--sub);
+}
+.mg .mg-shade {
+  display: none;
+}
+@media (min-width: 901px) {
+  .mg.compact .mg-find {
+    display: none;
+  }
+  .mg.compact > aside a,
+  .mg.compact > aside header {
+    justify-content: center;
+  }
+  .mg.compact nav > div + div {
+    border-top: 1px solid #395065;
+    padding-top: 8px;
+    margin-top: 8px;
+  }
+}
+@media (max-width: 900px) {
+  .mg .mg-parent {
+    display: none;
+  }
+  .mg .mg-shade {
+    display: block;
+    position: fixed;
+    inset: 70px 0 0;
+    background: #06172980;
+    z-index: 9;
+  }
+  .mg.expanded > aside {
+    overscroll-behavior: contain;
+  }
+  .mg > main > header strong {
+    line-height: 1.2;
+  }
+  .mg button.mobile {
+    padding: 8px;
+  }
+}
+
+/* Overview and record screens */
+.mg .mg-stat {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  font-size: 14px;
+  line-height: 1.25;
+}
+.mg .mg-stat svg {
+  flex-shrink: 0;
+}
+.mg .mg-stat svg:last-child {
+  margin-left: auto;
+}
+.mg .metrics > a:first-child {
+  background: linear-gradient(120deg, #095951, #0b796c);
+}
+.mg .metrics > a:not(:first-child) {
+  color: var(--ink);
+}
+.mg .metrics > a:nth-child(2) svg:first-child {
+  color: var(--mg-accent);
+}
+.mg .metrics > a:nth-child(3) svg:first-child {
+  color: var(--mg-accent);
+}
+.mg .metrics > a:nth-child(4) svg:first-child {
+  color: var(--mg-accent);
+}
+.mg .metrics > a:hover,
+.mg .tools a:hover {
+  border-color: var(--mg-accent);
+  text-decoration: none;
+  box-shadow: 0 5px 16px #10243912;
+}
+.mg .tools a,
+.mg .search,
+.mg main > section > footer {
+  background: var(--paper);
+  border: 1px solid var(--rule);
+  border-radius: 12px;
+  padding: 12px 16px;
+}
+.mg .tools a {
+  background: var(--wash);
+}
+.mg .search input {
+  flex: 1 1 190px;
+  background: var(--wash);
+}
+.mg .search a[href='?id=new'] {
+  background: var(--mg-accent);
+  color: var(--paper);
+  padding: 11px 15px;
+  border-radius: 9px;
+}
+.mg main > section > footer {
+  justify-content: space-between;
+}
+.mg main > section > article.line {
+  padding: 15px 18px;
+  border-radius: 12px;
+}
+.mg main > section > article.line:hover {
+  border-color: color-mix(in srgb, var(--mg-accent) 45%, var(--rule));
+}
+.mg .roster-editor .days label {
+  border: 1px solid var(--rule);
+  border-radius: 9px;
+  padding: 9px;
+  cursor: pointer;
+}
+.mg .roster-editor .days label:has(:checked) {
+  background: color-mix(in srgb, var(--mg-accent) 10%, var(--paper));
+  border-color: var(--mg-accent);
+}
+.mg .roster-editor input[type='checkbox'] {
+  accent-color: var(--mg-accent);
+  width: 17px;
+  height: 17px;
+}
+.mg form:has(input[value='remove'][name='operation']) .act {
+  background: var(--paper);
+  color: color-mix(in srgb, #ed3535 65%, var(--ink));
+  border-color: currentColor;
+}
+.mg .act:disabled {
+  opacity: 0.65;
+  cursor: wait;
+}
+.mg main > section form [role='alert'] {
+  flex-basis: 100%;
+  color: color-mix(in srgb, #ed3535 65%, var(--ink));
+}
+.mg .management-tool {
+  max-width: 1350px;
+  margin: auto;
+  padding: 32px 4%;
+}
+.mg .management-tool h1 {
+  letter-spacing: -0.035em;
+  line-height: 1.2;
+}
+.mg .management-tool :where(input, select, textarea) {
+  max-width: 100%;
+}
+.mg .management-tool .academy-operations > div > section {
+  background: var(--paper);
+  border: 1px solid var(--rule);
+  padding: 18px;
+  border-radius: 16px;
+}
+@media (max-width: 650px) {
+  .mg .metrics,
+  .mg .tools,
+  .mg .search {
+    gap: 9px;
+  }
+  .mg .mg-stat {
+    font-size: 13px;
+    flex-direction: column;
+    align-items: start;
+  }
+  .mg .mg-stat svg:last-child {
+    display: none;
+  }
+  .mg .metrics b {
+    font-size: 28px;
+    margin-top: auto;
+  }
+  .mg .metrics > a {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+  }
+  .mg .search input {
+    flex-basis: 100%;
+  }
+  .mg .search select {
+    flex: 1;
+  }
+  .mg .search a {
+    padding: 10px 4px;
+  }
+  .mg .tools {
+    grid-template-columns: 1fr;
+  }
+  .mg .management-tool {
+    padding-top: 18px;
+  }
+  .mg main > section article,
+  .mg main > section details {
+    padding: 14px;
+  }
+  .mg main > section form label {
+    min-width: 0;
+    max-width: 100%;
+  }
+  .mg main > section :is(input, select),
+  .mg .mg-find input {
+    font-size: 16px;
+  }
+}

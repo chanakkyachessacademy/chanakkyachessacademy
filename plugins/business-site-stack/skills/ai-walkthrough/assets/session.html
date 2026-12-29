@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Website test guide</title>
+<style>
+  body { font: 17px system-ui; color: #182535; background: #eff4fa; margin: 0 }
+  main { max-width: 680px; margin: 2rem auto; padding: 1.5rem; background: white }
+  label { display: block; margin-top: 1rem }
+  textarea, select, input, button { font: inherit; padding: .4rem }
+  textarea { width: 100%; box-sizing: border-box }
+  button { cursor: pointer; margin: 1rem .5rem 0 0 }
+</style>
+<main>
+  <h1>Website test guide</h1>
+  <p id="status" role="status"></p>
+  <label for="run">Run name</label>
+  <input id="run" value="local">
+  <label for="check">Check</label>
+  <select id="check"></select>
+  <h2 id="action"></h2>
+  <p id="expected"></p>
+  <dl id="check-details" hidden></dl>
+  <form id="record">
+    <label for="outcome">Outcome</label>
+    <select id="outcome"><option>Pass</option><option>Fail</option><option>Partial</option><option>Blocked</option></select>
+    <label for="evidence">Observed result</label>
+    <textarea id="evidence" rows="4" required></textarea>
+    <button>Save and continue</button>
+    <button type="button" id="download">Download JSON report</button>
+  </form>
+</main>
+<script type="module">
+const el = id => document.getElementById(id)
+try {
+  const response = await fetch('/checks.json')
+  if (!response.ok) throw new Error('The check catalog could not be loaded.')
+  const checks = await response.json()
+  if (!checks.length || new Set(checks.map(check => check.id)).size !== checks.length) {
+    throw new Error('The catalog needs at least one check and unique IDs.')
+  }
+  const fingerprint = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(JSON.stringify(checks)))
+  const key = () => 'guide:' + Array.from(new Uint8Array(fingerprint)).join('-') + ':' + el('run').value.trim()
+  let saved = {}
+  for (const check of checks) el('check').add(new Option(check.id, check.id))
+  function show() {
+    const check = checks.find(item => item.id === el('check').value)
+    el('action').textContent = check.action
+    el('expected').textContent = 'Expected result — ' + check.expected + ' / Role — ' + check.role
+    const details = el('check-details')
+    details.replaceChildren()
+    for (const [label, value] of [
+      ['Workflow', check.workflowId],
+      ['Starting state', check.startingState],
+      ['Inputs', check.inputs],
+      ['Evidence to capture', check.evidence],
+    ]) {
+      if (!value) continue
+      const term = document.createElement('dt')
+      const description = document.createElement('dd')
+      term.textContent = label
+      description.textContent = value
+      details.append(term, description)
+    }
+    details.hidden = !details.hasChildNodes()
+    el('evidence').value = saved[check.id]?.evidence ?? ''
+    el('outcome').value = saved[check.id]?.outcome ?? 'Pass'
+    el('status').textContent = Object.keys(saved).length + ' of ' + checks.length + ' recorded'
+  }
+  function resume() {
+    saved = JSON.parse(localStorage.getItem(key()) ?? '{}')
+    el('check').value = (checks.find(check => !saved[check.id]) ?? checks[0]).id
+    show()
+  }
+  el('run').addEventListener('change', resume)
+  el('check').addEventListener('change', show)
+  el('record').addEventListener('submit', event => {
+    event.preventDefault()
+    const evidence = el('evidence').value.trim()
+    if (!evidence) return
+    const id = el('check').value
+    const next = { ...saved, [id]: { id, evidence, outcome: el('outcome').value } }
+    localStorage.setItem(key(), JSON.stringify(next))
+    resume()
+  })
+  el('download').addEventListener('click', () => {
+    const results = checks.map(check => saved[check.id]).filter(Boolean)
+    const url = URL.createObjectURL(new Blob([JSON.stringify({ run: el('run').value, results }, null, 2)], { type: 'application/json' }))
+    const link = Object.assign(document.createElement('a'), { href: url, download: 'walkthrough-report.json' })
+    link.click()
+    setTimeout(() => URL.revokeObjectURL(url), 1000)
+  })
+  resume()
+} catch (error) {
+  el('status').textContent = error.message
+}
+</script>
+</html>

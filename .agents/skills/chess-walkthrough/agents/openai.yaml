@@ -1,0 +1,4 @@
+interface:
+  display_name: "Chess Walkthrough"
+  short_description: "Test the 16 local chess modules and export evidence"
+  default_prompt: "Use $chess-walkthrough to test all 16 modules locally in a visible browser, resume unfinished checks, and download the report."

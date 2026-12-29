@@ -1,0 +1,4 @@
+interface:
+  display_name: "Website Client Brochure"
+  short_description: "Create branded client brochures from real websites"
+  default_prompt: "Use $website-client-brochure to make a client-facing PDF from my website, using my existing marketing brochure as the reference."

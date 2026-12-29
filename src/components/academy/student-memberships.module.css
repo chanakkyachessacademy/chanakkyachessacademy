@@ -1,0 +1,27 @@
+.page { padding-block: 1.75rem 3rem; min-width: 0; }
+.page h1 { margin-bottom: .35rem; }
+.page header p, .page small { color: var(--theme-elevation-700); }
+.cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(8rem, 1fr)); gap: .65rem; margin-block: 1.3rem; }
+.cards a { display: grid; gap: .15rem; padding: .85rem; background: var(--theme-elevation-50); border: 1px solid var(--theme-elevation-200); border-radius: .55rem; text-decoration: none; }
+.cards a[aria-current] { border-color: var(--theme-text); background: var(--theme-elevation-100); }
+.cards strong { font-size: 1.45rem; font-variant-numeric: tabular-nums; }
+.filters { display: flex; flex-wrap: wrap; align-items: end; gap: .65rem; padding: 1rem; border: 1px solid var(--theme-elevation-200); border-radius: .55rem; }
+.filters > div { display: grid; gap: .3rem; flex: 1 1 8rem; min-width: 0; }
+.filters > div:first-child { flex-basis: 12rem; }
+.filters :is(input, select, button) { box-sizing: border-box; min-height: 2.65rem; padding: .45rem .6rem; border: 1px solid var(--theme-elevation-350); border-radius: .35rem; color: var(--theme-text); background: var(--theme-input-bg); font: inherit; }
+.filters button { cursor: pointer; color: var(--theme-bg); background: var(--theme-text); }
+.filters :is(input, select) { min-width: 0; width: 100%; }
+.filters a { padding: .5rem; }
+.results { max-width: 100%; overflow-x: auto; border: 1px solid var(--theme-elevation-200); border-radius: .55rem; }
+.results table { width: 100%; border-collapse: collapse; min-width: 42rem; }
+.results :is(th, td) { padding: .75rem; text-align: left; vertical-align: top; border-bottom: 1px solid var(--theme-elevation-200); overflow-wrap: anywhere; }
+.results tr:last-child > :is(td, th) { border-bottom: 0; }
+.results thead { background: var(--theme-elevation-100); }
+.results small { display: block; font-weight: normal; }
+.results tbody tr:hover { background: var(--theme-elevation-50); }
+.badge { display: inline-block; margin-inline-start: .4rem; padding: .05rem .4rem; border-radius: .35rem; border: 1px solid var(--theme-elevation-300); font-size: .85em; white-space: nowrap; }
+.badge[data-status='discontinued'], .overdue { color: var(--theme-error-750) !important; }
+.badge[data-status='active'] { color: var(--theme-success-750); }
+.pages { display: flex; align-items: center; flex-wrap: wrap; gap: .85rem; margin-block: 1rem; }
+.empty { padding: 1rem; background: var(--theme-elevation-50); border-radius: .55rem; }
+.page :is(a, input, select, button, [tabindex]):focus-visible { outline: 2px solid var(--theme-text); outline-offset: 2px; }

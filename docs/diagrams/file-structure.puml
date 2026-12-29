@@ -1,0 +1,26 @@
+@startmindmap
+* MaheswaranChess
+** src
+*** app
+**** (frontend)
+**** (payload)
+*** collections
+**** Achievements.ts
+**** Posts
+**** Users
+*** components
+*** hooks
+*** endpoints
+*** payload-types.ts
+** public
+*** stockfish
+** scripts
+** payload.config.ts
+** package.json
+** docs
+*** index.md
+*** 01-overview.md
+*** ... (other docs)
+@endmindmap
+
+' To render: install PlantUML or use online renderer supporting `.puml` files.

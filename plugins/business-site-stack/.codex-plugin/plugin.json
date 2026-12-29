@@ -1,0 +1,11 @@
+{
+  "name": "business-site-stack",
+  "version": "2.1.0",
+  "description": "Plan, build, convert, test and maintain business sites and role-based portals and staff apps with optional commerce, POS, AI, integrations and verified client marketing materials.",
+  "skills": "./skills/",
+  "interface": {
+    "displayName": "Viyaga Business Site Stack",
+    "logo": "./assets/plugin-icon.png",
+    "composerIcon": "./assets/plugin-icon.png"
+  }
+}

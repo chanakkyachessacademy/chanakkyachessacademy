@@ -1,0 +1,10 @@
+{
+  "functions": {
+    "src/app/api/queues/game-activity/route.ts": {
+      "experimentalTriggers": [{ "type": "queue/v2beta", "topic": "game-activity" }]
+    }
+  },
+  "crons": [
+    { "path": "/api/academy/maintenance", "schedule": "0 3 * * *" }
+  ]
+}

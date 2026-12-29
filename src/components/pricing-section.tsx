@@ -124,7 +124,7 @@ export function PricingSection({ user, headingLevel: Heading = "h2" }: PricingSe
 
   const handleSelectPlan = (plan: Plan) => {
     if (!user) {
-      window.location.href = '/login?redirect=/#pricing'
+      window.location.href = '/login?redirect=/plans%23membership'
       return
     }
     const amount = billingCycle === 'monthly' ? plan.monthlyPrice : plan.yearlyPrice
@@ -141,7 +141,7 @@ export function PricingSection({ user, headingLevel: Heading = "h2" }: PricingSe
 
   const handleSelectClassPack = (packTitle: string, amount: number) => {
     if (!user) {
-      window.location.href = '/login?redirect=/#pricing'
+      window.location.href = '/login?redirect=/plans%23membership'
       return
     }
     setSelectedItem({
@@ -158,7 +158,7 @@ export function PricingSection({ user, headingLevel: Heading = "h2" }: PricingSe
   const isUserPremium = user?.isPremium && (user as any)?.subscriptionExpiresAt ? new Date((user as any).subscriptionExpiresAt) > new Date() : false
 
   return (
-    <section id="pricing" className="py-24 bg-muted/20 relative overflow-hidden">
+    <section id="membership-plans" className="py-24 bg-muted/20 relative overflow-hidden">
       {/* Background Glow */}
       <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[800px] h-[500px] bg-primary/5 rounded-full blur-3xl pointer-events-none" />
 

@@ -1,3 +1,4 @@
+import { AcademyGallery } from '@/components/academy-gallery'
 import type { Metadata } from 'next'
 import React from 'react'
 import configPromise from '@payload-config'
@@ -97,18 +98,10 @@ export default async function AchievementsPage({
                 </p>
             </div>
 
-            {/* Content */}
+            <AcademyGallery />
             <div className="container">
                 {
-                    docs.length === 0 ? (
-                        <div className="text-center py-20 bg-card/40 rounded-3xl border border-border/60 max-w-md mx-auto p-8">
-                            <Trophy className="w-12 h-12 text-muted-foreground/40 mx-auto mb-4" />
-                            <h3 className="text-lg font-bold text-foreground mb-1">No Achievements Yet</h3>
-                            <p className="text-sm text-muted-foreground">
-                                Check back soon as our tournament results and student milestones are updated regularly!
-                            </p>
-                        </div>
-                    ) : (
+                    docs.length === 0 ? null : (
                         <div className="grid gap-6 grid-cols-1 sm:grid-cols-2 lg:grid-cols-3">
                             {docs.map((item) => (
                                 <article

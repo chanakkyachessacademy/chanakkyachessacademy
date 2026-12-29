@@ -1,3 +1,4 @@
+import { CoachingFees } from '@/components/academy-details'
 import React from 'react'
 import type { Metadata } from 'next'
 import { getCurrentUser } from '@/lib/auth'
@@ -16,7 +17,8 @@ export default async function PlansPage({ searchParams }: { searchParams: Promis
   return (
     <div className="min-h-screen bg-background pt-12 pb-20">
       {payment === 'cancelled' && <p role="status" className="text-center">Checkout cancelled.</p>}
-      <PricingSection headingLevel="h1" user={user} />
+      <CoachingFees />
+      <div id="membership"><PricingSection headingLevel="h1" user={user} /></div>
     </div>
   )
 }

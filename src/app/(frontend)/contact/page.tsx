@@ -1,3 +1,4 @@
+import { Branches } from '@/components/academy-details'
 import React from 'react'
 import type { Metadata } from 'next'
 import Link from 'next/link'
@@ -72,6 +73,7 @@ export default function ContactPage() {
       </section>
 
       {/* Main Contact Info + Form Section */}
+      <Branches />
       <ContactSection compactTop />
     </main>
   )

@@ -82,10 +82,10 @@ export interface AcademyConfig {
     name: string
     title: string // e.g. "Chess Instructor & Founder", "FIDE Master (FM)", "Grandmaster (GM)"
     bio: string
-    experience: string // e.g. "10+ Years Coaching"
-    studentsCount: string // e.g. "1000+ Students Mentored"
-    fideRating?: string // e.g. "2300+ FIDE Rating" or "National Level Player"
-    fideTitle?: string // e.g. "National Level Player" or "FIDE Trainer"
+    experience: string // e.g. "Online and in-person coaching"
+    studentsCount: string // e.g. "Five branches"
+    fideRating?: string // e.g. "2300+ FIDE Rating" or "FIDE Master"
+    fideTitle?: string // e.g. "FIDE Master" or "FIDE Trainer"
   }
 
   /** Public reviews & ratings */
@@ -168,13 +168,13 @@ export const academyConfig: AcademyConfig = {
     : 'Master Chess at Chanakkya Chess Academy with interactive lessons and practice games.',
 
   coach: {
-    name: 'Your Head Coach',
-    title: 'Chess Instructor & Chief Coach',
-    bio: 'With over a decade of coaching experience and an extensive background in competitive chess, our coaching team has guided hundreds of young players to tournament success. Our philosophy pairs deep tactical calculation with joyful game understanding, creating disciplined champions on and off the board.',
-    experience: '10+ Years Coaching',
-    studentsCount: '1000+ Students Mentored',
-    fideRating: 'National Level Player',
-    fideTitle: 'Certified Chess Instructor',
+    name: 'Ananchaperumal Pavanasam',
+    title: 'Head Coach',
+    bio: 'Ananchaperumal Pavanasam leads the coaching team at Chanakkya Chess Academy.',
+    experience: 'Online and in-person coaching',
+    studentsCount: 'Five branches',
+    fideRating: 'FIDE Master',
+    fideTitle: 'FIDE Master',
   },
 
   rating: {
@@ -202,17 +202,17 @@ export const academyConfig: AcademyConfig = {
   },
 
   contact: {
-    email: clientDemo ? 'info@academy-demo.example' : (process.env.NEXT_PUBLIC_ACADEMY_EMAIL || ''),
-    phone: '+91 90000 00000',
-    whatsapp: '919000000000',
-    address: '123 Academy Avenue, Central District, Your City - 600001',
-    city: 'Your City',
-    state: 'Your State',
-    country: 'Your Country',
-    website: clientDemo ? 'http://localhost:3105/' : (process.env.NEXT_PUBLIC_SERVER_URL || '/'),
+    email: clientDemo ? 'info@academy-demo.example' : (process.env.NEXT_PUBLIC_ACADEMY_EMAIL || 'chanakkyachessacademy@gmail.com'),
+    phone: '+91 96292 23331',
+    whatsapp: '919629223331',
+    address: 'Plot No. 10, Nagesan Chettiar Nagar, opposite Sabai Arch, Om Sakthi Kovil Street, Vadalur 607303',
+    city: 'Vadalur',
+    state: 'Tamil Nadu',
+    country: 'India',
+    website: clientDemo ? 'http://localhost:3105/' : (process.env.NEXT_PUBLIC_SERVER_URL || 'https://chanakkyachessacademy.vercel.app'),
   },
 
-  social: { facebook: '', twitter: '', instagram: '', linkedin: '', youtube: '' },
+  social: { facebook: '', twitter: '', instagram: 'https://www.instagram.com/chanakkya_chess_academy/', linkedin: '', youtube: '' },
 
   theme: {
     // Choose preset: 'gold' | 'emerald' | 'sapphire' | 'crimson' | 'amethyst' | 'cyan' | 'custom'
@@ -221,9 +221,9 @@ export const academyConfig: AcademyConfig = {
   },
 
   branding: {
-    logo: '/logo/dark-transparant.png',
-    logoDark: '/logo/dark-transparant.png',
-    favicon: '/favicon.ico',
+    logo: '/academy/0.webp',
+    logoDark: '/academy/0.webp',
+    favicon: '/academy/0-small.webp',
   },
 }
 

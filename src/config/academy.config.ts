@@ -158,14 +158,14 @@ export interface AcademyConfig {
  * ============================================================================
  */
 const clientDemo = process.env.NEXT_PUBLIC_CLIENT_DEMO === '1'
-const academyName = clientDemo ? 'Your Chess Academy' : 'Viyaga Chess Academy'
+const academyName = clientDemo ? 'Your Chess Academy' : 'Chanakkya Chess Academy'
 
 export const academyConfig: AcademyConfig = {
   name: academyName,
-  shortName: clientDemo ? academyName : 'Viyaga Chess',
+  shortName: clientDemo ? academyName : 'Chanakkya Chess',
   tagline: clientDemo
     ? 'Explore chess lessons, coach-led classes, and academy tournaments in this demo.'
-    : 'Master Chess at Viyaga Chess Academy • Rated 4.9★ (34 Reviews) • Expert Coaching & Interactive Training.',
+    : 'Master Chess at Chanakkya Chess Academy with interactive lessons and practice games.',
 
   coach: {
     name: 'Your Head Coach',
@@ -202,23 +202,17 @@ export const academyConfig: AcademyConfig = {
   },
 
   contact: {
-    email: clientDemo ? 'info@academy-demo.example' : 'info@viyagachessacademy.com',
+    email: clientDemo ? 'info@academy-demo.example' : (process.env.NEXT_PUBLIC_ACADEMY_EMAIL || ''),
     phone: '+91 90000 00000',
     whatsapp: '919000000000',
     address: '123 Academy Avenue, Central District, Your City - 600001',
     city: 'Your City',
     state: 'Your State',
     country: 'Your Country',
-    website: clientDemo ? 'http://localhost:3105/' : 'https://www.viyagachessacademy.com/',
+    website: clientDemo ? 'http://localhost:3105/' : (process.env.NEXT_PUBLIC_SERVER_URL || '/'),
   },
 
-  social: clientDemo ? { facebook: '', twitter: '', instagram: '', linkedin: '', youtube: '' } : {
-    facebook: 'https://www.facebook.com/viyagachessacademy',
-    twitter: 'https://twitter.com/viyagachessacademy',
-    instagram: 'https://www.instagram.com/viyagachessacademy',
-    linkedin: 'https://www.linkedin.com/company/viyaga-chess-academy',
-    youtube: 'https://www.youtube.com/@viyagachessacademy',
-  },
+  social: { facebook: '', twitter: '', instagram: '', linkedin: '', youtube: '' },
 
   theme: {
     // Choose preset: 'gold' | 'emerald' | 'sapphire' | 'crimson' | 'amethyst' | 'cyan' | 'custom'

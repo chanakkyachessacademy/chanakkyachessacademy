@@ -1,3 +1,5 @@
+import { redirect } from 'next/navigation'
+import { getCurrentUser } from '@/lib/auth'
 import React from 'react'
 import type { Metadata } from 'next'
 import { notFound } from 'next/navigation'
@@ -8,23 +10,7 @@ import Link from 'next/link'
 import { ChevronLeft } from 'lucide-react'
 import { academyConfig } from '@/config/academy.config'
 
-export const revalidate = 3600
-
-export async function generateStaticParams() {
-  const payload = await getPayload({ config: configPromise })
-  const games = await payload.find({
-    collection: 'games',
-    limit: 100,
-    overrideAccess: false,
-    pagination: false,
-    depth: 0,
-    select: {
-      title: true,
-    },
-  })
-
-  return games.docs.map(({ id }) => ({ id: String(id) }))
-}
+export const dynamic = 'force-dynamic'
 
 interface GameDetailPageProps {
   params: Promise<{ id: string }>
@@ -32,10 +18,14 @@ interface GameDetailPageProps {
 
 export async function generateMetadata({ params }: GameDetailPageProps): Promise<Metadata> {
   const { id } = await params
+  const user = await getCurrentUser()
+  if (!user) redirect('/login?redirect=/games')
   const payload = await getPayload({ config: configPromise })
 
   try {
     const game = await payload.findByID({
+      user,
+      overrideAccess: false,
       collection: 'games',
       id,
       depth: 1,
@@ -54,15 +44,18 @@ export async function generateMetadata({ params }: GameDetailPageProps): Promise
 
 export default async function GameDetailPage({ params }: GameDetailPageProps) {
   const { id } = await params
+  const user = await getCurrentUser()
+  if (!user) redirect('/login?redirect=/games')
   const payload = await getPayload({ config: configPromise })
 
   let game: any = null
   try {
     game = await payload.findByID({
+      user,
+      overrideAccess: false,
       collection: 'games',
       id,
       depth: 1,
-      overrideAccess: false,
     })
   } catch {
     notFound()

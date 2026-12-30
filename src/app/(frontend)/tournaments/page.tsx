@@ -1,3 +1,5 @@
+import { redirect } from 'next/navigation'
+import { getCurrentUser } from '@/lib/auth'
 import React from 'react'
 import type { Metadata } from 'next'
 import configPromise from '@payload-config'
@@ -9,7 +11,7 @@ import { Trophy, Calendar, MapPin, Swords, Globe, ArrowRight } from 'lucide-reac
 import { academyConfig } from '@/config/academy.config'
 import { cn } from '@/utilities/ui'
 
-export const revalidate = 600
+export const dynamic = 'force-dynamic'
 
 export const metadata: Metadata = {
   title: `Chess Tournaments | ${academyConfig.name}`,
@@ -68,9 +70,13 @@ function getTournamentStatus(startDate?: string | null, endDate?: string | null)
 }
 
 export default async function TournamentsPage() {
+  const user = await getCurrentUser()
+  if (!user) redirect('/login?redirect=/tournaments')
   const payload = await getPayload({ config: configPromise })
 
   const { docs: tournaments } = await payload.find({
+    user,
+    overrideAccess: false,
     collection: 'tournaments',
     sort: '-startDate',
     limit: 50,

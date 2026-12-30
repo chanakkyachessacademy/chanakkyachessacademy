@@ -1,3 +1,4 @@
+import { redirect } from 'next/navigation'
 import { StudentTournament } from '@/components/academy/student-tournament'
 import { rules } from '@/lib/chess/academy-events'
 import { getCurrentUser } from '@/lib/auth'
@@ -27,22 +28,7 @@ import {
   BookOpen,
 } from 'lucide-react'
 
-export const revalidate = 600
-
-export async function generateStaticParams() {
-  const payload = await getPayload({ config: configPromise })
-  const tournaments = await payload.find({
-    collection: 'tournaments',
-    limit: 100,
-    overrideAccess: false,
-    pagination: false,
-    select: {
-      slug: true,
-    },
-  })
-
-  return tournaments.docs.map(({ slug }) => ({ slug }))
-}
+export const dynamic = 'force-dynamic'
 
 interface TournamentDetailPageProps {
   params: Promise<{ slug: string }>
@@ -50,9 +36,13 @@ interface TournamentDetailPageProps {
 
 export async function generateMetadata({ params }: TournamentDetailPageProps): Promise<Metadata> {
   const { slug } = await params
+  const user = await getCurrentUser()
+  if (!user) redirect('/login?redirect=/tournaments')
   const payload = await getPayload({ config: configPromise })
 
   const { docs } = await payload.find({
+    user,
+    overrideAccess: false,
     collection: 'tournaments',
     where: { slug: { equals: slug } },
     limit: 1,
@@ -68,9 +58,13 @@ export async function generateMetadata({ params }: TournamentDetailPageProps): P
 
 export default async function TournamentDetailPage({ params }: TournamentDetailPageProps) {
   const { slug } = await params
+  const user = await getCurrentUser()
+  if (!user) redirect('/login?redirect=/tournaments')
   const payload = await getPayload({ config: configPromise })
 
   const { docs: tournaments } = await payload.find({
+    user,
+    overrideAccess: false,
     collection: 'tournaments',
     where: { slug: { equals: slug } },
     limit: 1,
@@ -80,7 +74,6 @@ export default async function TournamentDetailPage({ params }: TournamentDetailP
     notFound()
   }
 
-  const user = await getCurrentUser()
   const canRegister = !user || getPortal(user) === 'student'
   const tournament = tournaments[0]
   const competition = getCompetition(tournament)
@@ -149,6 +142,8 @@ export default async function TournamentDetailPage({ params }: TournamentDetailP
     )
   // Fetch games for this tournament
   const { docs: games } = await payload.find({
+    user,
+    overrideAccess: false,
     collection: 'games',
     where: { tournament: { equals: tournament.id } },
     sort: 'round',

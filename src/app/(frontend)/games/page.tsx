@@ -1,3 +1,5 @@
+import { redirect } from 'next/navigation'
+import { getCurrentUser } from '@/lib/auth'
 import React from 'react'
 import Link from 'next/link'
 import type { Metadata } from 'next'
@@ -8,7 +10,7 @@ import { Sparkles } from 'lucide-react'
 import { seedGamesAndTournaments } from '@/utilities/seedGamesData'
 import { academyConfig } from '@/config/academy.config'
 
-export const revalidate = 600
+export const dynamic = 'force-dynamic'
 
 export const metadata: Metadata = {
   title: `Chess Games Archive | ${academyConfig.name}`,
@@ -17,6 +19,8 @@ export const metadata: Metadata = {
 }
 
 export default async function GamesPage() {
+  const user = await getCurrentUser()
+  if (!user) redirect('/login?redirect=/games')
   const payload = await getPayload({ config: configPromise })
 
   const gameListSelect = {
@@ -36,6 +40,8 @@ export default async function GamesPage() {
   } as const
 
   let { docs: games } = await payload.find({
+    user,
+    overrideAccess: false,
     collection: 'games',
     sort: '-createdAt',
     limit: 100,
@@ -47,6 +53,8 @@ export default async function GamesPage() {
     try {
       await seedGamesAndTournaments()
       const refetched = await payload.find({
+        user,
+        overrideAccess: false,
         collection: 'games',
         sort: '-createdAt',
         limit: 100,

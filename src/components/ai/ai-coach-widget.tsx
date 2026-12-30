@@ -159,13 +159,13 @@ function EnabledCoachWidget() {
           >
             <button
               onClick={() => setIsOpen(true)}
-              className="group relative flex items-center gap-2 sm:gap-2.5 px-3.5 py-2.5 sm:px-4 sm:py-3 rounded-full bg-primary text-primary-foreground font-semibold shadow-xl brand-glow hover:scale-105 active:scale-95 transition-all duration-300"
+              className="group relative flex items-center gap-2 sm:gap-2.5 px-2.5 py-2.5 sm:px-4 sm:py-3 rounded-full bg-primary text-primary-foreground font-semibold shadow-xl brand-glow hover:scale-105 active:scale-95 transition-all duration-300"
               aria-label="Open AI Chess Coach Chat"
             >
               <div className="w-6 h-6 sm:w-7 sm:h-7 rounded-full bg-black/20 flex items-center justify-center shrink-0">
                 <Sparkles className="w-4 h-4 text-primary-foreground animate-pulse" />
               </div>
-              <span className="text-xs sm:text-sm tracking-wide">Ask AI Coach</span>
+              <span className="sr-only sm:not-sr-only sm:text-sm tracking-wide">Ask AI Coach</span>
               <span className="absolute -top-1 -right-1 flex h-3 w-3">
                 <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
                 <span className="relative inline-flex rounded-full h-3 w-3 bg-emerald-500"></span>

@@ -18,17 +18,19 @@ export const Logo = ({ className, asLink = true, brand }: Props) => {
         <Image unoptimized src={brand?.logo || academyConfig.branding.logo} alt="" width={40} height={40} className="h-full w-full rounded-lg object-contain" />
       </div>
       <div className="flex min-w-0 flex-col">
-        <span className="truncate font-heading font-bold text-lg leading-tight text-foreground">
-          {brand?.name ?? academyConfig.shortName}
+        <span className="truncate font-heading font-bold text-base sm:text-lg leading-tight text-foreground">
+          <span className="sm:hidden">{brand?.name ?? 'Chanakkya'}</span>
+          <span className="hidden sm:inline">{brand?.name ?? academyConfig.shortName}</span>
         </span>
         <span className="truncate text-[10px] text-muted-foreground tracking-wider uppercase font-medium">
-          {academyConfig.shortName.toLowerCase().includes('academy')
+          <span className="sm:hidden">{brand?.name ? 'Academy' : 'Chess Academy'}</span>
+          <span className="hidden sm:inline">{academyConfig.shortName.toLowerCase().includes('academy')
             ? academyConfig.contact.city === 'Your City' || academyConfig.contact.country === 'Your Country'
               ? 'Chess training'
               : `${academyConfig.contact.city}, ${academyConfig.contact.country}`
             : academyConfig.shortName.toLowerCase().includes('chess')
             ? 'Academy'
-            : 'Chess Academy'}
+            : 'Chess Academy'}</span>
         </span>
       </div>
     </div>

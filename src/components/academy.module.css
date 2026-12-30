@@ -318,3 +318,10 @@
     height: 32px;
   }
 }
+
+@media (max-width: 640px) {
+  .caption { padding-right: 3.2rem; padding-left: 15%; }
+  .controls { position: absolute; right: 5%; bottom: 100%; }
+  .frame { aspect-ratio: 1.12; }
+  .pause { top: 26%; }
+}

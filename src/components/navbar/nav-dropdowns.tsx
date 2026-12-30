@@ -25,11 +25,22 @@ interface DropdownItem {
   badge?: string;
 }
 
+const academyItems: DropdownItem[] = [
+{title:'Coaching team',href:'/coaches',description:'',icon:GraduationCap},
+{title:'Branches',href:'/branches',description:'',icon:GraduationCap},
+{title:'Upcoming events',href:'/events',description:'',icon:GraduationCap},
+{title:'Chess tools',href:'/tools',description:'',icon:GraduationCap},
+{title:'Learning roadmap',href:'/roadmap',description:'',icon:GraduationCap},
+{title:'Worksheets',href:'/resources',description:'',icon:GraduationCap},
+{title:'FAQ',href:'/faq',description:'',icon:GraduationCap},
+{title:'Articles',href:'/posts',description:'',icon:GraduationCap},
+{title:'Contact',href:'/contact',description:'',icon:GraduationCap},
+]
 const learnItems: DropdownItem[] = [
   {
     title: "1-on-1 Private Classes",
     description: `Book personalized coaching with ${academyConfig.coach.name}`,
-    href: "/book-session",
+    href: "/plans",
     icon: Video,
     badge: "1-on-1",
   },
@@ -154,7 +165,7 @@ function NavMenu({ label, items, activePrefixes, currentPath }: NavMenuProps) {
       {isOpen && (
         <div className="absolute top-full left-1/2 -translate-x-1/2 pt-2.5 z-50 w-80 md:w-96 animate-in fade-in-0 zoom-in-95 duration-150">
           <div className="bg-popover/95 text-popover-foreground rounded-2xl border border-border/80 shadow-2xl p-2 backdrop-blur-xl">
-            <div className="grid gap-1">
+            <div className="grid gap-1 max-h-[75vh] overflow-y-auto">
               {items.map((item) => {
                 const IconComponent = item.icon;
                 const isItemActive =
@@ -212,14 +223,15 @@ function NavMenu({ label, items, activePrefixes, currentPath }: NavMenuProps) {
 export function DesktopNavigationDropdowns({ currentPath }: { currentPath: string }) {
   return (
     <div className="flex items-center gap-1">
+      <NavMenu label="Academy" currentPath={currentPath} activePrefixes={academyItems.map(item=>item.href)} items={academyItems}/>
       <NavMenu
-        label="Learn & Train"
+        label="Learn"
         items={learnItems}
-        activePrefixes={["/book-session", "/courses", "/video-classes", "/puzzles", "/fen-converter"]}
+        activePrefixes={["/plans", "/courses", "/video-classes", "/puzzles", "/fen-converter"]}
         currentPath={currentPath}
       />
       <NavMenu
-        label="Play & Compete"
+        label="Play"
         items={competeItems}
         activePrefixes={["/play", "/games", "/tournaments", "/leaderboard", "/achievements"]}
         currentPath={currentPath}
@@ -233,7 +245,7 @@ export function DesktopNavigationDropdowns({ currentPath }: { currentPath: strin
             : "text-muted-foreground hover:text-foreground hover:bg-muted/50"
         )}
       >
-        Coaching Plans
+        Fees
       </Link>
     </div>
   );

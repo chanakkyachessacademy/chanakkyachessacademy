@@ -15,13 +15,27 @@ import {
 import { academyConfig } from '@/config/academy.config'
 import styles from './academy.module.css'
 
-const slides = [
-  [15, 'Jananisree Lokeshkumar', 'Under-7 state and national player', '50% 40%'],
-  [25, 'Ghazal Susan Shalu', 'Tournament highlights', '50% 22%'],
-  [71, 'Dharun', 'Canada', '50% 15%'],
-] as const
+import { photos } from './academy-gallery'
+type Slide = { src: string; name: string; detail: string }
+const originals = photos
+  .filter(({ id }) => id >= 5 && (id < 72 || id > 77))
+  .map(({ id, caption }) => {
+    const [name, detail] = caption.split(' · ')
+    return { src: '/academy/' + id + '.webp', name, detail: detail || 'Student achievement' }
+  })
 
-export function StudentSpotlight() {
+export function StudentSpotlight({ uploads }: { uploads: Slide[] }) {
+  const [slides, setSlides] = useState(originals)
+  useEffect(() => {
+    const deck = Array.from(
+      new Map([...uploads, ...originals].map((row) => [row.src, row])).values(),
+    )
+    for (let i = deck.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1))
+      ;[deck[i], deck[j]] = [deck[j], deck[i]]
+    }
+    setSlides(deck)
+  }, [uploads])
   const [index, setIndex] = useState(0)
   const [playing, setPlaying] = useState(false)
   const [hover, setHover] = useState(false)
@@ -36,8 +50,8 @@ export function StudentSpotlight() {
     if (!playing || hover) return
     const timer = setInterval(() => setIndex((i) => (i + 1) % slides.length), 8000)
     return () => clearInterval(timer)
-  }, [playing, hover])
-  const [id, name, detail, position] = slides[index]!
+  }, [playing, hover, slides.length])
+  const { src, name, detail } = slides[index] || slides[0]
   function move(step: number) {
     setPlaying(false)
     setIndex((i) => (i + step + slides.length) % slides.length)
@@ -52,14 +66,14 @@ export function StudentSpotlight() {
     >
       <div className={styles.frame}>
         <Image
-          key={id}
+          key={src}
           alt={name}
           fill
           unoptimized
           priority={index === 0}
           className={styles.slide}
-          style={{ objectPosition: position }}
-          src={'/academy/' + id + '.webp'}
+          style={{ objectFit: 'contain' }}
+          src={src}
         />
         <div className={styles.shade} />
         <button

@@ -1,5 +1,5 @@
 import type { CollectionConfig } from 'payload'
-import { anyone } from '../access/anyone'
+import { authenticated } from '../access/authenticated'
 import { isCoachOrAdmin, isAdmin } from '@/access/attendance'
 import { parseSinglePgn } from '@/utilities/pgnParser'
 import { sanitizePGN } from '@/utilities/sanitizeChessInput'
@@ -14,7 +14,7 @@ export const Games: CollectionConfig = {
   },
   access: {
     create: isCoachOrAdmin,
-    read: anyone,
+    read: authenticated,
     update: isCoachOrAdmin,
     delete: isAdmin,
   },

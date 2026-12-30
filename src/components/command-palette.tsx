@@ -137,7 +137,7 @@ export function CommandPalette() {
         title: '1-on-1 Private Coaching',
         subtitle: `Book a personalized session with ${academyConfig.coach.name}`,
         icon: <GraduationCap className="w-4 h-4 text-indigo-500" />,
-        href: '/book-session',
+        href: '/plans',
         category: 'Training & Lessons',
       },
       {
@@ -217,8 +217,8 @@ export function CommandPalette() {
       },
       {
         id: 'plans',
-        title: 'Academy Membership Plans',
-        subtitle: 'Upgrade coaching tier & batch enrollment',
+        title: 'Monthly coaching fees',
+        subtitle: 'In-person and online coaching',
         icon: <CreditCard className="w-4 h-4 text-emerald-500" />,
         href: '/plans',
         category: 'Pages',

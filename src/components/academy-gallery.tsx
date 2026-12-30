@@ -30,7 +30,7 @@ const albums: [number, number, string][] = [
   [2, 3, 'Ganesh Aranganathan · Trainer'],
   [4, 4, 'Praveendar Sing C. · Trainer'],
 ]
-const photos = albums.flatMap(([start, end, caption]) =>
+export const photos = albums.flatMap(([start, end, caption]) =>
   Array.from({ length: end - start + 1 }, (_, i) => ({ id: start + i, caption })),
 )
 const featured = [17, 71, 25, 44, 84, 36, 61, 30]

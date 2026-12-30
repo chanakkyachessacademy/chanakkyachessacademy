@@ -6,6 +6,8 @@ import { buildConfig, PayloadRequest } from 'payload'
 import { fileURLToPath } from 'url'
 
 import { Certificates } from './collections/Certificates'
+import { StarterSolves } from './collections/StarterSolves'
+import { Worksheets } from './collections/Worksheets'
 import { Achievements } from './collections/Achievements'
 import { Contact } from './collections/Contact'
 import { DailyPuzzles } from './collections/DailyPuzzles'
@@ -172,6 +174,8 @@ export default buildConfig({
     Posts,
     Categories,
     Achievements,
+    Worksheets,
+    StarterSolves,
     Certificates,
     Media,
 

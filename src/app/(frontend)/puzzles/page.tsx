@@ -3,7 +3,7 @@ import type { Metadata } from 'next';
 import { fetchPuzzleByDate } from '../fetchDailyPuzzle';
 import { DailyPuzzle } from '@/components/daily-puzzle';
 import { DatePicker } from './DatePicker';
-import { getDailyDummyPuzzle } from '@/lib/dummy-puzzles';
+import { getRandomDummyPuzzle } from '@/lib/dummy-puzzles';
 import { DailyPuzzleSkeleton } from '@/components/ui/chess-skeletons';
 import { academyConfig } from '@/config/academy.config';
 
@@ -28,7 +28,7 @@ export default async function PuzzlesPage({ searchParams }: PuzzlesPageProps) {
     const validatedDate = selectedDate > new Date() ? new Date() : selectedDate;
     const finalDateStr = validatedDate.toISOString().split('T')[0];
 
-    const puzzle = await fetchPuzzleByDate(validatedDate);
+    const puzzle = await fetchPuzzleByDate(validatedDate) ?? (finalDateStr===today ? getRandomDummyPuzzle() : null);
 
     return (
         <main className="min-h-screen bg-background text-foreground pt-24 pb-16">
@@ -41,7 +41,10 @@ export default async function PuzzlesPage({ searchParams }: PuzzlesPageProps) {
                         Browse through our collection of daily chess puzzles. Challenge yourself with tactics from any day!
                     </p>
 
-                    <DatePicker initialDate={finalDateStr} />
+                    <div className="flex flex-wrap gap-5 mb-5 text-primary underline">
+ <a href="/puzzles">Today’s puzzle</a><a href="https://lichess.org/racer">Lichess Puzzle Racer</a>
+ <a href="/games/external">Practice history</a></div>
+ <DatePicker initialDate={finalDateStr} />
                     {puzzle?.title && (
                         <h2 className="text-xl font-semibold sm:text-2xl">{puzzle.title}</h2>
                     )}
@@ -60,7 +63,7 @@ export default async function PuzzlesPage({ searchParams }: PuzzlesPageProps) {
 }
 
 function NoPuzzleFound({ date }: { date: string }) {
-    const dummyPuzzle = getDailyDummyPuzzle();
+    const dummyPuzzle = getRandomDummyPuzzle();
 
     return (
         <div className="w-full space-y-8">

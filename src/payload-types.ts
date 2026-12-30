@@ -101,6 +101,8 @@ export interface Config {
     posts: Post;
     categories: Category;
     achievements: Achievement;
+    worksheets: Worksheet;
+    'starter-solves': StarterSolve;
     certificates: Certificate;
     media: Media;
     contact: Contact;
@@ -163,6 +165,8 @@ export interface Config {
     posts: PostsSelect<false> | PostsSelect<true>;
     categories: CategoriesSelect<false> | CategoriesSelect<true>;
     achievements: AchievementsSelect<false> | AchievementsSelect<true>;
+    worksheets: WorksheetsSelect<false> | WorksheetsSelect<true>;
+    'starter-solves': StarterSolvesSelect<false> | StarterSolvesSelect<true>;
     certificates: CertificatesSelect<false> | CertificatesSelect<true>;
     media: MediaSelect<false> | MediaSelect<true>;
     contact: ContactSelect<false> | ContactSelect<true>;
@@ -1777,6 +1781,29 @@ export interface Achievement {
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "worksheets".
+ */
+export interface Worksheet {
+  id: string;
+  title: string;
+  students: (string | User)[];
+  pdf: string;
+  updatedAt: string;
+  createdAt: string;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "starter-solves".
+ */
+export interface StarterSolve {
+  id: string;
+  student: string | User;
+  exercise: string;
+  updatedAt: string;
+  createdAt: string;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "certificates".
  */
 export interface Certificate {
@@ -2316,6 +2343,14 @@ export interface PayloadLockedDocument {
     | ({
         relationTo: 'achievements';
         value: string | Achievement;
+      } | null)
+    | ({
+        relationTo: 'worksheets';
+        value: string | Worksheet;
+      } | null)
+    | ({
+        relationTo: 'starter-solves';
+        value: string | StarterSolve;
       } | null)
     | ({
         relationTo: 'certificates';
@@ -3242,6 +3277,27 @@ export interface AchievementsSelect<T extends boolean = true> {
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "worksheets_select".
+ */
+export interface WorksheetsSelect<T extends boolean = true> {
+  title?: T;
+  students?: T;
+  pdf?: T;
+  updatedAt?: T;
+  createdAt?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "starter-solves_select".
+ */
+export interface StarterSolvesSelect<T extends boolean = true> {
+  student?: T;
+  exercise?: T;
+  updatedAt?: T;
+  createdAt?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "certificates_select".
  */
 export interface CertificatesSelect<T extends boolean = true> {
@@ -3939,6 +3995,20 @@ export interface PaymentSetting {
  */
 export interface AcademyBranding {
   id: string;
+  offlineMonthly?: number | null;
+  onlineMonthly?: string | null;
+  /**
+   * Leave empty for the original coaching team. Adding rows replaces the entire list.
+   */
+  coaches?:
+    | {
+        name: string;
+        position: string;
+        bio: string;
+        portrait: string | Media;
+        id?: string | null;
+      }[]
+    | null;
   displayName?: string | null;
   logo?: (string | null) | Media;
   darkAccent?: string | null;
@@ -4104,6 +4174,17 @@ export interface PaymentSettingsSelect<T extends boolean = true> {
  * via the `definition` "academy-branding_select".
  */
 export interface AcademyBrandingSelect<T extends boolean = true> {
+  offlineMonthly?: T;
+  onlineMonthly?: T;
+  coaches?:
+    | T
+    | {
+        name?: T;
+        position?: T;
+        bio?: T;
+        portrait?: T;
+        id?: T;
+      };
   displayName?: T;
   logo?: T;
   darkAccent?: T;

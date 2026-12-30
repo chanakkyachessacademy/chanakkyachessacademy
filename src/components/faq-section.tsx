@@ -24,7 +24,7 @@ const faqs: FaqItem[] = [
   {
     question: 'What are the monthly fees?',
     answer:
-      'In-person classes cost ₹700 per month. Online classes range from ₹2,000 to ₹7,000 per month.',
+      'See the Fees page for current monthly rates. Online fees depend on playing level.',
   },
   {
     question: 'How do I choose a branch?',

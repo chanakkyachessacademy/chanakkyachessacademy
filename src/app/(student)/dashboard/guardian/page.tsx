@@ -1,3 +1,4 @@
+import {PracticeHistory} from '@/components/PracticeHistory'
 import { ClassReports } from '@/components/classrooms/class-reports'
 import { familyScores } from '@/lib/openings/actions'
 import { notFound } from 'next/navigation'
@@ -96,6 +97,7 @@ export default async function GuardianPage() {
         title="Guardian progress reports"
         description={`${academyName} · Progress overview for linked students`}
       />
+      {students.map(student=><PracticeHistory key={student.id} childId={student.id}/>)}
       <GuardianReportsClient summaries={summaries} />
       {(await familyScores()).filter(s=>s.completed).map(s=><section key={s.id} className="rounded-xl border bg-card p-4">
         <h2 className="font-semibold">{s.name} · Opening academy</h2>

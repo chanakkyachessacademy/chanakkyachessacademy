@@ -167,13 +167,16 @@ for (const [width, height] of [
     await expect(button(p, 'Request a trial')).toBeInViewport({ ratio: 1 })
   })
   for (const [label, href] of [
-    ['Classes & fees', '#pricing'],
-    ['Meet the team', '#coaches'],
+    ['Classes & fees', '/plans'],
+    ['Meet the team', '/coaches'],
     ['Courses', '/courses'],
     ['Play chess', '/play'],
-    ['Book private coaching', '/dashboard/book-session'],
-    ['Platform memberships', '/plans#membership'],
-    ['Ask on WhatsApp', 'https://wa.me/919629223331'],
+    [
+      'Ask about private coaching rates',
+      'https://wa.me/919629223331?text=Please%20share%20one-to-one%20coaching%20rates',
+    ],
+
+    ['Arrange payment on WhatsApp', 'https://wa.me/919629223331'],
     ['Call +91 96292 23331', 'tel:+919629223331'],
     ['Instagram @chanakkya_chess_academy', 'https://www.instagram.com/chanakkya_chess_academy/'],
   ] as const) {
@@ -190,7 +193,7 @@ for (const [width, height] of [
     ['Ananchaperumal Pavanasam', 'FIDE Master', 1],
     ['R. Vinodh', '21 years', 75],
     ['Ganesh Aranganathan', 'university chess player', 2],
-    ['Praveendar Sing C.', 'State Senior Arbiter', 4],
+    ['Praveendar Sing C.', 'Senior State Arbiter', 4],
   ] as const) {
     check(
       'inspect ' + name,
@@ -215,12 +218,21 @@ for (const [width, height] of [
     'Ladies Club, Block 26',
     'Ragevenda City',
     'Arch Gate',
-    'Mulli School',
-    'Saradharam Building',
+    'Mullai School',
+    'Chidambaram (Online)',
   ])
     check('find ' + place, 'One branch lists ' + place, async (p) => {
       await expect(p.locator('#branches li').filter({ hasText: place })).toBeVisible()
     })
+  check(
+    'check official site label and branch count',
+    'Official website and four branches are shown.',
+    async (p) => {
+      await expect(p.locator('#home')).toContainText('Official Website')
+      await expect(p.locator('#branches li')).toHaveCount(4)
+      await expect(p.locator('#pricing')).not.toContainText('membership')
+    },
+  )
   check('count highlights', 'Eight student highlights appear.', async (p) => {
     await expect(p.locator('#achievements img[alt^="Open photo"]')).toHaveCount(8)
   })
@@ -228,7 +240,7 @@ for (const [width, height] of [
     await expect(p.locator('#achievements a')).toHaveAttribute('href', '/achievements')
   })
   check('advance the spotlight', 'The featured student changes and playback pauses.', async (p) => {
-    const image = p.locator('#home img[src^="/academy/"]')
+    const image = p.locator('#home [aria-label="Student spotlight"] img:not([width])')
     const before = await image.getAttribute('src')
     await button(p, 'Next student').click()
     await expect(image).not.toHaveAttribute('src', before!)
@@ -236,7 +248,7 @@ for (const [width, height] of [
   })
   check('return to the previous student', 'The previous portrait decodes.', async (p) => {
     await button(p, 'Previous student').click()
-    await decoded(p.locator('#home img[src^="/academy/"]'))
+    await decoded(p.locator('#home [aria-label="Student spotlight"] img:not([width])'))
   })
   check('scroll the achievements rail', 'The first thumbnail moves left.', async (p) => {
     const image = p.locator('#achievements img').first()
@@ -281,10 +293,10 @@ for (const [width, height] of [
     )
   trial(
     'choose in-person classes',
-    'All five branches are available and selection is mandatory.',
+    'All three in-person branches are available and selection is mandatory.',
     async (d) => {
       await d.locator('[name=mode]').selectOption('In person')
-      await expect(d.locator('[name=branch] option:not([disabled])')).toHaveCount(5)
+      await expect(d.locator('[name=branch] option:not([disabled])')).toHaveCount(3)
       await expect(d.locator('[name=branch]')).toHaveAttribute('required', '')
     },
   )

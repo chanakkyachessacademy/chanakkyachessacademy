@@ -1,6 +1,6 @@
 import type { CollectionConfig, Access } from 'payload'
 import { isAdmin } from '@/access/user-access'
-import { authenticated } from '@/access/authenticated'
+
 
 const adminCoachOrSelf: Access = ({ req: { user } }) => {
   if (!user) return false
@@ -16,7 +16,7 @@ export const PuzzleAttempts: CollectionConfig = {
   },
   access: {
     read: adminCoachOrSelf,
-    create: authenticated,
+    create: isAdmin,
     update: isAdmin,
     delete: isAdmin,
   },

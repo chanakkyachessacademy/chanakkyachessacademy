@@ -1,20 +1,11 @@
 import { AcademyGallery } from '@/components/academy-gallery'
 import { AcademyHero, AcademyTeam, CoachingFees, Branches } from '@/components/academy-details'
-import { PlatformFeaturesSection } from '@/components/platform-features'
-import { LearningRoadmapSection } from '@/components/learning-roadmap'
-import { UpcomingEventsSection } from '@/components/upcoming-events'
-import { FaqSection } from '@/components/faq-section'
-import { ContactSection } from '@/components/contact-section'
-
-import { DailyPuzzle } from '@/components/daily-puzzle'
-import { fetchDailyPuzzle } from './fetchDailyPuzzle'
 import { academyConfig } from '@/config/academy.config'
 import { getServerSideURL } from '@/utilities/getURL'
 
 export const revalidate = 600
 
 export default async function Page() {
-  const dailyPuzzle = await fetchDailyPuzzle()
   const siteUrl = getServerSideURL()
 
   const jsonLd = {
@@ -57,16 +48,10 @@ export default async function Page() {
       />
 
       <AcademyHero />
-      <AcademyGallery preview />
-      <CoachingFees />
       <AcademyTeam />
+      <AcademyGallery preview />
       <Branches />
-      <DailyPuzzle puzzle={dailyPuzzle} />
-      <UpcomingEventsSection />
-      <PlatformFeaturesSection />
-      <LearningRoadmapSection />
-      <FaqSection />
-      <ContactSection />
+      <CoachingFees />
     </main>
   )
 }

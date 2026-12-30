@@ -18,7 +18,7 @@ import {
 } from 'lucide-react'
 import { getPayload } from 'payload'
 import configPromise from '@payload-config'
-import { PaymentPreferences } from '@/components/payment/payment-preferences'
+
 import { requirePortalUser } from '@/lib/auth/portal-access'
 import { Button } from '@/components/ui/button'
 import { Badge } from '@/components/ui/badge'
@@ -170,6 +170,8 @@ export default async function DashboardPage({
         }
         actions={
           <div className="flex flex-wrap items-center gap-2">
+            <Link href="/games/external" className="p-2 text-sm underline">Practice history</Link>
+            <Link href="/resources" className="p-2 text-sm underline">Worksheets</Link>
             {plan === 'none' && (
               <Button
                 asChild
@@ -179,14 +181,14 @@ export default async function DashboardPage({
               >
                 <Link href="/plans">
                   <Sparkles aria-hidden="true" className="mr-1.5 size-3.5 text-primary" />
-                  Upgrade Plan
+                  Coaching fees
                 </Link>
               </Button>
             )}
             <Button asChild size="sm" className="rounded-xl text-xs font-semibold">
-              <Link href="/dashboard/book-session">
+              <Link href="https://wa.me/919629223331?text=Please%20share%20private%20coaching%20rates">
                 <Video aria-hidden="true" className="mr-1.5 size-3.5" />
-                Book 1-on-1 Class
+                Enquire on WhatsApp
               </Link>
             </Button>
           </div>
@@ -543,7 +545,7 @@ export default async function DashboardPage({
                 variant="ghost"
                 className="h-8 text-xs font-semibold text-primary"
               >
-                <Link href="/dashboard/book-session">+ Book</Link>
+                <Link href="https://wa.me/919629223331?text=Please%20share%20private%20coaching%20rates">+ Book</Link>
               </Button>
             </div>
 
@@ -556,7 +558,7 @@ export default async function DashboardPage({
                   Get dedicated private coaching, game analysis, or opening prep.
                 </p>
                 <Button asChild size="sm" className="rounded-xl text-xs">
-                  <Link href="/dashboard/book-session">
+                  <Link href="https://wa.me/919629223331?text=Please%20share%20private%20coaching%20rates">
                     Book a 1-on-1 Class
                     <ArrowRight aria-hidden="true" className="ml-1.5 size-3.5" />
                   </Link>
@@ -753,7 +755,7 @@ export default async function DashboardPage({
             </div>
           </section>
 
-          <PaymentPreferences />
+
         </div>
       </div>
     </div>

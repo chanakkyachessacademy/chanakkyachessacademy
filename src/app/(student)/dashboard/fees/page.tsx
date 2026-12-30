@@ -3,8 +3,8 @@ import { AlertCircle, CheckCircle2, CreditCard, Receipt } from 'lucide-react'
 import config from '@payload-config'
 import { requirePortalUser } from '@/lib/auth/portal-access'
 import { academyPaymentId } from '@/lib/academy/checkout'
-import { AcademyCheckoutButton } from '@/components/payment/academy-checkout-button'
-import { PaymentPreferences } from '@/components/payment/payment-preferences'
+
+
 import { Badge } from '@/components/ui/badge'
 import { PortalEmptyState, PortalPageHeader } from '@/components/portal/portal-ui'
 
@@ -172,7 +172,7 @@ export default async function AcademyFeesPage({
                             <span className="font-mono text-lg font-extrabold tabular-nums text-foreground">
                               {formatMoney(amount, currency)}
                             </span>
-                            <AcademyCheckoutButton id={id} kind="fee" />
+                            <a className="underline" href="https://wa.me/919629223331?text=Please%20share%20fee%20payment%20details">Pay via WhatsApp</a>
                           </div>
                         </li>
                       )
@@ -227,7 +227,7 @@ export default async function AcademyFeesPage({
         </div>
 
         <div className="lg:col-span-4">
-          <PaymentPreferences />
+
         </div>
       </div>
     </div>

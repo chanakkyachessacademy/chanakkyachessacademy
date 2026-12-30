@@ -21,7 +21,12 @@ export const DEFAULT_LICHESS_PUZZLE: DailyPuzzleType = {
 /**
  * Collection of fallback chess puzzles used when no puzzle exists in the database.
  */
-export const DUMMY_PUZZLES: DailyPuzzleType[] = [DEFAULT_LICHESS_PUZZLE];
+import positions from './starter-positions.json'
+export const DUMMY_PUZZLES: DailyPuzzleType[] = positions.map(([fen,move],i)=>({
+ id:'starter-'+i,fen,whoToMove:'white',difficulty:'beginner',title:'Checkmate in one · '+(i+1),
+ puzzleDate:new Date().toISOString(),theme:'Mate in 1',solutionPgn:'1. '+move,
+ solutionExplanation:move+' delivers checkmate.'
+}))
 
 /**
  * Get a random puzzle from the fallback collection.

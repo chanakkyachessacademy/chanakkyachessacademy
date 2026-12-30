@@ -118,7 +118,7 @@ export function DailyPuzzle({ puzzle, showHeader = true }: DailyPuzzleProps) {
     }, [puzzle]);
 
     async function syncSolve(moves = solutionMoves) {
-        if (!puzzle?.id || !/^[\da-f]{24}$/i.test(puzzle.id)) return;
+        if (!puzzle?.id || !/^(?:[\da-f]{24}|starter-\d+)$/i.test(puzzle.id)) return;
         setSolveSaveFailed(false);
         try {
             setSolveSaveFailed(!await savePuzzleSolve(puzzle.id, moves));

@@ -11,7 +11,7 @@ export function nextActivityDay(time: number) {
   return new Date((Math.floor((time + ist) / day) + 1) * day - ist)
 }
 
-type Counts = { wins: number; losses: number; draws: number }
+type Counts = { wins: number; losses: number; draws: number; formats?: Record<string, number> }
 export type Activity = { checked: number; days: Record<string, Counts> }
 
 export function summarizeActivity(records: Activity[], now: number) {
@@ -57,10 +57,14 @@ export async function loadActivity(
   const days = Object.fromEntries(
     Object.entries(previous?.days ?? {}).filter(([date]) => date >= oldest && date < start),
   )
-  function add(time: number, outcome: keyof Counts) {
+  function add(time: number, outcome: 'wins' | 'losses' | 'draws', format?: string) {
     if (!Number.isFinite(time) || time < since || time > now) return
     const counts = (days[academyDay(time)] ??= { wins: 0, losses: 0, draws: 0 })
     counts[outcome]++
+    if (format) {
+      const formats = (counts.formats ??= {})
+      formats[format] = (formats[format] ?? 0) + 1
+    }
   }
   if (provider === 'lichess') {
     const raw = await request(
@@ -77,7 +81,15 @@ export async function loadActivity(
         continue
       const side = ['white', 'black'].find((color) => game.players[color].user?.id === username)
       if (side && (game.winner || ['draw', 'stalemate'].includes(game.status))) {
-        add(game.createdAt, !game.winner ? 'draws' : game.winner === side ? 'wins' : 'losses')
+        add(
+          game.createdAt,
+          !game.winner ? 'draws' : game.winner === side ? 'wins' : 'losses',
+          game.speed
+            ? 'Lichess · ' +
+                game.speed +
+                (game.clock ? ' ' + game.clock.initial + 's + ' + game.clock.increment + 's' : '')
+            : undefined,
+        )
       }
     }
   } else {
@@ -98,7 +110,13 @@ export async function loadActivity(
         )
         if (!side || !game.end_time) continue
         const won = game.white.result === 'win' || game.black.result === 'win'
-        add(game.end_time * 1000, side.result === 'win' ? 'wins' : won ? 'losses' : 'draws')
+        add(
+          game.end_time * 1000,
+          side.result === 'win' ? 'wins' : won ? 'losses' : 'draws',
+          game.time_class
+            ? 'Chess.com · ' + game.time_class + ' ' + (game.time_control ?? '')
+            : undefined,
+        )
       }
       cursor.setUTCMonth(cursor.getUTCMonth() + 1)
     }

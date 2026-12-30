@@ -11874,14 +11874,14 @@ For a local walkthrough, open module 31 in `/test-guide` on the client demo, or 
 
 - **Role and start.** Guest at `/`.
 - **Action.** At /, 360px — inspect Classes & fees.
-- **Expected.** Visible link points to #pricing
+- **Expected.** Visible link points to /plans
 - **Evidence.** Record the browser result and any assertion mismatch.
 
 **[70-6](http://localhost:3000/test-guide/session?step=70-6) 360px — inspect Meet the team**
 
 - **Role and start.** Guest at `/`.
 - **Action.** At /, 360px — inspect Meet the team.
-- **Expected.** Visible link points to #coaches
+- **Expected.** Visible link points to /coaches
 - **Evidence.** Record the browser result and any assertion mismatch.
 
 **[70-7](http://localhost:3000/test-guide/session?step=70-7) 360px — inspect Courses**
@@ -11898,116 +11898,116 @@ For a local walkthrough, open module 31 in `/test-guide` on the client demo, or 
 - **Expected.** Visible link points to /play
 - **Evidence.** Record the browser result and any assertion mismatch.
 
-**[70-9](http://localhost:3000/test-guide/session?step=70-9) 360px — inspect Book private coaching**
+**[70-9](http://localhost:3000/test-guide/session?step=70-9) 360px — inspect Ask about private coaching rates**
 
 - **Role and start.** Guest at `/`.
-- **Action.** At /, 360px — inspect Book private coaching.
-- **Expected.** Visible link points to /dashboard/book-session
+- **Action.** At /, 360px — inspect Ask about private coaching rates.
+- **Expected.** Visible link points to https://wa.me/919629223331?text=Please%20share%20one-to-one%20coaching%20rates
 - **Evidence.** Record the browser result and any assertion mismatch.
 
-**[70-10](http://localhost:3000/test-guide/session?step=70-10) 360px — inspect Platform memberships**
+**[70-10](http://localhost:3000/test-guide/session?step=70-10) 360px — inspect Arrange payment on WhatsApp**
 
 - **Role and start.** Guest at `/`.
-- **Action.** At /, 360px — inspect Platform memberships.
-- **Expected.** Visible link points to /plans#membership
-- **Evidence.** Record the browser result and any assertion mismatch.
-
-**[70-11](http://localhost:3000/test-guide/session?step=70-11) 360px — inspect Ask on WhatsApp**
-
-- **Role and start.** Guest at `/`.
-- **Action.** At /, 360px — inspect Ask on WhatsApp.
+- **Action.** At /, 360px — inspect Arrange payment on WhatsApp.
 - **Expected.** Visible link points to https://wa.me/919629223331
 - **Evidence.** Record the browser result and any assertion mismatch.
 
-**[70-12](http://localhost:3000/test-guide/session?step=70-12) 360px — inspect Call +91 96292 23331**
+**[70-11](http://localhost:3000/test-guide/session?step=70-11) 360px — inspect Call +91 96292 23331**
 
 - **Role and start.** Guest at `/`.
 - **Action.** At /, 360px — inspect Call +91 96292 23331.
 - **Expected.** Visible link points to tel:+919629223331
 - **Evidence.** Record the browser result and any assertion mismatch.
 
-**[70-13](http://localhost:3000/test-guide/session?step=70-13) 360px — inspect Instagram @chanakkya_chess_academy**
+**[70-12](http://localhost:3000/test-guide/session?step=70-12) 360px — inspect Instagram @chanakkya_chess_academy**
 
 - **Role and start.** Guest at `/`.
 - **Action.** At /, 360px — inspect Instagram @chanakkya_chess_academy.
 - **Expected.** Visible link points to https://www.instagram.com/chanakkya_chess_academy/
 - **Evidence.** Record the browser result and any assertion mismatch.
 
-**[70-14](http://localhost:3000/test-guide/session?step=70-14) 360px — inspect Ananchaperumal Pavanasam**
+**[70-13](http://localhost:3000/test-guide/session?step=70-13) 360px — inspect Ananchaperumal Pavanasam**
 
 - **Role and start.** Guest at `/`.
 - **Action.** At /, 360px — inspect Ananchaperumal Pavanasam.
 - **Expected.** Coach portrait 1 and credential “FIDE Master” appear together.
 - **Evidence.** Record the browser result and any assertion mismatch.
 
-**[70-15](http://localhost:3000/test-guide/session?step=70-15) 360px — inspect R. Vinodh**
+**[70-14](http://localhost:3000/test-guide/session?step=70-14) 360px — inspect R. Vinodh**
 
 - **Role and start.** Guest at `/`.
 - **Action.** At /, 360px — inspect R. Vinodh.
 - **Expected.** Coach portrait 75 and credential “21 years” appear together.
 - **Evidence.** Record the browser result and any assertion mismatch.
 
-**[70-16](http://localhost:3000/test-guide/session?step=70-16) 360px — inspect Ganesh Aranganathan**
+**[70-15](http://localhost:3000/test-guide/session?step=70-15) 360px — inspect Ganesh Aranganathan**
 
 - **Role and start.** Guest at `/`.
 - **Action.** At /, 360px — inspect Ganesh Aranganathan.
 - **Expected.** Coach portrait 2 and credential “university chess player” appear together.
 - **Evidence.** Record the browser result and any assertion mismatch.
 
-**[70-17](http://localhost:3000/test-guide/session?step=70-17) 360px — inspect Praveendar Sing C.**
+**[70-16](http://localhost:3000/test-guide/session?step=70-16) 360px — inspect Praveendar Sing C.**
 
 - **Role and start.** Guest at `/`.
 - **Action.** At /, 360px — inspect Praveendar Sing C..
-- **Expected.** Coach portrait 4 and credential “State Senior Arbiter” appear together.
+- **Expected.** Coach portrait 4 and credential “Senior State Arbiter” appear together.
 - **Evidence.** Record the browser result and any assertion mismatch.
 
-**[70-18](http://localhost:3000/test-guide/session?step=70-18) 360px — compare In person fees**
+**[70-17](http://localhost:3000/test-guide/session?step=70-17) 360px — compare In person fees**
 
 - **Role and start.** Guest at `/`.
 - **Action.** At /, 360px — compare In person fees.
 - **Expected.** ₹700 per month
 - **Evidence.** Record the browser result and any assertion mismatch.
 
-**[70-19](http://localhost:3000/test-guide/session?step=70-19) 360px — compare Online worldwide fees**
+**[70-18](http://localhost:3000/test-guide/session?step=70-18) 360px — compare Online worldwide fees**
 
 - **Role and start.** Guest at `/`.
 - **Action.** At /, 360px — compare Online worldwide fees.
 - **Expected.** ₹2,000–₹7,000 per month
 - **Evidence.** Record the browser result and any assertion mismatch.
 
-**[70-20](http://localhost:3000/test-guide/session?step=70-20) 360px — find Ladies Club, Block 26**
+**[70-19](http://localhost:3000/test-guide/session?step=70-19) 360px — find Ladies Club, Block 26**
 
 - **Role and start.** Guest at `/`.
 - **Action.** At /, 360px — find Ladies Club, Block 26.
 - **Expected.** One branch lists Ladies Club, Block 26
 - **Evidence.** Record the browser result and any assertion mismatch.
 
-**[70-21](http://localhost:3000/test-guide/session?step=70-21) 360px — find Ragevenda City**
+**[70-20](http://localhost:3000/test-guide/session?step=70-20) 360px — find Ragevenda City**
 
 - **Role and start.** Guest at `/`.
 - **Action.** At /, 360px — find Ragevenda City.
 - **Expected.** One branch lists Ragevenda City
 - **Evidence.** Record the browser result and any assertion mismatch.
 
-**[70-22](http://localhost:3000/test-guide/session?step=70-22) 360px — find Arch Gate**
+**[70-21](http://localhost:3000/test-guide/session?step=70-21) 360px — find Arch Gate**
 
 - **Role and start.** Guest at `/`.
 - **Action.** At /, 360px — find Arch Gate.
 - **Expected.** One branch lists Arch Gate
 - **Evidence.** Record the browser result and any assertion mismatch.
 
-**[70-23](http://localhost:3000/test-guide/session?step=70-23) 360px — find Mulli School**
+**[70-22](http://localhost:3000/test-guide/session?step=70-22) 360px — find Mullai School**
 
 - **Role and start.** Guest at `/`.
-- **Action.** At /, 360px — find Mulli School.
-- **Expected.** One branch lists Mulli School
+- **Action.** At /, 360px — find Mullai School.
+- **Expected.** One branch lists Mullai School
 - **Evidence.** Record the browser result and any assertion mismatch.
 
-**[70-24](http://localhost:3000/test-guide/session?step=70-24) 360px — find Saradharam Building**
+**[70-23](http://localhost:3000/test-guide/session?step=70-23) 360px — find Chidambaram (Online)**
 
 - **Role and start.** Guest at `/`.
-- **Action.** At /, 360px — find Saradharam Building.
-- **Expected.** One branch lists Saradharam Building
+- **Action.** At /, 360px — find Chidambaram (Online).
+- **Expected.** One branch lists Chidambaram (Online)
+- **Evidence.** Record the browser result and any assertion mismatch.
+
+**[70-24](http://localhost:3000/test-guide/session?step=70-24) 360px — check official site label and branch count**
+
+- **Role and start.** Guest at `/`.
+- **Action.** At /, 360px — check official site label and branch count.
+- **Expected.** Official website and four branches are shown.
 - **Evidence.** Record the browser result and any assertion mismatch.
 
 **[70-25](http://localhost:3000/test-guide/session?step=70-25) 360px — count highlights**
@@ -12098,7 +12098,7 @@ For a local walkthrough, open module 31 in `/test-guide` on the client demo, or 
 
 - **Role and start.** Guest at `/`.
 - **Action.** At /, 360px — choose in-person classes.
-- **Expected.** All five branches are available and selection is mandatory.
+- **Expected.** All three in-person branches are available and selection is mandatory.
 - **Evidence.** Record the browser result and any assertion mismatch.
 
 **[70-38](http://localhost:3000/test-guide/session?step=70-38) 360px — switch to online classes**
@@ -12164,14 +12164,14 @@ For a local walkthrough, open module 31 in `/test-guide` on the client demo, or 
 
 - **Role and start.** Guest at `/`.
 - **Action.** At /, 390px — inspect Classes & fees.
-- **Expected.** Visible link points to #pricing
+- **Expected.** Visible link points to /plans
 - **Evidence.** Record the browser result and any assertion mismatch.
 
 **[71-6](http://localhost:3000/test-guide/session?step=71-6) 390px — inspect Meet the team**
 
 - **Role and start.** Guest at `/`.
 - **Action.** At /, 390px — inspect Meet the team.
-- **Expected.** Visible link points to #coaches
+- **Expected.** Visible link points to /coaches
 - **Evidence.** Record the browser result and any assertion mismatch.
 
 **[71-7](http://localhost:3000/test-guide/session?step=71-7) 390px — inspect Courses**
@@ -12188,116 +12188,116 @@ For a local walkthrough, open module 31 in `/test-guide` on the client demo, or 
 - **Expected.** Visible link points to /play
 - **Evidence.** Record the browser result and any assertion mismatch.
 
-**[71-9](http://localhost:3000/test-guide/session?step=71-9) 390px — inspect Book private coaching**
+**[71-9](http://localhost:3000/test-guide/session?step=71-9) 390px — inspect Ask about private coaching rates**
 
 - **Role and start.** Guest at `/`.
-- **Action.** At /, 390px — inspect Book private coaching.
-- **Expected.** Visible link points to /dashboard/book-session
+- **Action.** At /, 390px — inspect Ask about private coaching rates.
+- **Expected.** Visible link points to https://wa.me/919629223331?text=Please%20share%20one-to-one%20coaching%20rates
 - **Evidence.** Record the browser result and any assertion mismatch.
 
-**[71-10](http://localhost:3000/test-guide/session?step=71-10) 390px — inspect Platform memberships**
+**[71-10](http://localhost:3000/test-guide/session?step=71-10) 390px — inspect Arrange payment on WhatsApp**
 
 - **Role and start.** Guest at `/`.
-- **Action.** At /, 390px — inspect Platform memberships.
-- **Expected.** Visible link points to /plans#membership
-- **Evidence.** Record the browser result and any assertion mismatch.
-
-**[71-11](http://localhost:3000/test-guide/session?step=71-11) 390px — inspect Ask on WhatsApp**
-
-- **Role and start.** Guest at `/`.
-- **Action.** At /, 390px — inspect Ask on WhatsApp.
+- **Action.** At /, 390px — inspect Arrange payment on WhatsApp.
 - **Expected.** Visible link points to https://wa.me/919629223331
 - **Evidence.** Record the browser result and any assertion mismatch.
 
-**[71-12](http://localhost:3000/test-guide/session?step=71-12) 390px — inspect Call +91 96292 23331**
+**[71-11](http://localhost:3000/test-guide/session?step=71-11) 390px — inspect Call +91 96292 23331**
 
 - **Role and start.** Guest at `/`.
 - **Action.** At /, 390px — inspect Call +91 96292 23331.
 - **Expected.** Visible link points to tel:+919629223331
 - **Evidence.** Record the browser result and any assertion mismatch.
 
-**[71-13](http://localhost:3000/test-guide/session?step=71-13) 390px — inspect Instagram @chanakkya_chess_academy**
+**[71-12](http://localhost:3000/test-guide/session?step=71-12) 390px — inspect Instagram @chanakkya_chess_academy**
 
 - **Role and start.** Guest at `/`.
 - **Action.** At /, 390px — inspect Instagram @chanakkya_chess_academy.
 - **Expected.** Visible link points to https://www.instagram.com/chanakkya_chess_academy/
 - **Evidence.** Record the browser result and any assertion mismatch.
 
-**[71-14](http://localhost:3000/test-guide/session?step=71-14) 390px — inspect Ananchaperumal Pavanasam**
+**[71-13](http://localhost:3000/test-guide/session?step=71-13) 390px — inspect Ananchaperumal Pavanasam**
 
 - **Role and start.** Guest at `/`.
 - **Action.** At /, 390px — inspect Ananchaperumal Pavanasam.
 - **Expected.** Coach portrait 1 and credential “FIDE Master” appear together.
 - **Evidence.** Record the browser result and any assertion mismatch.
 
-**[71-15](http://localhost:3000/test-guide/session?step=71-15) 390px — inspect R. Vinodh**
+**[71-14](http://localhost:3000/test-guide/session?step=71-14) 390px — inspect R. Vinodh**
 
 - **Role and start.** Guest at `/`.
 - **Action.** At /, 390px — inspect R. Vinodh.
 - **Expected.** Coach portrait 75 and credential “21 years” appear together.
 - **Evidence.** Record the browser result and any assertion mismatch.
 
-**[71-16](http://localhost:3000/test-guide/session?step=71-16) 390px — inspect Ganesh Aranganathan**
+**[71-15](http://localhost:3000/test-guide/session?step=71-15) 390px — inspect Ganesh Aranganathan**
 
 - **Role and start.** Guest at `/`.
 - **Action.** At /, 390px — inspect Ganesh Aranganathan.
 - **Expected.** Coach portrait 2 and credential “university chess player” appear together.
 - **Evidence.** Record the browser result and any assertion mismatch.
 
-**[71-17](http://localhost:3000/test-guide/session?step=71-17) 390px — inspect Praveendar Sing C.**
+**[71-16](http://localhost:3000/test-guide/session?step=71-16) 390px — inspect Praveendar Sing C.**
 
 - **Role and start.** Guest at `/`.
 - **Action.** At /, 390px — inspect Praveendar Sing C..
-- **Expected.** Coach portrait 4 and credential “State Senior Arbiter” appear together.
+- **Expected.** Coach portrait 4 and credential “Senior State Arbiter” appear together.
 - **Evidence.** Record the browser result and any assertion mismatch.
 
-**[71-18](http://localhost:3000/test-guide/session?step=71-18) 390px — compare In person fees**
+**[71-17](http://localhost:3000/test-guide/session?step=71-17) 390px — compare In person fees**
 
 - **Role and start.** Guest at `/`.
 - **Action.** At /, 390px — compare In person fees.
 - **Expected.** ₹700 per month
 - **Evidence.** Record the browser result and any assertion mismatch.
 
-**[71-19](http://localhost:3000/test-guide/session?step=71-19) 390px — compare Online worldwide fees**
+**[71-18](http://localhost:3000/test-guide/session?step=71-18) 390px — compare Online worldwide fees**
 
 - **Role and start.** Guest at `/`.
 - **Action.** At /, 390px — compare Online worldwide fees.
 - **Expected.** ₹2,000–₹7,000 per month
 - **Evidence.** Record the browser result and any assertion mismatch.
 
-**[71-20](http://localhost:3000/test-guide/session?step=71-20) 390px — find Ladies Club, Block 26**
+**[71-19](http://localhost:3000/test-guide/session?step=71-19) 390px — find Ladies Club, Block 26**
 
 - **Role and start.** Guest at `/`.
 - **Action.** At /, 390px — find Ladies Club, Block 26.
 - **Expected.** One branch lists Ladies Club, Block 26
 - **Evidence.** Record the browser result and any assertion mismatch.
 
-**[71-21](http://localhost:3000/test-guide/session?step=71-21) 390px — find Ragevenda City**
+**[71-20](http://localhost:3000/test-guide/session?step=71-20) 390px — find Ragevenda City**
 
 - **Role and start.** Guest at `/`.
 - **Action.** At /, 390px — find Ragevenda City.
 - **Expected.** One branch lists Ragevenda City
 - **Evidence.** Record the browser result and any assertion mismatch.
 
-**[71-22](http://localhost:3000/test-guide/session?step=71-22) 390px — find Arch Gate**
+**[71-21](http://localhost:3000/test-guide/session?step=71-21) 390px — find Arch Gate**
 
 - **Role and start.** Guest at `/`.
 - **Action.** At /, 390px — find Arch Gate.
 - **Expected.** One branch lists Arch Gate
 - **Evidence.** Record the browser result and any assertion mismatch.
 
-**[71-23](http://localhost:3000/test-guide/session?step=71-23) 390px — find Mulli School**
+**[71-22](http://localhost:3000/test-guide/session?step=71-22) 390px — find Mullai School**
 
 - **Role and start.** Guest at `/`.
-- **Action.** At /, 390px — find Mulli School.
-- **Expected.** One branch lists Mulli School
+- **Action.** At /, 390px — find Mullai School.
+- **Expected.** One branch lists Mullai School
 - **Evidence.** Record the browser result and any assertion mismatch.
 
-**[71-24](http://localhost:3000/test-guide/session?step=71-24) 390px — find Saradharam Building**
+**[71-23](http://localhost:3000/test-guide/session?step=71-23) 390px — find Chidambaram (Online)**
 
 - **Role and start.** Guest at `/`.
-- **Action.** At /, 390px — find Saradharam Building.
-- **Expected.** One branch lists Saradharam Building
+- **Action.** At /, 390px — find Chidambaram (Online).
+- **Expected.** One branch lists Chidambaram (Online)
+- **Evidence.** Record the browser result and any assertion mismatch.
+
+**[71-24](http://localhost:3000/test-guide/session?step=71-24) 390px — check official site label and branch count**
+
+- **Role and start.** Guest at `/`.
+- **Action.** At /, 390px — check official site label and branch count.
+- **Expected.** Official website and four branches are shown.
 - **Evidence.** Record the browser result and any assertion mismatch.
 
 **[71-25](http://localhost:3000/test-guide/session?step=71-25) 390px — count highlights**
@@ -12388,7 +12388,7 @@ For a local walkthrough, open module 31 in `/test-guide` on the client demo, or 
 
 - **Role and start.** Guest at `/`.
 - **Action.** At /, 390px — choose in-person classes.
-- **Expected.** All five branches are available and selection is mandatory.
+- **Expected.** All three in-person branches are available and selection is mandatory.
 - **Evidence.** Record the browser result and any assertion mismatch.
 
 **[71-38](http://localhost:3000/test-guide/session?step=71-38) 390px — switch to online classes**
@@ -12454,14 +12454,14 @@ For a local walkthrough, open module 31 in `/test-guide` on the client demo, or 
 
 - **Role and start.** Guest at `/`.
 - **Action.** At /, 768px — inspect Classes & fees.
-- **Expected.** Visible link points to #pricing
+- **Expected.** Visible link points to /plans
 - **Evidence.** Record the browser result and any assertion mismatch.
 
 **[72-6](http://localhost:3000/test-guide/session?step=72-6) 768px — inspect Meet the team**
 
 - **Role and start.** Guest at `/`.
 - **Action.** At /, 768px — inspect Meet the team.
-- **Expected.** Visible link points to #coaches
+- **Expected.** Visible link points to /coaches
 - **Evidence.** Record the browser result and any assertion mismatch.
 
 **[72-7](http://localhost:3000/test-guide/session?step=72-7) 768px — inspect Courses**
@@ -12478,116 +12478,116 @@ For a local walkthrough, open module 31 in `/test-guide` on the client demo, or 
 - **Expected.** Visible link points to /play
 - **Evidence.** Record the browser result and any assertion mismatch.
 
-**[72-9](http://localhost:3000/test-guide/session?step=72-9) 768px — inspect Book private coaching**
+**[72-9](http://localhost:3000/test-guide/session?step=72-9) 768px — inspect Ask about private coaching rates**
 
 - **Role and start.** Guest at `/`.
-- **Action.** At /, 768px — inspect Book private coaching.
-- **Expected.** Visible link points to /dashboard/book-session
+- **Action.** At /, 768px — inspect Ask about private coaching rates.
+- **Expected.** Visible link points to https://wa.me/919629223331?text=Please%20share%20one-to-one%20coaching%20rates
 - **Evidence.** Record the browser result and any assertion mismatch.
 
-**[72-10](http://localhost:3000/test-guide/session?step=72-10) 768px — inspect Platform memberships**
+**[72-10](http://localhost:3000/test-guide/session?step=72-10) 768px — inspect Arrange payment on WhatsApp**
 
 - **Role and start.** Guest at `/`.
-- **Action.** At /, 768px — inspect Platform memberships.
-- **Expected.** Visible link points to /plans#membership
-- **Evidence.** Record the browser result and any assertion mismatch.
-
-**[72-11](http://localhost:3000/test-guide/session?step=72-11) 768px — inspect Ask on WhatsApp**
-
-- **Role and start.** Guest at `/`.
-- **Action.** At /, 768px — inspect Ask on WhatsApp.
+- **Action.** At /, 768px — inspect Arrange payment on WhatsApp.
 - **Expected.** Visible link points to https://wa.me/919629223331
 - **Evidence.** Record the browser result and any assertion mismatch.
 
-**[72-12](http://localhost:3000/test-guide/session?step=72-12) 768px — inspect Call +91 96292 23331**
+**[72-11](http://localhost:3000/test-guide/session?step=72-11) 768px — inspect Call +91 96292 23331**
 
 - **Role and start.** Guest at `/`.
 - **Action.** At /, 768px — inspect Call +91 96292 23331.
 - **Expected.** Visible link points to tel:+919629223331
 - **Evidence.** Record the browser result and any assertion mismatch.
 
-**[72-13](http://localhost:3000/test-guide/session?step=72-13) 768px — inspect Instagram @chanakkya_chess_academy**
+**[72-12](http://localhost:3000/test-guide/session?step=72-12) 768px — inspect Instagram @chanakkya_chess_academy**
 
 - **Role and start.** Guest at `/`.
 - **Action.** At /, 768px — inspect Instagram @chanakkya_chess_academy.
 - **Expected.** Visible link points to https://www.instagram.com/chanakkya_chess_academy/
 - **Evidence.** Record the browser result and any assertion mismatch.
 
-**[72-14](http://localhost:3000/test-guide/session?step=72-14) 768px — inspect Ananchaperumal Pavanasam**
+**[72-13](http://localhost:3000/test-guide/session?step=72-13) 768px — inspect Ananchaperumal Pavanasam**
 
 - **Role and start.** Guest at `/`.
 - **Action.** At /, 768px — inspect Ananchaperumal Pavanasam.
 - **Expected.** Coach portrait 1 and credential “FIDE Master” appear together.
 - **Evidence.** Record the browser result and any assertion mismatch.
 
-**[72-15](http://localhost:3000/test-guide/session?step=72-15) 768px — inspect R. Vinodh**
+**[72-14](http://localhost:3000/test-guide/session?step=72-14) 768px — inspect R. Vinodh**
 
 - **Role and start.** Guest at `/`.
 - **Action.** At /, 768px — inspect R. Vinodh.
 - **Expected.** Coach portrait 75 and credential “21 years” appear together.
 - **Evidence.** Record the browser result and any assertion mismatch.
 
-**[72-16](http://localhost:3000/test-guide/session?step=72-16) 768px — inspect Ganesh Aranganathan**
+**[72-15](http://localhost:3000/test-guide/session?step=72-15) 768px — inspect Ganesh Aranganathan**
 
 - **Role and start.** Guest at `/`.
 - **Action.** At /, 768px — inspect Ganesh Aranganathan.
 - **Expected.** Coach portrait 2 and credential “university chess player” appear together.
 - **Evidence.** Record the browser result and any assertion mismatch.
 
-**[72-17](http://localhost:3000/test-guide/session?step=72-17) 768px — inspect Praveendar Sing C.**
+**[72-16](http://localhost:3000/test-guide/session?step=72-16) 768px — inspect Praveendar Sing C.**
 
 - **Role and start.** Guest at `/`.
 - **Action.** At /, 768px — inspect Praveendar Sing C..
-- **Expected.** Coach portrait 4 and credential “State Senior Arbiter” appear together.
+- **Expected.** Coach portrait 4 and credential “Senior State Arbiter” appear together.
 - **Evidence.** Record the browser result and any assertion mismatch.
 
-**[72-18](http://localhost:3000/test-guide/session?step=72-18) 768px — compare In person fees**
+**[72-17](http://localhost:3000/test-guide/session?step=72-17) 768px — compare In person fees**
 
 - **Role and start.** Guest at `/`.
 - **Action.** At /, 768px — compare In person fees.
 - **Expected.** ₹700 per month
 - **Evidence.** Record the browser result and any assertion mismatch.
 
-**[72-19](http://localhost:3000/test-guide/session?step=72-19) 768px — compare Online worldwide fees**
+**[72-18](http://localhost:3000/test-guide/session?step=72-18) 768px — compare Online worldwide fees**
 
 - **Role and start.** Guest at `/`.
 - **Action.** At /, 768px — compare Online worldwide fees.
 - **Expected.** ₹2,000–₹7,000 per month
 - **Evidence.** Record the browser result and any assertion mismatch.
 
-**[72-20](http://localhost:3000/test-guide/session?step=72-20) 768px — find Ladies Club, Block 26**
+**[72-19](http://localhost:3000/test-guide/session?step=72-19) 768px — find Ladies Club, Block 26**
 
 - **Role and start.** Guest at `/`.
 - **Action.** At /, 768px — find Ladies Club, Block 26.
 - **Expected.** One branch lists Ladies Club, Block 26
 - **Evidence.** Record the browser result and any assertion mismatch.
 
-**[72-21](http://localhost:3000/test-guide/session?step=72-21) 768px — find Ragevenda City**
+**[72-20](http://localhost:3000/test-guide/session?step=72-20) 768px — find Ragevenda City**
 
 - **Role and start.** Guest at `/`.
 - **Action.** At /, 768px — find Ragevenda City.
 - **Expected.** One branch lists Ragevenda City
 - **Evidence.** Record the browser result and any assertion mismatch.
 
-**[72-22](http://localhost:3000/test-guide/session?step=72-22) 768px — find Arch Gate**
+**[72-21](http://localhost:3000/test-guide/session?step=72-21) 768px — find Arch Gate**
 
 - **Role and start.** Guest at `/`.
 - **Action.** At /, 768px — find Arch Gate.
 - **Expected.** One branch lists Arch Gate
 - **Evidence.** Record the browser result and any assertion mismatch.
 
-**[72-23](http://localhost:3000/test-guide/session?step=72-23) 768px — find Mulli School**
+**[72-22](http://localhost:3000/test-guide/session?step=72-22) 768px — find Mullai School**
 
 - **Role and start.** Guest at `/`.
-- **Action.** At /, 768px — find Mulli School.
-- **Expected.** One branch lists Mulli School
+- **Action.** At /, 768px — find Mullai School.
+- **Expected.** One branch lists Mullai School
 - **Evidence.** Record the browser result and any assertion mismatch.
 
-**[72-24](http://localhost:3000/test-guide/session?step=72-24) 768px — find Saradharam Building**
+**[72-23](http://localhost:3000/test-guide/session?step=72-23) 768px — find Chidambaram (Online)**
 
 - **Role and start.** Guest at `/`.
-- **Action.** At /, 768px — find Saradharam Building.
-- **Expected.** One branch lists Saradharam Building
+- **Action.** At /, 768px — find Chidambaram (Online).
+- **Expected.** One branch lists Chidambaram (Online)
+- **Evidence.** Record the browser result and any assertion mismatch.
+
+**[72-24](http://localhost:3000/test-guide/session?step=72-24) 768px — check official site label and branch count**
+
+- **Role and start.** Guest at `/`.
+- **Action.** At /, 768px — check official site label and branch count.
+- **Expected.** Official website and four branches are shown.
 - **Evidence.** Record the browser result and any assertion mismatch.
 
 **[72-25](http://localhost:3000/test-guide/session?step=72-25) 768px — count highlights**
@@ -12678,7 +12678,7 @@ For a local walkthrough, open module 31 in `/test-guide` on the client demo, or 
 
 - **Role and start.** Guest at `/`.
 - **Action.** At /, 768px — choose in-person classes.
-- **Expected.** All five branches are available and selection is mandatory.
+- **Expected.** All three in-person branches are available and selection is mandatory.
 - **Evidence.** Record the browser result and any assertion mismatch.
 
 **[72-38](http://localhost:3000/test-guide/session?step=72-38) 768px — switch to online classes**
@@ -12744,14 +12744,14 @@ For a local walkthrough, open module 31 in `/test-guide` on the client demo, or 
 
 - **Role and start.** Guest at `/`.
 - **Action.** At /, 1440px — inspect Classes & fees.
-- **Expected.** Visible link points to #pricing
+- **Expected.** Visible link points to /plans
 - **Evidence.** Record the browser result and any assertion mismatch.
 
 **[73-6](http://localhost:3000/test-guide/session?step=73-6) 1440px — inspect Meet the team**
 
 - **Role and start.** Guest at `/`.
 - **Action.** At /, 1440px — inspect Meet the team.
-- **Expected.** Visible link points to #coaches
+- **Expected.** Visible link points to /coaches
 - **Evidence.** Record the browser result and any assertion mismatch.
 
 **[73-7](http://localhost:3000/test-guide/session?step=73-7) 1440px — inspect Courses**
@@ -12768,116 +12768,116 @@ For a local walkthrough, open module 31 in `/test-guide` on the client demo, or 
 - **Expected.** Visible link points to /play
 - **Evidence.** Record the browser result and any assertion mismatch.
 
-**[73-9](http://localhost:3000/test-guide/session?step=73-9) 1440px — inspect Book private coaching**
+**[73-9](http://localhost:3000/test-guide/session?step=73-9) 1440px — inspect Ask about private coaching rates**
 
 - **Role and start.** Guest at `/`.
-- **Action.** At /, 1440px — inspect Book private coaching.
-- **Expected.** Visible link points to /dashboard/book-session
+- **Action.** At /, 1440px — inspect Ask about private coaching rates.
+- **Expected.** Visible link points to https://wa.me/919629223331?text=Please%20share%20one-to-one%20coaching%20rates
 - **Evidence.** Record the browser result and any assertion mismatch.
 
-**[73-10](http://localhost:3000/test-guide/session?step=73-10) 1440px — inspect Platform memberships**
+**[73-10](http://localhost:3000/test-guide/session?step=73-10) 1440px — inspect Arrange payment on WhatsApp**
 
 - **Role and start.** Guest at `/`.
-- **Action.** At /, 1440px — inspect Platform memberships.
-- **Expected.** Visible link points to /plans#membership
-- **Evidence.** Record the browser result and any assertion mismatch.
-
-**[73-11](http://localhost:3000/test-guide/session?step=73-11) 1440px — inspect Ask on WhatsApp**
-
-- **Role and start.** Guest at `/`.
-- **Action.** At /, 1440px — inspect Ask on WhatsApp.
+- **Action.** At /, 1440px — inspect Arrange payment on WhatsApp.
 - **Expected.** Visible link points to https://wa.me/919629223331
 - **Evidence.** Record the browser result and any assertion mismatch.
 
-**[73-12](http://localhost:3000/test-guide/session?step=73-12) 1440px — inspect Call +91 96292 23331**
+**[73-11](http://localhost:3000/test-guide/session?step=73-11) 1440px — inspect Call +91 96292 23331**
 
 - **Role and start.** Guest at `/`.
 - **Action.** At /, 1440px — inspect Call +91 96292 23331.
 - **Expected.** Visible link points to tel:+919629223331
 - **Evidence.** Record the browser result and any assertion mismatch.
 
-**[73-13](http://localhost:3000/test-guide/session?step=73-13) 1440px — inspect Instagram @chanakkya_chess_academy**
+**[73-12](http://localhost:3000/test-guide/session?step=73-12) 1440px — inspect Instagram @chanakkya_chess_academy**
 
 - **Role and start.** Guest at `/`.
 - **Action.** At /, 1440px — inspect Instagram @chanakkya_chess_academy.
 - **Expected.** Visible link points to https://www.instagram.com/chanakkya_chess_academy/
 - **Evidence.** Record the browser result and any assertion mismatch.
 
-**[73-14](http://localhost:3000/test-guide/session?step=73-14) 1440px — inspect Ananchaperumal Pavanasam**
+**[73-13](http://localhost:3000/test-guide/session?step=73-13) 1440px — inspect Ananchaperumal Pavanasam**
 
 - **Role and start.** Guest at `/`.
 - **Action.** At /, 1440px — inspect Ananchaperumal Pavanasam.
 - **Expected.** Coach portrait 1 and credential “FIDE Master” appear together.
 - **Evidence.** Record the browser result and any assertion mismatch.
 
-**[73-15](http://localhost:3000/test-guide/session?step=73-15) 1440px — inspect R. Vinodh**
+**[73-14](http://localhost:3000/test-guide/session?step=73-14) 1440px — inspect R. Vinodh**
 
 - **Role and start.** Guest at `/`.
 - **Action.** At /, 1440px — inspect R. Vinodh.
 - **Expected.** Coach portrait 75 and credential “21 years” appear together.
 - **Evidence.** Record the browser result and any assertion mismatch.
 
-**[73-16](http://localhost:3000/test-guide/session?step=73-16) 1440px — inspect Ganesh Aranganathan**
+**[73-15](http://localhost:3000/test-guide/session?step=73-15) 1440px — inspect Ganesh Aranganathan**
 
 - **Role and start.** Guest at `/`.
 - **Action.** At /, 1440px — inspect Ganesh Aranganathan.
 - **Expected.** Coach portrait 2 and credential “university chess player” appear together.
 - **Evidence.** Record the browser result and any assertion mismatch.
 
-**[73-17](http://localhost:3000/test-guide/session?step=73-17) 1440px — inspect Praveendar Sing C.**
+**[73-16](http://localhost:3000/test-guide/session?step=73-16) 1440px — inspect Praveendar Sing C.**
 
 - **Role and start.** Guest at `/`.
 - **Action.** At /, 1440px — inspect Praveendar Sing C..
-- **Expected.** Coach portrait 4 and credential “State Senior Arbiter” appear together.
+- **Expected.** Coach portrait 4 and credential “Senior State Arbiter” appear together.
 - **Evidence.** Record the browser result and any assertion mismatch.
 
-**[73-18](http://localhost:3000/test-guide/session?step=73-18) 1440px — compare In person fees**
+**[73-17](http://localhost:3000/test-guide/session?step=73-17) 1440px — compare In person fees**
 
 - **Role and start.** Guest at `/`.
 - **Action.** At /, 1440px — compare In person fees.
 - **Expected.** ₹700 per month
 - **Evidence.** Record the browser result and any assertion mismatch.
 
-**[73-19](http://localhost:3000/test-guide/session?step=73-19) 1440px — compare Online worldwide fees**
+**[73-18](http://localhost:3000/test-guide/session?step=73-18) 1440px — compare Online worldwide fees**
 
 - **Role and start.** Guest at `/`.
 - **Action.** At /, 1440px — compare Online worldwide fees.
 - **Expected.** ₹2,000–₹7,000 per month
 - **Evidence.** Record the browser result and any assertion mismatch.
 
-**[73-20](http://localhost:3000/test-guide/session?step=73-20) 1440px — find Ladies Club, Block 26**
+**[73-19](http://localhost:3000/test-guide/session?step=73-19) 1440px — find Ladies Club, Block 26**
 
 - **Role and start.** Guest at `/`.
 - **Action.** At /, 1440px — find Ladies Club, Block 26.
 - **Expected.** One branch lists Ladies Club, Block 26
 - **Evidence.** Record the browser result and any assertion mismatch.
 
-**[73-21](http://localhost:3000/test-guide/session?step=73-21) 1440px — find Ragevenda City**
+**[73-20](http://localhost:3000/test-guide/session?step=73-20) 1440px — find Ragevenda City**
 
 - **Role and start.** Guest at `/`.
 - **Action.** At /, 1440px — find Ragevenda City.
 - **Expected.** One branch lists Ragevenda City
 - **Evidence.** Record the browser result and any assertion mismatch.
 
-**[73-22](http://localhost:3000/test-guide/session?step=73-22) 1440px — find Arch Gate**
+**[73-21](http://localhost:3000/test-guide/session?step=73-21) 1440px — find Arch Gate**
 
 - **Role and start.** Guest at `/`.
 - **Action.** At /, 1440px — find Arch Gate.
 - **Expected.** One branch lists Arch Gate
 - **Evidence.** Record the browser result and any assertion mismatch.
 
-**[73-23](http://localhost:3000/test-guide/session?step=73-23) 1440px — find Mulli School**
+**[73-22](http://localhost:3000/test-guide/session?step=73-22) 1440px — find Mullai School**
 
 - **Role and start.** Guest at `/`.
-- **Action.** At /, 1440px — find Mulli School.
-- **Expected.** One branch lists Mulli School
+- **Action.** At /, 1440px — find Mullai School.
+- **Expected.** One branch lists Mullai School
 - **Evidence.** Record the browser result and any assertion mismatch.
 
-**[73-24](http://localhost:3000/test-guide/session?step=73-24) 1440px — find Saradharam Building**
+**[73-23](http://localhost:3000/test-guide/session?step=73-23) 1440px — find Chidambaram (Online)**
 
 - **Role and start.** Guest at `/`.
-- **Action.** At /, 1440px — find Saradharam Building.
-- **Expected.** One branch lists Saradharam Building
+- **Action.** At /, 1440px — find Chidambaram (Online).
+- **Expected.** One branch lists Chidambaram (Online)
+- **Evidence.** Record the browser result and any assertion mismatch.
+
+**[73-24](http://localhost:3000/test-guide/session?step=73-24) 1440px — check official site label and branch count**
+
+- **Role and start.** Guest at `/`.
+- **Action.** At /, 1440px — check official site label and branch count.
+- **Expected.** Official website and four branches are shown.
 - **Evidence.** Record the browser result and any assertion mismatch.
 
 **[73-25](http://localhost:3000/test-guide/session?step=73-25) 1440px — count highlights**
@@ -12968,7 +12968,7 @@ For a local walkthrough, open module 31 in `/test-guide` on the client demo, or 
 
 - **Role and start.** Guest at `/`.
 - **Action.** At /, 1440px — choose in-person classes.
-- **Expected.** All five branches are available and selection is mandatory.
+- **Expected.** All three in-person branches are available and selection is mandatory.
 - **Evidence.** Record the browser result and any assertion mismatch.
 
 **[73-38](http://localhost:3000/test-guide/session?step=73-38) 1440px — switch to online classes**

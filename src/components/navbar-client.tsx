@@ -139,7 +139,7 @@ const RESERVED_SIDEBAR_HREFS = new Set([
   "/video-classes",
   "/courses",
   "/puzzles",
-  "/book-session",
+  "/plans",
   "/fen-converter",
   "/play",
   "/games",
@@ -272,7 +272,7 @@ export function NavbarClient({
       pulseDot: true,
     },
     {
-      href: "/book-session",
+      href: "/plans",
       label: "1-on-1 Private Coaching",
       icon: Users,
       iconClassName: "text-indigo-500",
@@ -325,12 +325,20 @@ export function NavbarClient({
   ];
 
   const exploreLinks: SidebarLinkItem[] = [
+{label:'Coaching team',href:'/coaches',icon:ExternalLink,iconClassName:'text-primary'},
+{label:'Branches',href:'/branches',icon:ExternalLink,iconClassName:'text-primary'},
+{label:'Upcoming events',href:'/events',icon:ExternalLink,iconClassName:'text-primary'},
+{label:'Chess tools',href:'/tools',icon:ExternalLink,iconClassName:'text-primary'},
+{label:'Learning roadmap',href:'/roadmap',icon:ExternalLink,iconClassName:'text-primary'},
+{label:'Worksheets',href:'/resources',icon:ExternalLink,iconClassName:'text-primary'},
+{label:'FAQ',href:'/faq',icon:ExternalLink,iconClassName:'text-primary'},
+
     {
       href: "/plans",
-      label: "Pricing & Membership Plans",
+      label: "Coaching fees",
       icon: Crown,
       iconClassName: "text-primary",
-      badge: "Save 60%",
+      badge: "Monthly",
       badgeVariant: "default",
       badgeClassName: "bg-primary text-primary-foreground font-bold",
       highlight: true,
@@ -376,10 +384,10 @@ export function NavbarClient({
           {/* ===================== DESKTOP NAVIGATION ===================== */}
           <nav
             aria-label="Primary Navigation"
-            className="hidden 2xl:flex items-center gap-1 shrink-0 whitespace-nowrap"
+            className="hidden lg:flex items-center gap-1 shrink-0 whitespace-nowrap"
           >
             <DesktopNavigationDropdowns currentPath={pathname} />
-            {desktopExtraLinks.map((item) => (
+            {desktopExtraLinks.filter(item=>!["/posts","/contact"].includes(item.href)).slice(0,1).map((item) => (
               <Link
                 key={item.name + item.href}
                 href={item.href}
@@ -396,7 +404,7 @@ export function NavbarClient({
           </nav>
 
           {/* ===================== USER ACTIONS (DESKTOP) ===================== */}
-          <div className="hidden 2xl:flex items-center gap-2 shrink-0">
+          <div className="hidden lg:flex items-center gap-2 shrink-0">
             <div className="flex items-center gap-1 border-r pr-2 mr-0.5 border-border/60">
               <Button
                 variant="ghost"
@@ -449,7 +457,7 @@ export function NavbarClient({
                   href="/login"
                   className="text-xs font-semibold text-muted-foreground hover:text-foreground px-3 py-1.5 rounded-full hover:bg-muted/50 transition-colors"
                 >
-                  Login
+                  Player Login
                 </Link>
                 <Button
                   asChild
@@ -463,7 +471,7 @@ export function NavbarClient({
           </div>
 
           {/* ===================== MOBILE & TABLET TRIGGER ===================== */}
-          <div className="flex shrink-0 items-center gap-1 2xl:hidden">
+          <div className="flex shrink-0 items-center gap-1 lg:hidden">
             <ThemeToggle size="icon" className="h-8 w-8" />
             <Button
               variant="ghost"
@@ -578,7 +586,7 @@ export function NavbarClient({
                           className="text-muted-foreground hover:text-foreground font-medium flex items-center gap-1"
                         >
                           <CreditCard className="w-3 h-3 text-amber-500" />
-                          Manage Plan
+                          Coaching fees
                         </Link>
                       </div>
                     </div>
@@ -598,7 +606,7 @@ export function NavbarClient({
                       <div className="grid grid-cols-2 gap-2 pt-1">
                         <Button asChild variant="outline" size="sm" className="rounded-xl font-semibold">
                           <Link href="/login" onClick={() => setOpen(false)}>
-                            Login
+                            Player Login
                           </Link>
                         </Button>
                         <Button
@@ -716,7 +724,7 @@ export function NavbarClient({
                     <div className="grid grid-cols-2 gap-2">
                       <Button asChild variant="outline" className="rounded-xl h-10 font-semibold">
                         <Link href="/login" onClick={() => setOpen(false)}>
-                          Login
+                          Player Login
                         </Link>
                       </Button>
                       <Button

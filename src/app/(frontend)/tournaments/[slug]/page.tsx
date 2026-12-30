@@ -13,7 +13,7 @@ import { Card, CardContent } from '@/components/ui/card'
 import { Badge } from '@/components/ui/badge'
 import { registerForTournament } from './register'
 import { TournamentRegistration } from './registration'
-import { AcademyCheckoutButton } from '@/components/payment/academy-checkout-button'
+
 import { getCompetition } from '@/lib/chess/tournament-competition'
 import { competitionStandings } from '@/lib/chess/tournament-pairings'
 import { tournamentHolds } from '@/lib/academy/checkout'
@@ -198,7 +198,7 @@ export default async function TournamentDetailPage({ params }: TournamentDetailP
                   All remaining tournament seats are held or registered.
                 </p>
               ) : user ? (
-                <AcademyCheckoutButton id={tournament.id} kind="tournament" />
+                <a className="underline" href="https://wa.me/919629223331?text=Please%20share%20tournament%20payment%20details">Arrange payment on WhatsApp</a>
               ) : (
                 <Link
                   className="font-medium text-primary"

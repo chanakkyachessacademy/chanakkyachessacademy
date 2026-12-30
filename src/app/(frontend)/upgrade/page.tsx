@@ -1,5 +1,2 @@
-import { redirect } from 'next/navigation'
-
-export default function UpgradeRedirectPage() {
-  redirect('/plans')
-}
+import {redirect} from 'next/navigation'
+export default function Page(){redirect('/plans')}

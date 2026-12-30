@@ -1,5 +1,5 @@
 import type { CollectionConfig } from 'payload'
-import { anyone } from '../access/anyone'
+import { authenticated } from '../access/authenticated'
 import { isCoachOrAdmin, isAdmin } from '@/access/attendance'
 import { isAdminField } from '@/access/user-access'
 import { pairingFormats } from '@/lib/chess/tournament-pairings'
@@ -14,7 +14,7 @@ export const Tournaments: CollectionConfig = {
   },
   access: {
     create: isCoachOrAdmin,
-    read: anyone,
+    read: authenticated,
     update: isCoachOrAdmin,
     delete: isAdmin,
   },

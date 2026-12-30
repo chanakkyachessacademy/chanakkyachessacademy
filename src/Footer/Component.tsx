@@ -74,9 +74,9 @@ export async function Footer({ brand }: { brand?: AcademyDisplay }) {
   ]
 
   return (
-    <footer className="bg-secondary/30 border-t border-border/40 pt-16 pb-10">
+    <footer className="bg-secondary/30 border-t border-border/40 pt-8 pb-5">
       <div className="container px-4 md:px-6 mx-auto">
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-10 lg:gap-12 mb-14">
+        <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-5 mb-6">
           {/* Column 1: Academy Branding & Mission */}
           <div className="space-y-4">
             <Logo brand={brand} />
@@ -143,7 +143,7 @@ export async function Footer({ brand }: { brand?: AcademyDisplay }) {
                     className="flex items-center gap-2.5 hover:text-primary transition-colors group"
                   >
                     <Mail className="w-4 h-4 text-primary shrink-0 group-hover:scale-110 transition-transform" />
-                    <span>{academyConfig.contact.email}</span>
+                    <span className="min-w-0 [overflow-wrap:anywhere]">{academyConfig.contact.email}</span>
                   </a>
                 </li>
               )}

@@ -1,3 +1,4 @@
+import {PracticeHistory} from '@/components/PracticeHistory'
 import Link from 'next/link'
 import { revalidatePath } from 'next/cache'
 import { readActivity } from '@/lib/chess/activity-store'
@@ -53,6 +54,7 @@ export default async function ExternalGamesPage() {
             : accounts.length ? <p>Waiting for updated game counts. Profiles sync daily.</p> : null}
           <p className="text-muted-foreground">Save a public profile to share activity with your assigned coaches. Complete one standard game on either site each day (India time). Counts update daily.</p>
         </section>}
+        {user && <PracticeHistory />}
         {user ? <ExternalGameReview
           profiles={{ 'chess-com': user.chessProfiles?.chessCom ?? '', lichess: user.chessProfiles?.lichess ?? '' }}
           saveProfile={saveProfile} /> : (

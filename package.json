@@ -20,6 +20,7 @@
     "test": "pnpm run test:int && pnpm run test:e2e",
     "seed:walkthrough": "tsx scripts/walkthrough/seed-fixtures.ts",
     "demo:client": "node scripts/client-demo.mjs",
+    "test:chanakkya": "tsx scripts/walkthrough/chanakkya-browser.ts",
     "test:walkthrough": "tsx scripts/walkthrough/run.ts",
     "test:quick": "vitest run --config ./vitest.config.mts",
     "test:all": "pnpm exec tsc --noEmit && pnpm run lint && pnpm run test:int && pnpm run test:e2e",

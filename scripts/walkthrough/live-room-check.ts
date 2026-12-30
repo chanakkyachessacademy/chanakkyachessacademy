@@ -1,3 +1,4 @@
+import { checkCourses } from './check-courses'
 import { chromium, webkit, expect, type Page } from '@playwright/test'
 import { mkdir, writeFile } from 'node:fs/promises'
 import { localTestPersonas } from '../../src/lib/qa-personas'
@@ -70,8 +71,14 @@ try {
   const createURL = await createLink.getAttribute('href')
   expect(createURL).toBe('/coach/classrooms/new')
   await coach.goto(createURL!, { waitUntil: 'domcontentloaded', timeout: 120000 })
+  // A summary update confirms the interactive form is ready before filling controlled inputs.
+  await expect(async () => {
+    await coach.getByText('Schedule for later', { exact: true }).click()
+    await expect(btn(coach, 'Schedule classroom')).toBeVisible({ timeout: 1500 })
+  }).toPass({ timeout: 30000 })
+  await coach.getByText('Right now', { exact: true }).click()
   await coach.getByLabel('Classroom title').fill(title)
-  await coach.locator('#classroom-batch').selectOption({ label: 'Walkthrough practice cohort' })
+  await coach.locator('#classroom-batch').selectOption({ label: process.env.QA_BATCH || 'Walkthrough practice cohort' })
   await coach.getByLabel('Meeting link').fill('https://meet.google.com/abc-defg-hij')
   await btn(coach, 'Start now').click()
   await coach.getByText('Teaching board', { exact: true }).waitFor()
@@ -94,6 +101,10 @@ try {
   const headers = { Origin: baseURL }
   const state = async (page: Page) => (await page.request.get(api, { headers })).json()
   expect((await student.request.patch(api, { headers, data: { move: 'e4' } })).status()).toBe(403)
+  if (process.env.QA_ACADEMY_COURSES === '1') {
+    await checkCourses(coach, student)
+    pass('Curriculum sync, storage and recovery')
+  }
   await expect(coach.getByText(/Lesson plans ·/)).toBeVisible()
   await coach.getByText(/Lesson plans ·/).click()
   await btn(coach, 'Add current position').click()

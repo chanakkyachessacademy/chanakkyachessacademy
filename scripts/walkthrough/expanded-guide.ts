@@ -1,3 +1,4 @@
+import { academyModules } from './chanakkya-guide'
 import { expect } from '@playwright/test'
 import type { Locator, Page } from 'playwright'
 import { base, pass, verify, type Check, type Role, type Run } from './context'
@@ -442,5 +443,5 @@ interact(academyJobs, '/admin/globals/payment-settings', 'Stripe settings stay i
   await tab.click({ timeout: 5000 })
 })
 
-expandedModules.push(...uiModules, ...uxModules, ...localDBModules, membershipReportModule, staffAppModule, managementModule, gameActivityModule)
+expandedModules.push(...uiModules, ...uxModules, ...localDBModules, membershipReportModule, staffAppModule, managementModule, gameActivityModule, ...academyModules)
 expandedModules.sort((left, right) => left.number - right.number)

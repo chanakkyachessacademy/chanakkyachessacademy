@@ -67,7 +67,7 @@ const markdown = expandedModules.map(group => `\n### Module ${group.number} — 
 async function sync(file: string, body: string, initial: (text: string, block: string) => string) {
   const source = await readFile(file, 'utf8')
   const block = `${start}\n${body.trimEnd()}\n${end}`
-  const output = source.includes(start) ? source.replace(/<!-- BEGIN expanded academy checks -->[\s\S]*?<!-- END expanded academy checks -->/, () => block) : initial(source, block)
+  const output = source.includes(start) ? source.replace(/<!-- BEGIN expanded academy checks -->[\s\S]*?<!-- END expanded academy checks -->/, () => source.includes(start+'\r\n') ? block.replaceAll('\n','\r\n') : block) : initial(source, block)
   if (process.argv.includes('--check')) {
     if (source !== output) throw Error(`${file} is out of date. Run pnpm exec tsx scripts/walkthrough/sync-expanded-guide.ts`)
   } else if (source !== output) await writeFile(file, output)

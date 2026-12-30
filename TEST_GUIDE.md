@@ -1,5 +1,14 @@
 # Academy Platform — Comprehensive Test Guide & QA Flow
 
+## Chanakkya browser checks
+
+The guide includes 1,409 inherited workflows and 500 Chanakkya checks. Use the local guide at http://localhost:3000/test-guide for the full checklist. Production does not expose the guide.
+
+- Modules 66 to 69 check the 84 gallery items for preview loading, caption association, full image loading and navigation. The expected order and captions come from the approved gallery snapshot.
+- Modules 70 to 73 repeat 41 homepage and admissions checks at 360, 390, 768 and 1440 pixels. Trial responses are simulated in the browser. No enquiry is saved and no WhatsApp message is sent.
+- Run `pnpm test:chanakkya --academy-only` for the 500 checks and `pnpm test:chanakkya --legacy-only` for the inherited guest subset. Both use installed Chrome and the academy production URL. Outputs are `test-results/chanakkya/academy.json` and `legacy.json`. Run `pnpm test:chanakkya` for a combined run in `results.json`. A failed expectation gives a nonzero exit code. Older checks include local fixture titles that can be absent in production.
+- Keep role-based, payment, messaging and database checks on disposable local fixtures. Run `pnpm test:walkthrough --coverage` for mapping validation only.
+
 ### Daily game activity demo (module 65)
 
 Use a dedicated disposable walkthrough database. This exercise replaces both external accounts and saved examples for the sample student. Keep it separate from live accounts and the external provider archive tests. It uses fictional usernames and saved games, so skip live imports and scheduled maintenance during this demo.
@@ -9465,6 +9474,3530 @@ For a local walkthrough, open module 31 in `/test-guide` on the client demo, or 
 - **Action.** As the student, open /coach/activity directly.
 - **Expected.** The student leaves the coach page without seeing another student’s activity.
 - **Evidence.** Record the visible outcome with the role and route. Use today’s disposable game activity fixtures.
+
+
+### Module 66 — Gallery thumbnails
+
+**[66-1](http://localhost:3000/test-guide/session?step=66-1) Photo 1 (asset 17) — inspect the preview**
+
+- **Role and start.** Guest at `/achievements`.
+- **Action.** At /achievements, Photo 1 (asset 17) — inspect the preview.
+- **Expected.** Preview 17-small.webp decodes in the grid.
+- **Evidence.** Record the browser result and any assertion mismatch.
+
+**[66-2](http://localhost:3000/test-guide/session?step=66-2) Photo 2 (asset 71) — inspect the preview**
+
+- **Role and start.** Guest at `/achievements`.
+- **Action.** At /achievements, Photo 2 (asset 71) — inspect the preview.
+- **Expected.** Preview 71-small.webp decodes in the grid.
+- **Evidence.** Record the browser result and any assertion mismatch.
+
+**[66-3](http://localhost:3000/test-guide/session?step=66-3) Photo 3 (asset 25) — inspect the preview**
+
+- **Role and start.** Guest at `/achievements`.
+- **Action.** At /achievements, Photo 3 (asset 25) — inspect the preview.
+- **Expected.** Preview 25-small.webp decodes in the grid.
+- **Evidence.** Record the browser result and any assertion mismatch.
+
+**[66-4](http://localhost:3000/test-guide/session?step=66-4) Photo 4 (asset 44) — inspect the preview**
+
+- **Role and start.** Guest at `/achievements`.
+- **Action.** At /achievements, Photo 4 (asset 44) — inspect the preview.
+- **Expected.** Preview 44-small.webp decodes in the grid.
+- **Evidence.** Record the browser result and any assertion mismatch.
+
+**[66-5](http://localhost:3000/test-guide/session?step=66-5) Photo 5 (asset 84) — inspect the preview**
+
+- **Role and start.** Guest at `/achievements`.
+- **Action.** At /achievements, Photo 5 (asset 84) — inspect the preview.
+- **Expected.** Preview 84-small.webp decodes in the grid.
+- **Evidence.** Record the browser result and any assertion mismatch.
+
+**[66-6](http://localhost:3000/test-guide/session?step=66-6) Photo 6 (asset 36) — inspect the preview**
+
+- **Role and start.** Guest at `/achievements`.
+- **Action.** At /achievements, Photo 6 (asset 36) — inspect the preview.
+- **Expected.** Preview 36-small.webp decodes in the grid.
+- **Evidence.** Record the browser result and any assertion mismatch.
+
+**[66-7](http://localhost:3000/test-guide/session?step=66-7) Photo 7 (asset 61) — inspect the preview**
+
+- **Role and start.** Guest at `/achievements`.
+- **Action.** At /achievements, Photo 7 (asset 61) — inspect the preview.
+- **Expected.** Preview 61-small.webp decodes in the grid.
+- **Evidence.** Record the browser result and any assertion mismatch.
+
+**[66-8](http://localhost:3000/test-guide/session?step=66-8) Photo 8 (asset 30) — inspect the preview**
+
+- **Role and start.** Guest at `/achievements`.
+- **Action.** At /achievements, Photo 8 (asset 30) — inspect the preview.
+- **Expected.** Preview 30-small.webp decodes in the grid.
+- **Evidence.** Record the browser result and any assertion mismatch.
+
+**[66-9](http://localhost:3000/test-guide/session?step=66-9) Photo 9 (asset 5) — inspect the preview**
+
+- **Role and start.** Guest at `/achievements`.
+- **Action.** At /achievements, Photo 9 (asset 5) — inspect the preview.
+- **Expected.** Preview 5-small.webp decodes in the grid.
+- **Evidence.** Record the browser result and any assertion mismatch.
+
+**[66-10](http://localhost:3000/test-guide/session?step=66-10) Photo 10 (asset 6) — inspect the preview**
+
+- **Role and start.** Guest at `/achievements`.
+- **Action.** At /achievements, Photo 10 (asset 6) — inspect the preview.
+- **Expected.** Preview 6-small.webp decodes in the grid.
+- **Evidence.** Record the browser result and any assertion mismatch.
+
+**[66-11](http://localhost:3000/test-guide/session?step=66-11) Photo 11 (asset 7) — inspect the preview**
+
+- **Role and start.** Guest at `/achievements`.
+- **Action.** At /achievements, Photo 11 (asset 7) — inspect the preview.
+- **Expected.** Preview 7-small.webp decodes in the grid.
+- **Evidence.** Record the browser result and any assertion mismatch.
+
+**[66-12](http://localhost:3000/test-guide/session?step=66-12) Photo 12 (asset 8) — inspect the preview**
+
+- **Role and start.** Guest at `/achievements`.
+- **Action.** At /achievements, Photo 12 (asset 8) — inspect the preview.
+- **Expected.** Preview 8-small.webp decodes in the grid.
+- **Evidence.** Record the browser result and any assertion mismatch.
+
+**[66-13](http://localhost:3000/test-guide/session?step=66-13) Photo 13 (asset 9) — inspect the preview**
+
+- **Role and start.** Guest at `/achievements`.
+- **Action.** At /achievements, Photo 13 (asset 9) — inspect the preview.
+- **Expected.** Preview 9-small.webp decodes in the grid.
+- **Evidence.** Record the browser result and any assertion mismatch.
+
+**[66-14](http://localhost:3000/test-guide/session?step=66-14) Photo 14 (asset 10) — inspect the preview**
+
+- **Role and start.** Guest at `/achievements`.
+- **Action.** At /achievements, Photo 14 (asset 10) — inspect the preview.
+- **Expected.** Preview 10-small.webp decodes in the grid.
+- **Evidence.** Record the browser result and any assertion mismatch.
+
+**[66-15](http://localhost:3000/test-guide/session?step=66-15) Photo 15 (asset 11) — inspect the preview**
+
+- **Role and start.** Guest at `/achievements`.
+- **Action.** At /achievements, Photo 15 (asset 11) — inspect the preview.
+- **Expected.** Preview 11-small.webp decodes in the grid.
+- **Evidence.** Record the browser result and any assertion mismatch.
+
+**[66-16](http://localhost:3000/test-guide/session?step=66-16) Photo 16 (asset 12) — inspect the preview**
+
+- **Role and start.** Guest at `/achievements`.
+- **Action.** At /achievements, Photo 16 (asset 12) — inspect the preview.
+- **Expected.** Preview 12-small.webp decodes in the grid.
+- **Evidence.** Record the browser result and any assertion mismatch.
+
+**[66-17](http://localhost:3000/test-guide/session?step=66-17) Photo 17 (asset 13) — inspect the preview**
+
+- **Role and start.** Guest at `/achievements`.
+- **Action.** At /achievements, Photo 17 (asset 13) — inspect the preview.
+- **Expected.** Preview 13-small.webp decodes in the grid.
+- **Evidence.** Record the browser result and any assertion mismatch.
+
+**[66-18](http://localhost:3000/test-guide/session?step=66-18) Photo 18 (asset 14) — inspect the preview**
+
+- **Role and start.** Guest at `/achievements`.
+- **Action.** At /achievements, Photo 18 (asset 14) — inspect the preview.
+- **Expected.** Preview 14-small.webp decodes in the grid.
+- **Evidence.** Record the browser result and any assertion mismatch.
+
+**[66-19](http://localhost:3000/test-guide/session?step=66-19) Photo 19 (asset 15) — inspect the preview**
+
+- **Role and start.** Guest at `/achievements`.
+- **Action.** At /achievements, Photo 19 (asset 15) — inspect the preview.
+- **Expected.** Preview 15-small.webp decodes in the grid.
+- **Evidence.** Record the browser result and any assertion mismatch.
+
+**[66-20](http://localhost:3000/test-guide/session?step=66-20) Photo 20 (asset 16) — inspect the preview**
+
+- **Role and start.** Guest at `/achievements`.
+- **Action.** At /achievements, Photo 20 (asset 16) — inspect the preview.
+- **Expected.** Preview 16-small.webp decodes in the grid.
+- **Evidence.** Record the browser result and any assertion mismatch.
+
+**[66-21](http://localhost:3000/test-guide/session?step=66-21) Photo 21 (asset 18) — inspect the preview**
+
+- **Role and start.** Guest at `/achievements`.
+- **Action.** At /achievements, Photo 21 (asset 18) — inspect the preview.
+- **Expected.** Preview 18-small.webp decodes in the grid.
+- **Evidence.** Record the browser result and any assertion mismatch.
+
+**[66-22](http://localhost:3000/test-guide/session?step=66-22) Photo 22 (asset 19) — inspect the preview**
+
+- **Role and start.** Guest at `/achievements`.
+- **Action.** At /achievements, Photo 22 (asset 19) — inspect the preview.
+- **Expected.** Preview 19-small.webp decodes in the grid.
+- **Evidence.** Record the browser result and any assertion mismatch.
+
+**[66-23](http://localhost:3000/test-guide/session?step=66-23) Photo 23 (asset 20) — inspect the preview**
+
+- **Role and start.** Guest at `/achievements`.
+- **Action.** At /achievements, Photo 23 (asset 20) — inspect the preview.
+- **Expected.** Preview 20-small.webp decodes in the grid.
+- **Evidence.** Record the browser result and any assertion mismatch.
+
+**[66-24](http://localhost:3000/test-guide/session?step=66-24) Photo 24 (asset 21) — inspect the preview**
+
+- **Role and start.** Guest at `/achievements`.
+- **Action.** At /achievements, Photo 24 (asset 21) — inspect the preview.
+- **Expected.** Preview 21-small.webp decodes in the grid.
+- **Evidence.** Record the browser result and any assertion mismatch.
+
+**[66-25](http://localhost:3000/test-guide/session?step=66-25) Photo 25 (asset 22) — inspect the preview**
+
+- **Role and start.** Guest at `/achievements`.
+- **Action.** At /achievements, Photo 25 (asset 22) — inspect the preview.
+- **Expected.** Preview 22-small.webp decodes in the grid.
+- **Evidence.** Record the browser result and any assertion mismatch.
+
+**[66-26](http://localhost:3000/test-guide/session?step=66-26) Photo 26 (asset 23) — inspect the preview**
+
+- **Role and start.** Guest at `/achievements`.
+- **Action.** At /achievements, Photo 26 (asset 23) — inspect the preview.
+- **Expected.** Preview 23-small.webp decodes in the grid.
+- **Evidence.** Record the browser result and any assertion mismatch.
+
+**[66-27](http://localhost:3000/test-guide/session?step=66-27) Photo 27 (asset 24) — inspect the preview**
+
+- **Role and start.** Guest at `/achievements`.
+- **Action.** At /achievements, Photo 27 (asset 24) — inspect the preview.
+- **Expected.** Preview 24-small.webp decodes in the grid.
+- **Evidence.** Record the browser result and any assertion mismatch.
+
+**[66-28](http://localhost:3000/test-guide/session?step=66-28) Photo 28 (asset 26) — inspect the preview**
+
+- **Role and start.** Guest at `/achievements`.
+- **Action.** At /achievements, Photo 28 (asset 26) — inspect the preview.
+- **Expected.** Preview 26-small.webp decodes in the grid.
+- **Evidence.** Record the browser result and any assertion mismatch.
+
+**[66-29](http://localhost:3000/test-guide/session?step=66-29) Photo 29 (asset 27) — inspect the preview**
+
+- **Role and start.** Guest at `/achievements`.
+- **Action.** At /achievements, Photo 29 (asset 27) — inspect the preview.
+- **Expected.** Preview 27-small.webp decodes in the grid.
+- **Evidence.** Record the browser result and any assertion mismatch.
+
+**[66-30](http://localhost:3000/test-guide/session?step=66-30) Photo 30 (asset 28) — inspect the preview**
+
+- **Role and start.** Guest at `/achievements`.
+- **Action.** At /achievements, Photo 30 (asset 28) — inspect the preview.
+- **Expected.** Preview 28-small.webp decodes in the grid.
+- **Evidence.** Record the browser result and any assertion mismatch.
+
+**[66-31](http://localhost:3000/test-guide/session?step=66-31) Photo 31 (asset 29) — inspect the preview**
+
+- **Role and start.** Guest at `/achievements`.
+- **Action.** At /achievements, Photo 31 (asset 29) — inspect the preview.
+- **Expected.** Preview 29-small.webp decodes in the grid.
+- **Evidence.** Record the browser result and any assertion mismatch.
+
+**[66-32](http://localhost:3000/test-guide/session?step=66-32) Photo 32 (asset 31) — inspect the preview**
+
+- **Role and start.** Guest at `/achievements`.
+- **Action.** At /achievements, Photo 32 (asset 31) — inspect the preview.
+- **Expected.** Preview 31-small.webp decodes in the grid.
+- **Evidence.** Record the browser result and any assertion mismatch.
+
+**[66-33](http://localhost:3000/test-guide/session?step=66-33) Photo 33 (asset 32) — inspect the preview**
+
+- **Role and start.** Guest at `/achievements`.
+- **Action.** At /achievements, Photo 33 (asset 32) — inspect the preview.
+- **Expected.** Preview 32-small.webp decodes in the grid.
+- **Evidence.** Record the browser result and any assertion mismatch.
+
+**[66-34](http://localhost:3000/test-guide/session?step=66-34) Photo 34 (asset 33) — inspect the preview**
+
+- **Role and start.** Guest at `/achievements`.
+- **Action.** At /achievements, Photo 34 (asset 33) — inspect the preview.
+- **Expected.** Preview 33-small.webp decodes in the grid.
+- **Evidence.** Record the browser result and any assertion mismatch.
+
+**[66-35](http://localhost:3000/test-guide/session?step=66-35) Photo 35 (asset 34) — inspect the preview**
+
+- **Role and start.** Guest at `/achievements`.
+- **Action.** At /achievements, Photo 35 (asset 34) — inspect the preview.
+- **Expected.** Preview 34-small.webp decodes in the grid.
+- **Evidence.** Record the browser result and any assertion mismatch.
+
+**[66-36](http://localhost:3000/test-guide/session?step=66-36) Photo 36 (asset 35) — inspect the preview**
+
+- **Role and start.** Guest at `/achievements`.
+- **Action.** At /achievements, Photo 36 (asset 35) — inspect the preview.
+- **Expected.** Preview 35-small.webp decodes in the grid.
+- **Evidence.** Record the browser result and any assertion mismatch.
+
+**[66-37](http://localhost:3000/test-guide/session?step=66-37) Photo 37 (asset 37) — inspect the preview**
+
+- **Role and start.** Guest at `/achievements`.
+- **Action.** At /achievements, Photo 37 (asset 37) — inspect the preview.
+- **Expected.** Preview 37-small.webp decodes in the grid.
+- **Evidence.** Record the browser result and any assertion mismatch.
+
+**[66-38](http://localhost:3000/test-guide/session?step=66-38) Photo 38 (asset 38) — inspect the preview**
+
+- **Role and start.** Guest at `/achievements`.
+- **Action.** At /achievements, Photo 38 (asset 38) — inspect the preview.
+- **Expected.** Preview 38-small.webp decodes in the grid.
+- **Evidence.** Record the browser result and any assertion mismatch.
+
+**[66-39](http://localhost:3000/test-guide/session?step=66-39) Photo 39 (asset 39) — inspect the preview**
+
+- **Role and start.** Guest at `/achievements`.
+- **Action.** At /achievements, Photo 39 (asset 39) — inspect the preview.
+- **Expected.** Preview 39-small.webp decodes in the grid.
+- **Evidence.** Record the browser result and any assertion mismatch.
+
+**[66-40](http://localhost:3000/test-guide/session?step=66-40) Photo 40 (asset 40) — inspect the preview**
+
+- **Role and start.** Guest at `/achievements`.
+- **Action.** At /achievements, Photo 40 (asset 40) — inspect the preview.
+- **Expected.** Preview 40-small.webp decodes in the grid.
+- **Evidence.** Record the browser result and any assertion mismatch.
+
+**[66-41](http://localhost:3000/test-guide/session?step=66-41) Photo 41 (asset 41) — inspect the preview**
+
+- **Role and start.** Guest at `/achievements`.
+- **Action.** At /achievements, Photo 41 (asset 41) — inspect the preview.
+- **Expected.** Preview 41-small.webp decodes in the grid.
+- **Evidence.** Record the browser result and any assertion mismatch.
+
+**[66-42](http://localhost:3000/test-guide/session?step=66-42) Photo 42 (asset 42) — inspect the preview**
+
+- **Role and start.** Guest at `/achievements`.
+- **Action.** At /achievements, Photo 42 (asset 42) — inspect the preview.
+- **Expected.** Preview 42-small.webp decodes in the grid.
+- **Evidence.** Record the browser result and any assertion mismatch.
+
+**[66-43](http://localhost:3000/test-guide/session?step=66-43) Photo 43 (asset 43) — inspect the preview**
+
+- **Role and start.** Guest at `/achievements`.
+- **Action.** At /achievements, Photo 43 (asset 43) — inspect the preview.
+- **Expected.** Preview 43-small.webp decodes in the grid.
+- **Evidence.** Record the browser result and any assertion mismatch.
+
+**[66-44](http://localhost:3000/test-guide/session?step=66-44) Photo 44 (asset 45) — inspect the preview**
+
+- **Role and start.** Guest at `/achievements`.
+- **Action.** At /achievements, Photo 44 (asset 45) — inspect the preview.
+- **Expected.** Preview 45-small.webp decodes in the grid.
+- **Evidence.** Record the browser result and any assertion mismatch.
+
+**[66-45](http://localhost:3000/test-guide/session?step=66-45) Photo 45 (asset 46) — inspect the preview**
+
+- **Role and start.** Guest at `/achievements`.
+- **Action.** At /achievements, Photo 45 (asset 46) — inspect the preview.
+- **Expected.** Preview 46-small.webp decodes in the grid.
+- **Evidence.** Record the browser result and any assertion mismatch.
+
+**[66-46](http://localhost:3000/test-guide/session?step=66-46) Photo 46 (asset 47) — inspect the preview**
+
+- **Role and start.** Guest at `/achievements`.
+- **Action.** At /achievements, Photo 46 (asset 47) — inspect the preview.
+- **Expected.** Preview 47-small.webp decodes in the grid.
+- **Evidence.** Record the browser result and any assertion mismatch.
+
+**[66-47](http://localhost:3000/test-guide/session?step=66-47) Photo 47 (asset 48) — inspect the preview**
+
+- **Role and start.** Guest at `/achievements`.
+- **Action.** At /achievements, Photo 47 (asset 48) — inspect the preview.
+- **Expected.** Preview 48-small.webp decodes in the grid.
+- **Evidence.** Record the browser result and any assertion mismatch.
+
+**[66-48](http://localhost:3000/test-guide/session?step=66-48) Photo 48 (asset 49) — inspect the preview**
+
+- **Role and start.** Guest at `/achievements`.
+- **Action.** At /achievements, Photo 48 (asset 49) — inspect the preview.
+- **Expected.** Preview 49-small.webp decodes in the grid.
+- **Evidence.** Record the browser result and any assertion mismatch.
+
+**[66-49](http://localhost:3000/test-guide/session?step=66-49) Photo 49 (asset 50) — inspect the preview**
+
+- **Role and start.** Guest at `/achievements`.
+- **Action.** At /achievements, Photo 49 (asset 50) — inspect the preview.
+- **Expected.** Preview 50-small.webp decodes in the grid.
+- **Evidence.** Record the browser result and any assertion mismatch.
+
+**[66-50](http://localhost:3000/test-guide/session?step=66-50) Photo 50 (asset 51) — inspect the preview**
+
+- **Role and start.** Guest at `/achievements`.
+- **Action.** At /achievements, Photo 50 (asset 51) — inspect the preview.
+- **Expected.** Preview 51-small.webp decodes in the grid.
+- **Evidence.** Record the browser result and any assertion mismatch.
+
+**[66-51](http://localhost:3000/test-guide/session?step=66-51) Photo 51 (asset 52) — inspect the preview**
+
+- **Role and start.** Guest at `/achievements`.
+- **Action.** At /achievements, Photo 51 (asset 52) — inspect the preview.
+- **Expected.** Preview 52-small.webp decodes in the grid.
+- **Evidence.** Record the browser result and any assertion mismatch.
+
+**[66-52](http://localhost:3000/test-guide/session?step=66-52) Photo 52 (asset 53) — inspect the preview**
+
+- **Role and start.** Guest at `/achievements`.
+- **Action.** At /achievements, Photo 52 (asset 53) — inspect the preview.
+- **Expected.** Preview 53-small.webp decodes in the grid.
+- **Evidence.** Record the browser result and any assertion mismatch.
+
+**[66-53](http://localhost:3000/test-guide/session?step=66-53) Photo 53 (asset 54) — inspect the preview**
+
+- **Role and start.** Guest at `/achievements`.
+- **Action.** At /achievements, Photo 53 (asset 54) — inspect the preview.
+- **Expected.** Preview 54-small.webp decodes in the grid.
+- **Evidence.** Record the browser result and any assertion mismatch.
+
+**[66-54](http://localhost:3000/test-guide/session?step=66-54) Photo 54 (asset 55) — inspect the preview**
+
+- **Role and start.** Guest at `/achievements`.
+- **Action.** At /achievements, Photo 54 (asset 55) — inspect the preview.
+- **Expected.** Preview 55-small.webp decodes in the grid.
+- **Evidence.** Record the browser result and any assertion mismatch.
+
+**[66-55](http://localhost:3000/test-guide/session?step=66-55) Photo 55 (asset 56) — inspect the preview**
+
+- **Role and start.** Guest at `/achievements`.
+- **Action.** At /achievements, Photo 55 (asset 56) — inspect the preview.
+- **Expected.** Preview 56-small.webp decodes in the grid.
+- **Evidence.** Record the browser result and any assertion mismatch.
+
+**[66-56](http://localhost:3000/test-guide/session?step=66-56) Photo 56 (asset 57) — inspect the preview**
+
+- **Role and start.** Guest at `/achievements`.
+- **Action.** At /achievements, Photo 56 (asset 57) — inspect the preview.
+- **Expected.** Preview 57-small.webp decodes in the grid.
+- **Evidence.** Record the browser result and any assertion mismatch.
+
+**[66-57](http://localhost:3000/test-guide/session?step=66-57) Photo 57 (asset 58) — inspect the preview**
+
+- **Role and start.** Guest at `/achievements`.
+- **Action.** At /achievements, Photo 57 (asset 58) — inspect the preview.
+- **Expected.** Preview 58-small.webp decodes in the grid.
+- **Evidence.** Record the browser result and any assertion mismatch.
+
+**[66-58](http://localhost:3000/test-guide/session?step=66-58) Photo 58 (asset 59) — inspect the preview**
+
+- **Role and start.** Guest at `/achievements`.
+- **Action.** At /achievements, Photo 58 (asset 59) — inspect the preview.
+- **Expected.** Preview 59-small.webp decodes in the grid.
+- **Evidence.** Record the browser result and any assertion mismatch.
+
+**[66-59](http://localhost:3000/test-guide/session?step=66-59) Photo 59 (asset 60) — inspect the preview**
+
+- **Role and start.** Guest at `/achievements`.
+- **Action.** At /achievements, Photo 59 (asset 60) — inspect the preview.
+- **Expected.** Preview 60-small.webp decodes in the grid.
+- **Evidence.** Record the browser result and any assertion mismatch.
+
+**[66-60](http://localhost:3000/test-guide/session?step=66-60) Photo 60 (asset 62) — inspect the preview**
+
+- **Role and start.** Guest at `/achievements`.
+- **Action.** At /achievements, Photo 60 (asset 62) — inspect the preview.
+- **Expected.** Preview 62-small.webp decodes in the grid.
+- **Evidence.** Record the browser result and any assertion mismatch.
+
+**[66-61](http://localhost:3000/test-guide/session?step=66-61) Photo 61 (asset 63) — inspect the preview**
+
+- **Role and start.** Guest at `/achievements`.
+- **Action.** At /achievements, Photo 61 (asset 63) — inspect the preview.
+- **Expected.** Preview 63-small.webp decodes in the grid.
+- **Evidence.** Record the browser result and any assertion mismatch.
+
+**[66-62](http://localhost:3000/test-guide/session?step=66-62) Photo 62 (asset 64) — inspect the preview**
+
+- **Role and start.** Guest at `/achievements`.
+- **Action.** At /achievements, Photo 62 (asset 64) — inspect the preview.
+- **Expected.** Preview 64-small.webp decodes in the grid.
+- **Evidence.** Record the browser result and any assertion mismatch.
+
+**[66-63](http://localhost:3000/test-guide/session?step=66-63) Photo 63 (asset 65) — inspect the preview**
+
+- **Role and start.** Guest at `/achievements`.
+- **Action.** At /achievements, Photo 63 (asset 65) — inspect the preview.
+- **Expected.** Preview 65-small.webp decodes in the grid.
+- **Evidence.** Record the browser result and any assertion mismatch.
+
+**[66-64](http://localhost:3000/test-guide/session?step=66-64) Photo 64 (asset 66) — inspect the preview**
+
+- **Role and start.** Guest at `/achievements`.
+- **Action.** At /achievements, Photo 64 (asset 66) — inspect the preview.
+- **Expected.** Preview 66-small.webp decodes in the grid.
+- **Evidence.** Record the browser result and any assertion mismatch.
+
+**[66-65](http://localhost:3000/test-guide/session?step=66-65) Photo 65 (asset 67) — inspect the preview**
+
+- **Role and start.** Guest at `/achievements`.
+- **Action.** At /achievements, Photo 65 (asset 67) — inspect the preview.
+- **Expected.** Preview 67-small.webp decodes in the grid.
+- **Evidence.** Record the browser result and any assertion mismatch.
+
+**[66-66](http://localhost:3000/test-guide/session?step=66-66) Photo 66 (asset 68) — inspect the preview**
+
+- **Role and start.** Guest at `/achievements`.
+- **Action.** At /achievements, Photo 66 (asset 68) — inspect the preview.
+- **Expected.** Preview 68-small.webp decodes in the grid.
+- **Evidence.** Record the browser result and any assertion mismatch.
+
+**[66-67](http://localhost:3000/test-guide/session?step=66-67) Photo 67 (asset 69) — inspect the preview**
+
+- **Role and start.** Guest at `/achievements`.
+- **Action.** At /achievements, Photo 67 (asset 69) — inspect the preview.
+- **Expected.** Preview 69-small.webp decodes in the grid.
+- **Evidence.** Record the browser result and any assertion mismatch.
+
+**[66-68](http://localhost:3000/test-guide/session?step=66-68) Photo 68 (asset 70) — inspect the preview**
+
+- **Role and start.** Guest at `/achievements`.
+- **Action.** At /achievements, Photo 68 (asset 70) — inspect the preview.
+- **Expected.** Preview 70-small.webp decodes in the grid.
+- **Evidence.** Record the browser result and any assertion mismatch.
+
+**[66-69](http://localhost:3000/test-guide/session?step=66-69) Photo 69 (asset 78) — inspect the preview**
+
+- **Role and start.** Guest at `/achievements`.
+- **Action.** At /achievements, Photo 69 (asset 78) — inspect the preview.
+- **Expected.** Preview 78-small.webp decodes in the grid.
+- **Evidence.** Record the browser result and any assertion mismatch.
+
+**[66-70](http://localhost:3000/test-guide/session?step=66-70) Photo 70 (asset 79) — inspect the preview**
+
+- **Role and start.** Guest at `/achievements`.
+- **Action.** At /achievements, Photo 70 (asset 79) — inspect the preview.
+- **Expected.** Preview 79-small.webp decodes in the grid.
+- **Evidence.** Record the browser result and any assertion mismatch.
+
+**[66-71](http://localhost:3000/test-guide/session?step=66-71) Photo 71 (asset 80) — inspect the preview**
+
+- **Role and start.** Guest at `/achievements`.
+- **Action.** At /achievements, Photo 71 (asset 80) — inspect the preview.
+- **Expected.** Preview 80-small.webp decodes in the grid.
+- **Evidence.** Record the browser result and any assertion mismatch.
+
+**[66-72](http://localhost:3000/test-guide/session?step=66-72) Photo 72 (asset 81) — inspect the preview**
+
+- **Role and start.** Guest at `/achievements`.
+- **Action.** At /achievements, Photo 72 (asset 81) — inspect the preview.
+- **Expected.** Preview 81-small.webp decodes in the grid.
+- **Evidence.** Record the browser result and any assertion mismatch.
+
+**[66-73](http://localhost:3000/test-guide/session?step=66-73) Photo 73 (asset 82) — inspect the preview**
+
+- **Role and start.** Guest at `/achievements`.
+- **Action.** At /achievements, Photo 73 (asset 82) — inspect the preview.
+- **Expected.** Preview 82-small.webp decodes in the grid.
+- **Evidence.** Record the browser result and any assertion mismatch.
+
+**[66-74](http://localhost:3000/test-guide/session?step=66-74) Photo 74 (asset 83) — inspect the preview**
+
+- **Role and start.** Guest at `/achievements`.
+- **Action.** At /achievements, Photo 74 (asset 83) — inspect the preview.
+- **Expected.** Preview 83-small.webp decodes in the grid.
+- **Evidence.** Record the browser result and any assertion mismatch.
+
+**[66-75](http://localhost:3000/test-guide/session?step=66-75) Photo 75 (asset 1) — inspect the preview**
+
+- **Role and start.** Guest at `/achievements`.
+- **Action.** At /achievements, Photo 75 (asset 1) — inspect the preview.
+- **Expected.** Preview 1-small.webp decodes in the grid.
+- **Evidence.** Record the browser result and any assertion mismatch.
+
+**[66-76](http://localhost:3000/test-guide/session?step=66-76) Photo 76 (asset 72) — inspect the preview**
+
+- **Role and start.** Guest at `/achievements`.
+- **Action.** At /achievements, Photo 76 (asset 72) — inspect the preview.
+- **Expected.** Preview 72-small.webp decodes in the grid.
+- **Evidence.** Record the browser result and any assertion mismatch.
+
+**[66-77](http://localhost:3000/test-guide/session?step=66-77) Photo 77 (asset 73) — inspect the preview**
+
+- **Role and start.** Guest at `/achievements`.
+- **Action.** At /achievements, Photo 77 (asset 73) — inspect the preview.
+- **Expected.** Preview 73-small.webp decodes in the grid.
+- **Evidence.** Record the browser result and any assertion mismatch.
+
+**[66-78](http://localhost:3000/test-guide/session?step=66-78) Photo 78 (asset 74) — inspect the preview**
+
+- **Role and start.** Guest at `/achievements`.
+- **Action.** At /achievements, Photo 78 (asset 74) — inspect the preview.
+- **Expected.** Preview 74-small.webp decodes in the grid.
+- **Evidence.** Record the browser result and any assertion mismatch.
+
+**[66-79](http://localhost:3000/test-guide/session?step=66-79) Photo 79 (asset 75) — inspect the preview**
+
+- **Role and start.** Guest at `/achievements`.
+- **Action.** At /achievements, Photo 79 (asset 75) — inspect the preview.
+- **Expected.** Preview 75-small.webp decodes in the grid.
+- **Evidence.** Record the browser result and any assertion mismatch.
+
+**[66-80](http://localhost:3000/test-guide/session?step=66-80) Photo 80 (asset 76) — inspect the preview**
+
+- **Role and start.** Guest at `/achievements`.
+- **Action.** At /achievements, Photo 80 (asset 76) — inspect the preview.
+- **Expected.** Preview 76-small.webp decodes in the grid.
+- **Evidence.** Record the browser result and any assertion mismatch.
+
+**[66-81](http://localhost:3000/test-guide/session?step=66-81) Photo 81 (asset 77) — inspect the preview**
+
+- **Role and start.** Guest at `/achievements`.
+- **Action.** At /achievements, Photo 81 (asset 77) — inspect the preview.
+- **Expected.** Preview 77-small.webp decodes in the grid.
+- **Evidence.** Record the browser result and any assertion mismatch.
+
+**[66-82](http://localhost:3000/test-guide/session?step=66-82) Photo 82 (asset 2) — inspect the preview**
+
+- **Role and start.** Guest at `/achievements`.
+- **Action.** At /achievements, Photo 82 (asset 2) — inspect the preview.
+- **Expected.** Preview 2-small.webp decodes in the grid.
+- **Evidence.** Record the browser result and any assertion mismatch.
+
+**[66-83](http://localhost:3000/test-guide/session?step=66-83) Photo 83 (asset 3) — inspect the preview**
+
+- **Role and start.** Guest at `/achievements`.
+- **Action.** At /achievements, Photo 83 (asset 3) — inspect the preview.
+- **Expected.** Preview 3-small.webp decodes in the grid.
+- **Evidence.** Record the browser result and any assertion mismatch.
+
+**[66-84](http://localhost:3000/test-guide/session?step=66-84) Photo 84 (asset 4) — inspect the preview**
+
+- **Role and start.** Guest at `/achievements`.
+- **Action.** At /achievements, Photo 84 (asset 4) — inspect the preview.
+- **Expected.** Preview 4-small.webp decodes in the grid.
+- **Evidence.** Record the browser result and any assertion mismatch.
+
+
+### Module 67 — Student captions
+
+**[67-1](http://localhost:3000/test-guide/session?step=67-1) Photo 1 (asset 17) — read the caption**
+
+- **Role and start.** Guest at `/achievements`.
+- **Action.** At /achievements, Photo 1 (asset 17) — read the caption.
+- **Expected.** Jananisree Lokeshkumar · Under-7 state and national player
+- **Evidence.** Record the browser result and any assertion mismatch.
+
+**[67-2](http://localhost:3000/test-guide/session?step=67-2) Photo 2 (asset 71) — read the caption**
+
+- **Role and start.** Guest at `/achievements`.
+- **Action.** At /achievements, Photo 2 (asset 71) — read the caption.
+- **Expected.** Dharun · Canada
+- **Evidence.** Record the browser result and any assertion mismatch.
+
+**[67-3](http://localhost:3000/test-guide/session?step=67-3) Photo 3 (asset 25) — read the caption**
+
+- **Role and start.** Guest at `/achievements`.
+- **Action.** At /achievements, Photo 3 (asset 25) — read the caption.
+- **Expected.** Ghazal Susan Shalu · Tournament highlights
+- **Evidence.** Record the browser result and any assertion mismatch.
+
+**[67-4](http://localhost:3000/test-guide/session?step=67-4) Photo 4 (asset 44) — read the caption**
+
+- **Role and start.** Guest at `/achievements`.
+- **Action.** At /achievements, Photo 4 (asset 44) — read the caption.
+- **Expected.** Suren · Chennai
+- **Evidence.** Record the browser result and any assertion mismatch.
+
+**[67-5](http://localhost:3000/test-guide/session?step=67-5) Photo 5 (asset 84) — read the caption**
+
+- **Role and start.** Guest at `/achievements`.
+- **Action.** At /achievements, Photo 5 (asset 84) — read the caption.
+- **Expected.** Adrena · USA
+- **Evidence.** Record the browser result and any assertion mismatch.
+
+**[67-6](http://localhost:3000/test-guide/session?step=67-6) Photo 6 (asset 36) — read the caption**
+
+- **Role and start.** Guest at `/achievements`.
+- **Action.** At /achievements, Photo 6 (asset 36) — read the caption.
+- **Expected.** Our players in Canada
+- **Evidence.** Record the browser result and any assertion mismatch.
+
+**[67-7](http://localhost:3000/test-guide/session?step=67-7) Photo 7 (asset 61) — read the caption**
+
+- **Role and start.** Guest at `/achievements`.
+- **Action.** At /achievements, Photo 7 (asset 61) — read the caption.
+- **Expected.** Shubana · Qatar
+- **Evidence.** Record the browser result and any assertion mismatch.
+
+**[67-8](http://localhost:3000/test-guide/session?step=67-8) Photo 8 (asset 30) — read the caption**
+
+- **Role and start.** Guest at `/achievements`.
+- **Action.** At /achievements, Photo 8 (asset 30) — read the caption.
+- **Expected.** Ruthvik · Belgium
+- **Evidence.** Record the browser result and any assertion mismatch.
+
+**[67-9](http://localhost:3000/test-guide/session?step=67-9) Photo 9 (asset 5) — read the caption**
+
+- **Role and start.** Guest at `/achievements`.
+- **Action.** At /achievements, Photo 9 (asset 5) — read the caption.
+- **Expected.** Advith · USA
+- **Evidence.** Record the browser result and any assertion mismatch.
+
+**[67-10](http://localhost:3000/test-guide/session?step=67-10) Photo 10 (asset 6) — read the caption**
+
+- **Role and start.** Guest at `/achievements`.
+- **Action.** At /achievements, Photo 10 (asset 6) — read the caption.
+- **Expected.** Jananisree Lokeshkumar · Under-7 state and national player
+- **Evidence.** Record the browser result and any assertion mismatch.
+
+**[67-11](http://localhost:3000/test-guide/session?step=67-11) Photo 11 (asset 7) — read the caption**
+
+- **Role and start.** Guest at `/achievements`.
+- **Action.** At /achievements, Photo 11 (asset 7) — read the caption.
+- **Expected.** Jananisree Lokeshkumar · Under-7 state and national player
+- **Evidence.** Record the browser result and any assertion mismatch.
+
+**[67-12](http://localhost:3000/test-guide/session?step=67-12) Photo 12 (asset 8) — read the caption**
+
+- **Role and start.** Guest at `/achievements`.
+- **Action.** At /achievements, Photo 12 (asset 8) — read the caption.
+- **Expected.** Jananisree Lokeshkumar · Under-7 state and national player
+- **Evidence.** Record the browser result and any assertion mismatch.
+
+**[67-13](http://localhost:3000/test-guide/session?step=67-13) Photo 13 (asset 9) — read the caption**
+
+- **Role and start.** Guest at `/achievements`.
+- **Action.** At /achievements, Photo 13 (asset 9) — read the caption.
+- **Expected.** Jananisree Lokeshkumar · Under-7 state and national player
+- **Evidence.** Record the browser result and any assertion mismatch.
+
+**[67-14](http://localhost:3000/test-guide/session?step=67-14) Photo 14 (asset 10) — read the caption**
+
+- **Role and start.** Guest at `/achievements`.
+- **Action.** At /achievements, Photo 14 (asset 10) — read the caption.
+- **Expected.** Jananisree Lokeshkumar · Under-7 state and national player
+- **Evidence.** Record the browser result and any assertion mismatch.
+
+**[67-15](http://localhost:3000/test-guide/session?step=67-15) Photo 15 (asset 11) — read the caption**
+
+- **Role and start.** Guest at `/achievements`.
+- **Action.** At /achievements, Photo 15 (asset 11) — read the caption.
+- **Expected.** Jananisree Lokeshkumar · Under-7 state and national player
+- **Evidence.** Record the browser result and any assertion mismatch.
+
+**[67-16](http://localhost:3000/test-guide/session?step=67-16) Photo 16 (asset 12) — read the caption**
+
+- **Role and start.** Guest at `/achievements`.
+- **Action.** At /achievements, Photo 16 (asset 12) — read the caption.
+- **Expected.** Jananisree Lokeshkumar · Under-7 state and national player
+- **Evidence.** Record the browser result and any assertion mismatch.
+
+**[67-17](http://localhost:3000/test-guide/session?step=67-17) Photo 17 (asset 13) — read the caption**
+
+- **Role and start.** Guest at `/achievements`.
+- **Action.** At /achievements, Photo 17 (asset 13) — read the caption.
+- **Expected.** Jananisree Lokeshkumar · Under-7 state and national player
+- **Evidence.** Record the browser result and any assertion mismatch.
+
+**[67-18](http://localhost:3000/test-guide/session?step=67-18) Photo 18 (asset 14) — read the caption**
+
+- **Role and start.** Guest at `/achievements`.
+- **Action.** At /achievements, Photo 18 (asset 14) — read the caption.
+- **Expected.** Jananisree Lokeshkumar · Under-7 state and national player
+- **Evidence.** Record the browser result and any assertion mismatch.
+
+**[67-19](http://localhost:3000/test-guide/session?step=67-19) Photo 19 (asset 15) — read the caption**
+
+- **Role and start.** Guest at `/achievements`.
+- **Action.** At /achievements, Photo 19 (asset 15) — read the caption.
+- **Expected.** Jananisree Lokeshkumar · Under-7 state and national player
+- **Evidence.** Record the browser result and any assertion mismatch.
+
+**[67-20](http://localhost:3000/test-guide/session?step=67-20) Photo 20 (asset 16) — read the caption**
+
+- **Role and start.** Guest at `/achievements`.
+- **Action.** At /achievements, Photo 20 (asset 16) — read the caption.
+- **Expected.** Jananisree Lokeshkumar · Under-7 state and national player
+- **Evidence.** Record the browser result and any assertion mismatch.
+
+**[67-21](http://localhost:3000/test-guide/session?step=67-21) Photo 21 (asset 18) — read the caption**
+
+- **Role and start.** Guest at `/achievements`.
+- **Action.** At /achievements, Photo 21 (asset 18) — read the caption.
+- **Expected.** Ghazal Susan Shalu · Tournament highlights
+- **Evidence.** Record the browser result and any assertion mismatch.
+
+**[67-22](http://localhost:3000/test-guide/session?step=67-22) Photo 22 (asset 19) — read the caption**
+
+- **Role and start.** Guest at `/achievements`.
+- **Action.** At /achievements, Photo 22 (asset 19) — read the caption.
+- **Expected.** Ghazal Susan Shalu · Tournament highlights
+- **Evidence.** Record the browser result and any assertion mismatch.
+
+**[67-23](http://localhost:3000/test-guide/session?step=67-23) Photo 23 (asset 20) — read the caption**
+
+- **Role and start.** Guest at `/achievements`.
+- **Action.** At /achievements, Photo 23 (asset 20) — read the caption.
+- **Expected.** Ghazal Susan Shalu · Tournament highlights
+- **Evidence.** Record the browser result and any assertion mismatch.
+
+**[67-24](http://localhost:3000/test-guide/session?step=67-24) Photo 24 (asset 21) — read the caption**
+
+- **Role and start.** Guest at `/achievements`.
+- **Action.** At /achievements, Photo 24 (asset 21) — read the caption.
+- **Expected.** Ghazal Susan Shalu · Tournament highlights
+- **Evidence.** Record the browser result and any assertion mismatch.
+
+**[67-25](http://localhost:3000/test-guide/session?step=67-25) Photo 25 (asset 22) — read the caption**
+
+- **Role and start.** Guest at `/achievements`.
+- **Action.** At /achievements, Photo 25 (asset 22) — read the caption.
+- **Expected.** Ghazal Susan Shalu · Tournament highlights
+- **Evidence.** Record the browser result and any assertion mismatch.
+
+**[67-26](http://localhost:3000/test-guide/session?step=67-26) Photo 26 (asset 23) — read the caption**
+
+- **Role and start.** Guest at `/achievements`.
+- **Action.** At /achievements, Photo 26 (asset 23) — read the caption.
+- **Expected.** Ghazal Susan Shalu · Tournament highlights
+- **Evidence.** Record the browser result and any assertion mismatch.
+
+**[67-27](http://localhost:3000/test-guide/session?step=67-27) Photo 27 (asset 24) — read the caption**
+
+- **Role and start.** Guest at `/achievements`.
+- **Action.** At /achievements, Photo 27 (asset 24) — read the caption.
+- **Expected.** Ghazal Susan Shalu · Tournament highlights
+- **Evidence.** Record the browser result and any assertion mismatch.
+
+**[67-28](http://localhost:3000/test-guide/session?step=67-28) Photo 28 (asset 26) — read the caption**
+
+- **Role and start.** Guest at `/achievements`.
+- **Action.** At /achievements, Photo 28 (asset 26) — read the caption.
+- **Expected.** Ghazal Susan Shalu · Tournament highlights
+- **Evidence.** Record the browser result and any assertion mismatch.
+
+**[67-29](http://localhost:3000/test-guide/session?step=67-29) Photo 29 (asset 27) — read the caption**
+
+- **Role and start.** Guest at `/achievements`.
+- **Action.** At /achievements, Photo 29 (asset 27) — read the caption.
+- **Expected.** Ghazal Susan Shalu · Tournament highlights
+- **Evidence.** Record the browser result and any assertion mismatch.
+
+**[67-30](http://localhost:3000/test-guide/session?step=67-30) Photo 30 (asset 28) — read the caption**
+
+- **Role and start.** Guest at `/achievements`.
+- **Action.** At /achievements, Photo 30 (asset 28) — read the caption.
+- **Expected.** Ghazal Susan Shalu · Tournament highlights
+- **Evidence.** Record the browser result and any assertion mismatch.
+
+**[67-31](http://localhost:3000/test-guide/session?step=67-31) Photo 31 (asset 29) — read the caption**
+
+- **Role and start.** Guest at `/achievements`.
+- **Action.** At /achievements, Photo 31 (asset 29) — read the caption.
+- **Expected.** Ruthvik · Belgium
+- **Evidence.** Record the browser result and any assertion mismatch.
+
+**[67-32](http://localhost:3000/test-guide/session?step=67-32) Photo 32 (asset 31) — read the caption**
+
+- **Role and start.** Guest at `/achievements`.
+- **Action.** At /achievements, Photo 32 (asset 31) — read the caption.
+- **Expected.** Ruthvik · Belgium
+- **Evidence.** Record the browser result and any assertion mismatch.
+
+**[67-33](http://localhost:3000/test-guide/session?step=67-33) Photo 33 (asset 32) — read the caption**
+
+- **Role and start.** Guest at `/achievements`.
+- **Action.** At /achievements, Photo 33 (asset 32) — read the caption.
+- **Expected.** Ruthvik · Belgium
+- **Evidence.** Record the browser result and any assertion mismatch.
+
+**[67-34](http://localhost:3000/test-guide/session?step=67-34) Photo 34 (asset 33) — read the caption**
+
+- **Role and start.** Guest at `/achievements`.
+- **Action.** At /achievements, Photo 34 (asset 33) — read the caption.
+- **Expected.** Ruthvik · Belgium
+- **Evidence.** Record the browser result and any assertion mismatch.
+
+**[67-35](http://localhost:3000/test-guide/session?step=67-35) Photo 35 (asset 34) — read the caption**
+
+- **Role and start.** Guest at `/achievements`.
+- **Action.** At /achievements, Photo 35 (asset 34) — read the caption.
+- **Expected.** Our players in Canada
+- **Evidence.** Record the browser result and any assertion mismatch.
+
+**[67-36](http://localhost:3000/test-guide/session?step=67-36) Photo 36 (asset 35) — read the caption**
+
+- **Role and start.** Guest at `/achievements`.
+- **Action.** At /achievements, Photo 36 (asset 35) — read the caption.
+- **Expected.** Our players in Canada
+- **Evidence.** Record the browser result and any assertion mismatch.
+
+**[67-37](http://localhost:3000/test-guide/session?step=67-37) Photo 37 (asset 37) — read the caption**
+
+- **Role and start.** Guest at `/achievements`.
+- **Action.** At /achievements, Photo 37 (asset 37) — read the caption.
+- **Expected.** Our players in Canada
+- **Evidence.** Record the browser result and any assertion mismatch.
+
+**[67-38](http://localhost:3000/test-guide/session?step=67-38) Photo 38 (asset 38) — read the caption**
+
+- **Role and start.** Guest at `/achievements`.
+- **Action.** At /achievements, Photo 38 (asset 38) — read the caption.
+- **Expected.** Our players in Canada
+- **Evidence.** Record the browser result and any assertion mismatch.
+
+**[67-39](http://localhost:3000/test-guide/session?step=67-39) Photo 39 (asset 39) — read the caption**
+
+- **Role and start.** Guest at `/achievements`.
+- **Action.** At /achievements, Photo 39 (asset 39) — read the caption.
+- **Expected.** Our players in Canada
+- **Evidence.** Record the browser result and any assertion mismatch.
+
+**[67-40](http://localhost:3000/test-guide/session?step=67-40) Photo 40 (asset 40) — read the caption**
+
+- **Role and start.** Guest at `/achievements`.
+- **Action.** At /achievements, Photo 40 (asset 40) — read the caption.
+- **Expected.** Chess community
+- **Evidence.** Record the browser result and any assertion mismatch.
+
+**[67-41](http://localhost:3000/test-guide/session?step=67-41) Photo 41 (asset 41) — read the caption**
+
+- **Role and start.** Guest at `/achievements`.
+- **Action.** At /achievements, Photo 41 (asset 41) — read the caption.
+- **Expected.** Chess community
+- **Evidence.** Record the browser result and any assertion mismatch.
+
+**[67-42](http://localhost:3000/test-guide/session?step=67-42) Photo 42 (asset 42) — read the caption**
+
+- **Role and start.** Guest at `/achievements`.
+- **Action.** At /achievements, Photo 42 (asset 42) — read the caption.
+- **Expected.** Suren · Chennai
+- **Evidence.** Record the browser result and any assertion mismatch.
+
+**[67-43](http://localhost:3000/test-guide/session?step=67-43) Photo 43 (asset 43) — read the caption**
+
+- **Role and start.** Guest at `/achievements`.
+- **Action.** At /achievements, Photo 43 (asset 43) — read the caption.
+- **Expected.** Suren · Chennai
+- **Evidence.** Record the browser result and any assertion mismatch.
+
+**[67-44](http://localhost:3000/test-guide/session?step=67-44) Photo 44 (asset 45) — read the caption**
+
+- **Role and start.** Guest at `/achievements`.
+- **Action.** At /achievements, Photo 44 (asset 45) — read the caption.
+- **Expected.** Suren · Chennai
+- **Evidence.** Record the browser result and any assertion mismatch.
+
+**[67-45](http://localhost:3000/test-guide/session?step=67-45) Photo 45 (asset 46) — read the caption**
+
+- **Role and start.** Guest at `/achievements`.
+- **Action.** At /achievements, Photo 45 (asset 46) — read the caption.
+- **Expected.** Suren · Chennai
+- **Evidence.** Record the browser result and any assertion mismatch.
+
+**[67-46](http://localhost:3000/test-guide/session?step=67-46) Photo 46 (asset 47) — read the caption**
+
+- **Role and start.** Guest at `/achievements`.
+- **Action.** At /achievements, Photo 46 (asset 47) — read the caption.
+- **Expected.** Sivadarhani · Tournament highlights
+- **Evidence.** Record the browser result and any assertion mismatch.
+
+**[67-47](http://localhost:3000/test-guide/session?step=67-47) Photo 47 (asset 48) — read the caption**
+
+- **Role and start.** Guest at `/achievements`.
+- **Action.** At /achievements, Photo 47 (asset 48) — read the caption.
+- **Expected.** Sivadarhani · Tournament highlights
+- **Evidence.** Record the browser result and any assertion mismatch.
+
+**[67-48](http://localhost:3000/test-guide/session?step=67-48) Photo 48 (asset 49) — read the caption**
+
+- **Role and start.** Guest at `/achievements`.
+- **Action.** At /achievements, Photo 48 (asset 49) — read the caption.
+- **Expected.** Sivadarhani · Tournament highlights
+- **Evidence.** Record the browser result and any assertion mismatch.
+
+**[67-49](http://localhost:3000/test-guide/session?step=67-49) Photo 49 (asset 50) — read the caption**
+
+- **Role and start.** Guest at `/achievements`.
+- **Action.** At /achievements, Photo 49 (asset 50) — read the caption.
+- **Expected.** Sivadarhani · Tournament highlights
+- **Evidence.** Record the browser result and any assertion mismatch.
+
+**[67-50](http://localhost:3000/test-guide/session?step=67-50) Photo 50 (asset 51) — read the caption**
+
+- **Role and start.** Guest at `/achievements`.
+- **Action.** At /achievements, Photo 50 (asset 51) — read the caption.
+- **Expected.** Sivadarhani · Tournament highlights
+- **Evidence.** Record the browser result and any assertion mismatch.
+
+**[67-51](http://localhost:3000/test-guide/session?step=67-51) Photo 51 (asset 52) — read the caption**
+
+- **Role and start.** Guest at `/achievements`.
+- **Action.** At /achievements, Photo 51 (asset 52) — read the caption.
+- **Expected.** Sivadarhani · Tournament highlights
+- **Evidence.** Record the browser result and any assertion mismatch.
+
+**[67-52](http://localhost:3000/test-guide/session?step=67-52) Photo 52 (asset 53) — read the caption**
+
+- **Role and start.** Guest at `/achievements`.
+- **Action.** At /achievements, Photo 52 (asset 53) — read the caption.
+- **Expected.** Sivadarhani · Tournament highlights
+- **Evidence.** Record the browser result and any assertion mismatch.
+
+**[67-53](http://localhost:3000/test-guide/session?step=67-53) Photo 53 (asset 54) — read the caption**
+
+- **Role and start.** Guest at `/achievements`.
+- **Action.** At /achievements, Photo 53 (asset 54) — read the caption.
+- **Expected.** Sivadarhani · Tournament highlights
+- **Evidence.** Record the browser result and any assertion mismatch.
+
+**[67-54](http://localhost:3000/test-guide/session?step=67-54) Photo 54 (asset 55) — read the caption**
+
+- **Role and start.** Guest at `/achievements`.
+- **Action.** At /achievements, Photo 54 (asset 55) — read the caption.
+- **Expected.** Shubana · Qatar
+- **Evidence.** Record the browser result and any assertion mismatch.
+
+**[67-55](http://localhost:3000/test-guide/session?step=67-55) Photo 55 (asset 56) — read the caption**
+
+- **Role and start.** Guest at `/achievements`.
+- **Action.** At /achievements, Photo 55 (asset 56) — read the caption.
+- **Expected.** Shubana · Qatar
+- **Evidence.** Record the browser result and any assertion mismatch.
+
+**[67-56](http://localhost:3000/test-guide/session?step=67-56) Photo 56 (asset 57) — read the caption**
+
+- **Role and start.** Guest at `/achievements`.
+- **Action.** At /achievements, Photo 56 (asset 57) — read the caption.
+- **Expected.** Shubana · Qatar
+- **Evidence.** Record the browser result and any assertion mismatch.
+
+**[67-57](http://localhost:3000/test-guide/session?step=67-57) Photo 57 (asset 58) — read the caption**
+
+- **Role and start.** Guest at `/achievements`.
+- **Action.** At /achievements, Photo 57 (asset 58) — read the caption.
+- **Expected.** Shubana · Qatar
+- **Evidence.** Record the browser result and any assertion mismatch.
+
+**[67-58](http://localhost:3000/test-guide/session?step=67-58) Photo 58 (asset 59) — read the caption**
+
+- **Role and start.** Guest at `/achievements`.
+- **Action.** At /achievements, Photo 58 (asset 59) — read the caption.
+- **Expected.** Shubana · Qatar
+- **Evidence.** Record the browser result and any assertion mismatch.
+
+**[67-59](http://localhost:3000/test-guide/session?step=67-59) Photo 59 (asset 60) — read the caption**
+
+- **Role and start.** Guest at `/achievements`.
+- **Action.** At /achievements, Photo 59 (asset 60) — read the caption.
+- **Expected.** Shubana · Qatar
+- **Evidence.** Record the browser result and any assertion mismatch.
+
+**[67-60](http://localhost:3000/test-guide/session?step=67-60) Photo 60 (asset 62) — read the caption**
+
+- **Role and start.** Guest at `/achievements`.
+- **Action.** At /achievements, Photo 60 (asset 62) — read the caption.
+- **Expected.** Shubana · Qatar
+- **Evidence.** Record the browser result and any assertion mismatch.
+
+**[67-61](http://localhost:3000/test-guide/session?step=67-61) Photo 61 (asset 63) — read the caption**
+
+- **Role and start.** Guest at `/achievements`.
+- **Action.** At /achievements, Photo 61 (asset 63) — read the caption.
+- **Expected.** Shubana · Qatar
+- **Evidence.** Record the browser result and any assertion mismatch.
+
+**[67-62](http://localhost:3000/test-guide/session?step=67-62) Photo 62 (asset 64) — read the caption**
+
+- **Role and start.** Guest at `/achievements`.
+- **Action.** At /achievements, Photo 62 (asset 64) — read the caption.
+- **Expected.** Tournament awards · Oman
+- **Evidence.** Record the browser result and any assertion mismatch.
+
+**[67-63](http://localhost:3000/test-guide/session?step=67-63) Photo 63 (asset 65) — read the caption**
+
+- **Role and start.** Guest at `/achievements`.
+- **Action.** At /achievements, Photo 63 (asset 65) — read the caption.
+- **Expected.** Tournament awards · Oman
+- **Evidence.** Record the browser result and any assertion mismatch.
+
+**[67-64](http://localhost:3000/test-guide/session?step=67-64) Photo 64 (asset 66) — read the caption**
+
+- **Role and start.** Guest at `/achievements`.
+- **Action.** At /achievements, Photo 64 (asset 66) — read the caption.
+- **Expected.** Sivakarthik · Qatar
+- **Evidence.** Record the browser result and any assertion mismatch.
+
+**[67-65](http://localhost:3000/test-guide/session?step=67-65) Photo 65 (asset 67) — read the caption**
+
+- **Role and start.** Guest at `/achievements`.
+- **Action.** At /achievements, Photo 65 (asset 67) — read the caption.
+- **Expected.** Avinash · Qatar
+- **Evidence.** Record the browser result and any assertion mismatch.
+
+**[67-66](http://localhost:3000/test-guide/session?step=67-66) Photo 66 (asset 68) — read the caption**
+
+- **Role and start.** Guest at `/achievements`.
+- **Action.** At /achievements, Photo 66 (asset 68) — read the caption.
+- **Expected.** Sivakarthik · Qatar
+- **Evidence.** Record the browser result and any assertion mismatch.
+
+**[67-67](http://localhost:3000/test-guide/session?step=67-67) Photo 67 (asset 69) — read the caption**
+
+- **Role and start.** Guest at `/achievements`.
+- **Action.** At /achievements, Photo 67 (asset 69) — read the caption.
+- **Expected.** Avinash · Qatar
+- **Evidence.** Record the browser result and any assertion mismatch.
+
+**[67-68](http://localhost:3000/test-guide/session?step=67-68) Photo 68 (asset 70) — read the caption**
+
+- **Role and start.** Guest at `/achievements`.
+- **Action.** At /achievements, Photo 68 (asset 70) — read the caption.
+- **Expected.** Viswabala · Kuwait
+- **Evidence.** Record the browser result and any assertion mismatch.
+
+**[67-69](http://localhost:3000/test-guide/session?step=67-69) Photo 69 (asset 78) — read the caption**
+
+- **Role and start.** Guest at `/achievements`.
+- **Action.** At /achievements, Photo 69 (asset 78) — read the caption.
+- **Expected.** Ruthvik · Belgium
+- **Evidence.** Record the browser result and any assertion mismatch.
+
+**[67-70](http://localhost:3000/test-guide/session?step=67-70) Photo 70 (asset 79) — read the caption**
+
+- **Role and start.** Guest at `/achievements`.
+- **Action.** At /achievements, Photo 70 (asset 79) — read the caption.
+- **Expected.** Ruthvik · Belgium
+- **Evidence.** Record the browser result and any assertion mismatch.
+
+**[67-71](http://localhost:3000/test-guide/session?step=67-71) Photo 71 (asset 80) — read the caption**
+
+- **Role and start.** Guest at `/achievements`.
+- **Action.** At /achievements, Photo 71 (asset 80) — read the caption.
+- **Expected.** Ruthvik · Belgium
+- **Evidence.** Record the browser result and any assertion mismatch.
+
+**[67-72](http://localhost:3000/test-guide/session?step=67-72) Photo 72 (asset 81) — read the caption**
+
+- **Role and start.** Guest at `/achievements`.
+- **Action.** At /achievements, Photo 72 (asset 81) — read the caption.
+- **Expected.** Ruthvik · Belgium
+- **Evidence.** Record the browser result and any assertion mismatch.
+
+**[67-73](http://localhost:3000/test-guide/session?step=67-73) Photo 73 (asset 82) — read the caption**
+
+- **Role and start.** Guest at `/achievements`.
+- **Action.** At /achievements, Photo 73 (asset 82) — read the caption.
+- **Expected.** Ruthvik · Belgium
+- **Evidence.** Record the browser result and any assertion mismatch.
+
+**[67-74](http://localhost:3000/test-guide/session?step=67-74) Photo 74 (asset 83) — read the caption**
+
+- **Role and start.** Guest at `/achievements`.
+- **Action.** At /achievements, Photo 74 (asset 83) — read the caption.
+- **Expected.** Ruthvik · Belgium
+- **Evidence.** Record the browser result and any assertion mismatch.
+
+**[67-75](http://localhost:3000/test-guide/session?step=67-75) Photo 75 (asset 1) — read the caption**
+
+- **Role and start.** Guest at `/achievements`.
+- **Action.** At /achievements, Photo 75 (asset 1) — read the caption.
+- **Expected.** Ananchaperumal Pavanasam · Head coach
+- **Evidence.** Record the browser result and any assertion mismatch.
+
+**[67-76](http://localhost:3000/test-guide/session?step=67-76) Photo 76 (asset 72) — read the caption**
+
+- **Role and start.** Guest at `/achievements`.
+- **Action.** At /achievements, Photo 76 (asset 72) — read the caption.
+- **Expected.** R. Vinodh · Senior coach
+- **Evidence.** Record the browser result and any assertion mismatch.
+
+**[67-77](http://localhost:3000/test-guide/session?step=67-77) Photo 77 (asset 73) — read the caption**
+
+- **Role and start.** Guest at `/achievements`.
+- **Action.** At /achievements, Photo 77 (asset 73) — read the caption.
+- **Expected.** R. Vinodh · Senior coach
+- **Evidence.** Record the browser result and any assertion mismatch.
+
+**[67-78](http://localhost:3000/test-guide/session?step=67-78) Photo 78 (asset 74) — read the caption**
+
+- **Role and start.** Guest at `/achievements`.
+- **Action.** At /achievements, Photo 78 (asset 74) — read the caption.
+- **Expected.** R. Vinodh · Senior coach
+- **Evidence.** Record the browser result and any assertion mismatch.
+
+**[67-79](http://localhost:3000/test-guide/session?step=67-79) Photo 79 (asset 75) — read the caption**
+
+- **Role and start.** Guest at `/achievements`.
+- **Action.** At /achievements, Photo 79 (asset 75) — read the caption.
+- **Expected.** R. Vinodh · Senior coach
+- **Evidence.** Record the browser result and any assertion mismatch.
+
+**[67-80](http://localhost:3000/test-guide/session?step=67-80) Photo 80 (asset 76) — read the caption**
+
+- **Role and start.** Guest at `/achievements`.
+- **Action.** At /achievements, Photo 80 (asset 76) — read the caption.
+- **Expected.** R. Vinodh · Senior coach
+- **Evidence.** Record the browser result and any assertion mismatch.
+
+**[67-81](http://localhost:3000/test-guide/session?step=67-81) Photo 81 (asset 77) — read the caption**
+
+- **Role and start.** Guest at `/achievements`.
+- **Action.** At /achievements, Photo 81 (asset 77) — read the caption.
+- **Expected.** R. Vinodh · Senior coach
+- **Evidence.** Record the browser result and any assertion mismatch.
+
+**[67-82](http://localhost:3000/test-guide/session?step=67-82) Photo 82 (asset 2) — read the caption**
+
+- **Role and start.** Guest at `/achievements`.
+- **Action.** At /achievements, Photo 82 (asset 2) — read the caption.
+- **Expected.** Ganesh Aranganathan · Trainer
+- **Evidence.** Record the browser result and any assertion mismatch.
+
+**[67-83](http://localhost:3000/test-guide/session?step=67-83) Photo 83 (asset 3) — read the caption**
+
+- **Role and start.** Guest at `/achievements`.
+- **Action.** At /achievements, Photo 83 (asset 3) — read the caption.
+- **Expected.** Ganesh Aranganathan · Trainer
+- **Evidence.** Record the browser result and any assertion mismatch.
+
+**[67-84](http://localhost:3000/test-guide/session?step=67-84) Photo 84 (asset 4) — read the caption**
+
+- **Role and start.** Guest at `/achievements`.
+- **Action.** At /achievements, Photo 84 (asset 4) — read the caption.
+- **Expected.** Praveendar Sing C. · Trainer
+- **Evidence.** Record the browser result and any assertion mismatch.
+
+
+### Module 68 — Full-size photographs
+
+**[68-1](http://localhost:3000/test-guide/session?step=68-1) Photo 1 (asset 17) — open the full photograph**
+
+- **Role and start.** Guest at `/achievements`.
+- **Action.** At /achievements, Photo 1 (asset 17) — open the full photograph.
+- **Expected.** Viewer decodes 17.webp and displays Jananisree Lokeshkumar · Under-7 state and national player.
+- **Evidence.** Record the browser result and any assertion mismatch.
+
+**[68-2](http://localhost:3000/test-guide/session?step=68-2) Photo 2 (asset 71) — open the full photograph**
+
+- **Role and start.** Guest at `/achievements`.
+- **Action.** At /achievements, Photo 2 (asset 71) — open the full photograph.
+- **Expected.** Viewer decodes 71.webp and displays Dharun · Canada.
+- **Evidence.** Record the browser result and any assertion mismatch.
+
+**[68-3](http://localhost:3000/test-guide/session?step=68-3) Photo 3 (asset 25) — open the full photograph**
+
+- **Role and start.** Guest at `/achievements`.
+- **Action.** At /achievements, Photo 3 (asset 25) — open the full photograph.
+- **Expected.** Viewer decodes 25.webp and displays Ghazal Susan Shalu · Tournament highlights.
+- **Evidence.** Record the browser result and any assertion mismatch.
+
+**[68-4](http://localhost:3000/test-guide/session?step=68-4) Photo 4 (asset 44) — open the full photograph**
+
+- **Role and start.** Guest at `/achievements`.
+- **Action.** At /achievements, Photo 4 (asset 44) — open the full photograph.
+- **Expected.** Viewer decodes 44.webp and displays Suren · Chennai.
+- **Evidence.** Record the browser result and any assertion mismatch.
+
+**[68-5](http://localhost:3000/test-guide/session?step=68-5) Photo 5 (asset 84) — open the full photograph**
+
+- **Role and start.** Guest at `/achievements`.
+- **Action.** At /achievements, Photo 5 (asset 84) — open the full photograph.
+- **Expected.** Viewer decodes 84.webp and displays Adrena · USA.
+- **Evidence.** Record the browser result and any assertion mismatch.
+
+**[68-6](http://localhost:3000/test-guide/session?step=68-6) Photo 6 (asset 36) — open the full photograph**
+
+- **Role and start.** Guest at `/achievements`.
+- **Action.** At /achievements, Photo 6 (asset 36) — open the full photograph.
+- **Expected.** Viewer decodes 36.webp and displays Our players in Canada.
+- **Evidence.** Record the browser result and any assertion mismatch.
+
+**[68-7](http://localhost:3000/test-guide/session?step=68-7) Photo 7 (asset 61) — open the full photograph**
+
+- **Role and start.** Guest at `/achievements`.
+- **Action.** At /achievements, Photo 7 (asset 61) — open the full photograph.
+- **Expected.** Viewer decodes 61.webp and displays Shubana · Qatar.
+- **Evidence.** Record the browser result and any assertion mismatch.
+
+**[68-8](http://localhost:3000/test-guide/session?step=68-8) Photo 8 (asset 30) — open the full photograph**
+
+- **Role and start.** Guest at `/achievements`.
+- **Action.** At /achievements, Photo 8 (asset 30) — open the full photograph.
+- **Expected.** Viewer decodes 30.webp and displays Ruthvik · Belgium.
+- **Evidence.** Record the browser result and any assertion mismatch.
+
+**[68-9](http://localhost:3000/test-guide/session?step=68-9) Photo 9 (asset 5) — open the full photograph**
+
+- **Role and start.** Guest at `/achievements`.
+- **Action.** At /achievements, Photo 9 (asset 5) — open the full photograph.
+- **Expected.** Viewer decodes 5.webp and displays Advith · USA.
+- **Evidence.** Record the browser result and any assertion mismatch.
+
+**[68-10](http://localhost:3000/test-guide/session?step=68-10) Photo 10 (asset 6) — open the full photograph**
+
+- **Role and start.** Guest at `/achievements`.
+- **Action.** At /achievements, Photo 10 (asset 6) — open the full photograph.
+- **Expected.** Viewer decodes 6.webp and displays Jananisree Lokeshkumar · Under-7 state and national player.
+- **Evidence.** Record the browser result and any assertion mismatch.
+
+**[68-11](http://localhost:3000/test-guide/session?step=68-11) Photo 11 (asset 7) — open the full photograph**
+
+- **Role and start.** Guest at `/achievements`.
+- **Action.** At /achievements, Photo 11 (asset 7) — open the full photograph.
+- **Expected.** Viewer decodes 7.webp and displays Jananisree Lokeshkumar · Under-7 state and national player.
+- **Evidence.** Record the browser result and any assertion mismatch.
+
+**[68-12](http://localhost:3000/test-guide/session?step=68-12) Photo 12 (asset 8) — open the full photograph**
+
+- **Role and start.** Guest at `/achievements`.
+- **Action.** At /achievements, Photo 12 (asset 8) — open the full photograph.
+- **Expected.** Viewer decodes 8.webp and displays Jananisree Lokeshkumar · Under-7 state and national player.
+- **Evidence.** Record the browser result and any assertion mismatch.
+
+**[68-13](http://localhost:3000/test-guide/session?step=68-13) Photo 13 (asset 9) — open the full photograph**
+
+- **Role and start.** Guest at `/achievements`.
+- **Action.** At /achievements, Photo 13 (asset 9) — open the full photograph.
+- **Expected.** Viewer decodes 9.webp and displays Jananisree Lokeshkumar · Under-7 state and national player.
+- **Evidence.** Record the browser result and any assertion mismatch.
+
+**[68-14](http://localhost:3000/test-guide/session?step=68-14) Photo 14 (asset 10) — open the full photograph**
+
+- **Role and start.** Guest at `/achievements`.
+- **Action.** At /achievements, Photo 14 (asset 10) — open the full photograph.
+- **Expected.** Viewer decodes 10.webp and displays Jananisree Lokeshkumar · Under-7 state and national player.
+- **Evidence.** Record the browser result and any assertion mismatch.
+
+**[68-15](http://localhost:3000/test-guide/session?step=68-15) Photo 15 (asset 11) — open the full photograph**
+
+- **Role and start.** Guest at `/achievements`.
+- **Action.** At /achievements, Photo 15 (asset 11) — open the full photograph.
+- **Expected.** Viewer decodes 11.webp and displays Jananisree Lokeshkumar · Under-7 state and national player.
+- **Evidence.** Record the browser result and any assertion mismatch.
+
+**[68-16](http://localhost:3000/test-guide/session?step=68-16) Photo 16 (asset 12) — open the full photograph**
+
+- **Role and start.** Guest at `/achievements`.
+- **Action.** At /achievements, Photo 16 (asset 12) — open the full photograph.
+- **Expected.** Viewer decodes 12.webp and displays Jananisree Lokeshkumar · Under-7 state and national player.
+- **Evidence.** Record the browser result and any assertion mismatch.
+
+**[68-17](http://localhost:3000/test-guide/session?step=68-17) Photo 17 (asset 13) — open the full photograph**
+
+- **Role and start.** Guest at `/achievements`.
+- **Action.** At /achievements, Photo 17 (asset 13) — open the full photograph.
+- **Expected.** Viewer decodes 13.webp and displays Jananisree Lokeshkumar · Under-7 state and national player.
+- **Evidence.** Record the browser result and any assertion mismatch.
+
+**[68-18](http://localhost:3000/test-guide/session?step=68-18) Photo 18 (asset 14) — open the full photograph**
+
+- **Role and start.** Guest at `/achievements`.
+- **Action.** At /achievements, Photo 18 (asset 14) — open the full photograph.
+- **Expected.** Viewer decodes 14.webp and displays Jananisree Lokeshkumar · Under-7 state and national player.
+- **Evidence.** Record the browser result and any assertion mismatch.
+
+**[68-19](http://localhost:3000/test-guide/session?step=68-19) Photo 19 (asset 15) — open the full photograph**
+
+- **Role and start.** Guest at `/achievements`.
+- **Action.** At /achievements, Photo 19 (asset 15) — open the full photograph.
+- **Expected.** Viewer decodes 15.webp and displays Jananisree Lokeshkumar · Under-7 state and national player.
+- **Evidence.** Record the browser result and any assertion mismatch.
+
+**[68-20](http://localhost:3000/test-guide/session?step=68-20) Photo 20 (asset 16) — open the full photograph**
+
+- **Role and start.** Guest at `/achievements`.
+- **Action.** At /achievements, Photo 20 (asset 16) — open the full photograph.
+- **Expected.** Viewer decodes 16.webp and displays Jananisree Lokeshkumar · Under-7 state and national player.
+- **Evidence.** Record the browser result and any assertion mismatch.
+
+**[68-21](http://localhost:3000/test-guide/session?step=68-21) Photo 21 (asset 18) — open the full photograph**
+
+- **Role and start.** Guest at `/achievements`.
+- **Action.** At /achievements, Photo 21 (asset 18) — open the full photograph.
+- **Expected.** Viewer decodes 18.webp and displays Ghazal Susan Shalu · Tournament highlights.
+- **Evidence.** Record the browser result and any assertion mismatch.
+
+**[68-22](http://localhost:3000/test-guide/session?step=68-22) Photo 22 (asset 19) — open the full photograph**
+
+- **Role and start.** Guest at `/achievements`.
+- **Action.** At /achievements, Photo 22 (asset 19) — open the full photograph.
+- **Expected.** Viewer decodes 19.webp and displays Ghazal Susan Shalu · Tournament highlights.
+- **Evidence.** Record the browser result and any assertion mismatch.
+
+**[68-23](http://localhost:3000/test-guide/session?step=68-23) Photo 23 (asset 20) — open the full photograph**
+
+- **Role and start.** Guest at `/achievements`.
+- **Action.** At /achievements, Photo 23 (asset 20) — open the full photograph.
+- **Expected.** Viewer decodes 20.webp and displays Ghazal Susan Shalu · Tournament highlights.
+- **Evidence.** Record the browser result and any assertion mismatch.
+
+**[68-24](http://localhost:3000/test-guide/session?step=68-24) Photo 24 (asset 21) — open the full photograph**
+
+- **Role and start.** Guest at `/achievements`.
+- **Action.** At /achievements, Photo 24 (asset 21) — open the full photograph.
+- **Expected.** Viewer decodes 21.webp and displays Ghazal Susan Shalu · Tournament highlights.
+- **Evidence.** Record the browser result and any assertion mismatch.
+
+**[68-25](http://localhost:3000/test-guide/session?step=68-25) Photo 25 (asset 22) — open the full photograph**
+
+- **Role and start.** Guest at `/achievements`.
+- **Action.** At /achievements, Photo 25 (asset 22) — open the full photograph.
+- **Expected.** Viewer decodes 22.webp and displays Ghazal Susan Shalu · Tournament highlights.
+- **Evidence.** Record the browser result and any assertion mismatch.
+
+**[68-26](http://localhost:3000/test-guide/session?step=68-26) Photo 26 (asset 23) — open the full photograph**
+
+- **Role and start.** Guest at `/achievements`.
+- **Action.** At /achievements, Photo 26 (asset 23) — open the full photograph.
+- **Expected.** Viewer decodes 23.webp and displays Ghazal Susan Shalu · Tournament highlights.
+- **Evidence.** Record the browser result and any assertion mismatch.
+
+**[68-27](http://localhost:3000/test-guide/session?step=68-27) Photo 27 (asset 24) — open the full photograph**
+
+- **Role and start.** Guest at `/achievements`.
+- **Action.** At /achievements, Photo 27 (asset 24) — open the full photograph.
+- **Expected.** Viewer decodes 24.webp and displays Ghazal Susan Shalu · Tournament highlights.
+- **Evidence.** Record the browser result and any assertion mismatch.
+
+**[68-28](http://localhost:3000/test-guide/session?step=68-28) Photo 28 (asset 26) — open the full photograph**
+
+- **Role and start.** Guest at `/achievements`.
+- **Action.** At /achievements, Photo 28 (asset 26) — open the full photograph.
+- **Expected.** Viewer decodes 26.webp and displays Ghazal Susan Shalu · Tournament highlights.
+- **Evidence.** Record the browser result and any assertion mismatch.
+
+**[68-29](http://localhost:3000/test-guide/session?step=68-29) Photo 29 (asset 27) — open the full photograph**
+
+- **Role and start.** Guest at `/achievements`.
+- **Action.** At /achievements, Photo 29 (asset 27) — open the full photograph.
+- **Expected.** Viewer decodes 27.webp and displays Ghazal Susan Shalu · Tournament highlights.
+- **Evidence.** Record the browser result and any assertion mismatch.
+
+**[68-30](http://localhost:3000/test-guide/session?step=68-30) Photo 30 (asset 28) — open the full photograph**
+
+- **Role and start.** Guest at `/achievements`.
+- **Action.** At /achievements, Photo 30 (asset 28) — open the full photograph.
+- **Expected.** Viewer decodes 28.webp and displays Ghazal Susan Shalu · Tournament highlights.
+- **Evidence.** Record the browser result and any assertion mismatch.
+
+**[68-31](http://localhost:3000/test-guide/session?step=68-31) Photo 31 (asset 29) — open the full photograph**
+
+- **Role and start.** Guest at `/achievements`.
+- **Action.** At /achievements, Photo 31 (asset 29) — open the full photograph.
+- **Expected.** Viewer decodes 29.webp and displays Ruthvik · Belgium.
+- **Evidence.** Record the browser result and any assertion mismatch.
+
+**[68-32](http://localhost:3000/test-guide/session?step=68-32) Photo 32 (asset 31) — open the full photograph**
+
+- **Role and start.** Guest at `/achievements`.
+- **Action.** At /achievements, Photo 32 (asset 31) — open the full photograph.
+- **Expected.** Viewer decodes 31.webp and displays Ruthvik · Belgium.
+- **Evidence.** Record the browser result and any assertion mismatch.
+
+**[68-33](http://localhost:3000/test-guide/session?step=68-33) Photo 33 (asset 32) — open the full photograph**
+
+- **Role and start.** Guest at `/achievements`.
+- **Action.** At /achievements, Photo 33 (asset 32) — open the full photograph.
+- **Expected.** Viewer decodes 32.webp and displays Ruthvik · Belgium.
+- **Evidence.** Record the browser result and any assertion mismatch.
+
+**[68-34](http://localhost:3000/test-guide/session?step=68-34) Photo 34 (asset 33) — open the full photograph**
+
+- **Role and start.** Guest at `/achievements`.
+- **Action.** At /achievements, Photo 34 (asset 33) — open the full photograph.
+- **Expected.** Viewer decodes 33.webp and displays Ruthvik · Belgium.
+- **Evidence.** Record the browser result and any assertion mismatch.
+
+**[68-35](http://localhost:3000/test-guide/session?step=68-35) Photo 35 (asset 34) — open the full photograph**
+
+- **Role and start.** Guest at `/achievements`.
+- **Action.** At /achievements, Photo 35 (asset 34) — open the full photograph.
+- **Expected.** Viewer decodes 34.webp and displays Our players in Canada.
+- **Evidence.** Record the browser result and any assertion mismatch.
+
+**[68-36](http://localhost:3000/test-guide/session?step=68-36) Photo 36 (asset 35) — open the full photograph**
+
+- **Role and start.** Guest at `/achievements`.
+- **Action.** At /achievements, Photo 36 (asset 35) — open the full photograph.
+- **Expected.** Viewer decodes 35.webp and displays Our players in Canada.
+- **Evidence.** Record the browser result and any assertion mismatch.
+
+**[68-37](http://localhost:3000/test-guide/session?step=68-37) Photo 37 (asset 37) — open the full photograph**
+
+- **Role and start.** Guest at `/achievements`.
+- **Action.** At /achievements, Photo 37 (asset 37) — open the full photograph.
+- **Expected.** Viewer decodes 37.webp and displays Our players in Canada.
+- **Evidence.** Record the browser result and any assertion mismatch.
+
+**[68-38](http://localhost:3000/test-guide/session?step=68-38) Photo 38 (asset 38) — open the full photograph**
+
+- **Role and start.** Guest at `/achievements`.
+- **Action.** At /achievements, Photo 38 (asset 38) — open the full photograph.
+- **Expected.** Viewer decodes 38.webp and displays Our players in Canada.
+- **Evidence.** Record the browser result and any assertion mismatch.
+
+**[68-39](http://localhost:3000/test-guide/session?step=68-39) Photo 39 (asset 39) — open the full photograph**
+
+- **Role and start.** Guest at `/achievements`.
+- **Action.** At /achievements, Photo 39 (asset 39) — open the full photograph.
+- **Expected.** Viewer decodes 39.webp and displays Our players in Canada.
+- **Evidence.** Record the browser result and any assertion mismatch.
+
+**[68-40](http://localhost:3000/test-guide/session?step=68-40) Photo 40 (asset 40) — open the full photograph**
+
+- **Role and start.** Guest at `/achievements`.
+- **Action.** At /achievements, Photo 40 (asset 40) — open the full photograph.
+- **Expected.** Viewer decodes 40.webp and displays Chess community.
+- **Evidence.** Record the browser result and any assertion mismatch.
+
+**[68-41](http://localhost:3000/test-guide/session?step=68-41) Photo 41 (asset 41) — open the full photograph**
+
+- **Role and start.** Guest at `/achievements`.
+- **Action.** At /achievements, Photo 41 (asset 41) — open the full photograph.
+- **Expected.** Viewer decodes 41.webp and displays Chess community.
+- **Evidence.** Record the browser result and any assertion mismatch.
+
+**[68-42](http://localhost:3000/test-guide/session?step=68-42) Photo 42 (asset 42) — open the full photograph**
+
+- **Role and start.** Guest at `/achievements`.
+- **Action.** At /achievements, Photo 42 (asset 42) — open the full photograph.
+- **Expected.** Viewer decodes 42.webp and displays Suren · Chennai.
+- **Evidence.** Record the browser result and any assertion mismatch.
+
+**[68-43](http://localhost:3000/test-guide/session?step=68-43) Photo 43 (asset 43) — open the full photograph**
+
+- **Role and start.** Guest at `/achievements`.
+- **Action.** At /achievements, Photo 43 (asset 43) — open the full photograph.
+- **Expected.** Viewer decodes 43.webp and displays Suren · Chennai.
+- **Evidence.** Record the browser result and any assertion mismatch.
+
+**[68-44](http://localhost:3000/test-guide/session?step=68-44) Photo 44 (asset 45) — open the full photograph**
+
+- **Role and start.** Guest at `/achievements`.
+- **Action.** At /achievements, Photo 44 (asset 45) — open the full photograph.
+- **Expected.** Viewer decodes 45.webp and displays Suren · Chennai.
+- **Evidence.** Record the browser result and any assertion mismatch.
+
+**[68-45](http://localhost:3000/test-guide/session?step=68-45) Photo 45 (asset 46) — open the full photograph**
+
+- **Role and start.** Guest at `/achievements`.
+- **Action.** At /achievements, Photo 45 (asset 46) — open the full photograph.
+- **Expected.** Viewer decodes 46.webp and displays Suren · Chennai.
+- **Evidence.** Record the browser result and any assertion mismatch.
+
+**[68-46](http://localhost:3000/test-guide/session?step=68-46) Photo 46 (asset 47) — open the full photograph**
+
+- **Role and start.** Guest at `/achievements`.
+- **Action.** At /achievements, Photo 46 (asset 47) — open the full photograph.
+- **Expected.** Viewer decodes 47.webp and displays Sivadarhani · Tournament highlights.
+- **Evidence.** Record the browser result and any assertion mismatch.
+
+**[68-47](http://localhost:3000/test-guide/session?step=68-47) Photo 47 (asset 48) — open the full photograph**
+
+- **Role and start.** Guest at `/achievements`.
+- **Action.** At /achievements, Photo 47 (asset 48) — open the full photograph.
+- **Expected.** Viewer decodes 48.webp and displays Sivadarhani · Tournament highlights.
+- **Evidence.** Record the browser result and any assertion mismatch.
+
+**[68-48](http://localhost:3000/test-guide/session?step=68-48) Photo 48 (asset 49) — open the full photograph**
+
+- **Role and start.** Guest at `/achievements`.
+- **Action.** At /achievements, Photo 48 (asset 49) — open the full photograph.
+- **Expected.** Viewer decodes 49.webp and displays Sivadarhani · Tournament highlights.
+- **Evidence.** Record the browser result and any assertion mismatch.
+
+**[68-49](http://localhost:3000/test-guide/session?step=68-49) Photo 49 (asset 50) — open the full photograph**
+
+- **Role and start.** Guest at `/achievements`.
+- **Action.** At /achievements, Photo 49 (asset 50) — open the full photograph.
+- **Expected.** Viewer decodes 50.webp and displays Sivadarhani · Tournament highlights.
+- **Evidence.** Record the browser result and any assertion mismatch.
+
+**[68-50](http://localhost:3000/test-guide/session?step=68-50) Photo 50 (asset 51) — open the full photograph**
+
+- **Role and start.** Guest at `/achievements`.
+- **Action.** At /achievements, Photo 50 (asset 51) — open the full photograph.
+- **Expected.** Viewer decodes 51.webp and displays Sivadarhani · Tournament highlights.
+- **Evidence.** Record the browser result and any assertion mismatch.
+
+**[68-51](http://localhost:3000/test-guide/session?step=68-51) Photo 51 (asset 52) — open the full photograph**
+
+- **Role and start.** Guest at `/achievements`.
+- **Action.** At /achievements, Photo 51 (asset 52) — open the full photograph.
+- **Expected.** Viewer decodes 52.webp and displays Sivadarhani · Tournament highlights.
+- **Evidence.** Record the browser result and any assertion mismatch.
+
+**[68-52](http://localhost:3000/test-guide/session?step=68-52) Photo 52 (asset 53) — open the full photograph**
+
+- **Role and start.** Guest at `/achievements`.
+- **Action.** At /achievements, Photo 52 (asset 53) — open the full photograph.
+- **Expected.** Viewer decodes 53.webp and displays Sivadarhani · Tournament highlights.
+- **Evidence.** Record the browser result and any assertion mismatch.
+
+**[68-53](http://localhost:3000/test-guide/session?step=68-53) Photo 53 (asset 54) — open the full photograph**
+
+- **Role and start.** Guest at `/achievements`.
+- **Action.** At /achievements, Photo 53 (asset 54) — open the full photograph.
+- **Expected.** Viewer decodes 54.webp and displays Sivadarhani · Tournament highlights.
+- **Evidence.** Record the browser result and any assertion mismatch.
+
+**[68-54](http://localhost:3000/test-guide/session?step=68-54) Photo 54 (asset 55) — open the full photograph**
+
+- **Role and start.** Guest at `/achievements`.
+- **Action.** At /achievements, Photo 54 (asset 55) — open the full photograph.
+- **Expected.** Viewer decodes 55.webp and displays Shubana · Qatar.
+- **Evidence.** Record the browser result and any assertion mismatch.
+
+**[68-55](http://localhost:3000/test-guide/session?step=68-55) Photo 55 (asset 56) — open the full photograph**
+
+- **Role and start.** Guest at `/achievements`.
+- **Action.** At /achievements, Photo 55 (asset 56) — open the full photograph.
+- **Expected.** Viewer decodes 56.webp and displays Shubana · Qatar.
+- **Evidence.** Record the browser result and any assertion mismatch.
+
+**[68-56](http://localhost:3000/test-guide/session?step=68-56) Photo 56 (asset 57) — open the full photograph**
+
+- **Role and start.** Guest at `/achievements`.
+- **Action.** At /achievements, Photo 56 (asset 57) — open the full photograph.
+- **Expected.** Viewer decodes 57.webp and displays Shubana · Qatar.
+- **Evidence.** Record the browser result and any assertion mismatch.
+
+**[68-57](http://localhost:3000/test-guide/session?step=68-57) Photo 57 (asset 58) — open the full photograph**
+
+- **Role and start.** Guest at `/achievements`.
+- **Action.** At /achievements, Photo 57 (asset 58) — open the full photograph.
+- **Expected.** Viewer decodes 58.webp and displays Shubana · Qatar.
+- **Evidence.** Record the browser result and any assertion mismatch.
+
+**[68-58](http://localhost:3000/test-guide/session?step=68-58) Photo 58 (asset 59) — open the full photograph**
+
+- **Role and start.** Guest at `/achievements`.
+- **Action.** At /achievements, Photo 58 (asset 59) — open the full photograph.
+- **Expected.** Viewer decodes 59.webp and displays Shubana · Qatar.
+- **Evidence.** Record the browser result and any assertion mismatch.
+
+**[68-59](http://localhost:3000/test-guide/session?step=68-59) Photo 59 (asset 60) — open the full photograph**
+
+- **Role and start.** Guest at `/achievements`.
+- **Action.** At /achievements, Photo 59 (asset 60) — open the full photograph.
+- **Expected.** Viewer decodes 60.webp and displays Shubana · Qatar.
+- **Evidence.** Record the browser result and any assertion mismatch.
+
+**[68-60](http://localhost:3000/test-guide/session?step=68-60) Photo 60 (asset 62) — open the full photograph**
+
+- **Role and start.** Guest at `/achievements`.
+- **Action.** At /achievements, Photo 60 (asset 62) — open the full photograph.
+- **Expected.** Viewer decodes 62.webp and displays Shubana · Qatar.
+- **Evidence.** Record the browser result and any assertion mismatch.
+
+**[68-61](http://localhost:3000/test-guide/session?step=68-61) Photo 61 (asset 63) — open the full photograph**
+
+- **Role and start.** Guest at `/achievements`.
+- **Action.** At /achievements, Photo 61 (asset 63) — open the full photograph.
+- **Expected.** Viewer decodes 63.webp and displays Shubana · Qatar.
+- **Evidence.** Record the browser result and any assertion mismatch.
+
+**[68-62](http://localhost:3000/test-guide/session?step=68-62) Photo 62 (asset 64) — open the full photograph**
+
+- **Role and start.** Guest at `/achievements`.
+- **Action.** At /achievements, Photo 62 (asset 64) — open the full photograph.
+- **Expected.** Viewer decodes 64.webp and displays Tournament awards · Oman.
+- **Evidence.** Record the browser result and any assertion mismatch.
+
+**[68-63](http://localhost:3000/test-guide/session?step=68-63) Photo 63 (asset 65) — open the full photograph**
+
+- **Role and start.** Guest at `/achievements`.
+- **Action.** At /achievements, Photo 63 (asset 65) — open the full photograph.
+- **Expected.** Viewer decodes 65.webp and displays Tournament awards · Oman.
+- **Evidence.** Record the browser result and any assertion mismatch.
+
+**[68-64](http://localhost:3000/test-guide/session?step=68-64) Photo 64 (asset 66) — open the full photograph**
+
+- **Role and start.** Guest at `/achievements`.
+- **Action.** At /achievements, Photo 64 (asset 66) — open the full photograph.
+- **Expected.** Viewer decodes 66.webp and displays Sivakarthik · Qatar.
+- **Evidence.** Record the browser result and any assertion mismatch.
+
+**[68-65](http://localhost:3000/test-guide/session?step=68-65) Photo 65 (asset 67) — open the full photograph**
+
+- **Role and start.** Guest at `/achievements`.
+- **Action.** At /achievements, Photo 65 (asset 67) — open the full photograph.
+- **Expected.** Viewer decodes 67.webp and displays Avinash · Qatar.
+- **Evidence.** Record the browser result and any assertion mismatch.
+
+**[68-66](http://localhost:3000/test-guide/session?step=68-66) Photo 66 (asset 68) — open the full photograph**
+
+- **Role and start.** Guest at `/achievements`.
+- **Action.** At /achievements, Photo 66 (asset 68) — open the full photograph.
+- **Expected.** Viewer decodes 68.webp and displays Sivakarthik · Qatar.
+- **Evidence.** Record the browser result and any assertion mismatch.
+
+**[68-67](http://localhost:3000/test-guide/session?step=68-67) Photo 67 (asset 69) — open the full photograph**
+
+- **Role and start.** Guest at `/achievements`.
+- **Action.** At /achievements, Photo 67 (asset 69) — open the full photograph.
+- **Expected.** Viewer decodes 69.webp and displays Avinash · Qatar.
+- **Evidence.** Record the browser result and any assertion mismatch.
+
+**[68-68](http://localhost:3000/test-guide/session?step=68-68) Photo 68 (asset 70) — open the full photograph**
+
+- **Role and start.** Guest at `/achievements`.
+- **Action.** At /achievements, Photo 68 (asset 70) — open the full photograph.
+- **Expected.** Viewer decodes 70.webp and displays Viswabala · Kuwait.
+- **Evidence.** Record the browser result and any assertion mismatch.
+
+**[68-69](http://localhost:3000/test-guide/session?step=68-69) Photo 69 (asset 78) — open the full photograph**
+
+- **Role and start.** Guest at `/achievements`.
+- **Action.** At /achievements, Photo 69 (asset 78) — open the full photograph.
+- **Expected.** Viewer decodes 78.webp and displays Ruthvik · Belgium.
+- **Evidence.** Record the browser result and any assertion mismatch.
+
+**[68-70](http://localhost:3000/test-guide/session?step=68-70) Photo 70 (asset 79) — open the full photograph**
+
+- **Role and start.** Guest at `/achievements`.
+- **Action.** At /achievements, Photo 70 (asset 79) — open the full photograph.
+- **Expected.** Viewer decodes 79.webp and displays Ruthvik · Belgium.
+- **Evidence.** Record the browser result and any assertion mismatch.
+
+**[68-71](http://localhost:3000/test-guide/session?step=68-71) Photo 71 (asset 80) — open the full photograph**
+
+- **Role and start.** Guest at `/achievements`.
+- **Action.** At /achievements, Photo 71 (asset 80) — open the full photograph.
+- **Expected.** Viewer decodes 80.webp and displays Ruthvik · Belgium.
+- **Evidence.** Record the browser result and any assertion mismatch.
+
+**[68-72](http://localhost:3000/test-guide/session?step=68-72) Photo 72 (asset 81) — open the full photograph**
+
+- **Role and start.** Guest at `/achievements`.
+- **Action.** At /achievements, Photo 72 (asset 81) — open the full photograph.
+- **Expected.** Viewer decodes 81.webp and displays Ruthvik · Belgium.
+- **Evidence.** Record the browser result and any assertion mismatch.
+
+**[68-73](http://localhost:3000/test-guide/session?step=68-73) Photo 73 (asset 82) — open the full photograph**
+
+- **Role and start.** Guest at `/achievements`.
+- **Action.** At /achievements, Photo 73 (asset 82) — open the full photograph.
+- **Expected.** Viewer decodes 82.webp and displays Ruthvik · Belgium.
+- **Evidence.** Record the browser result and any assertion mismatch.
+
+**[68-74](http://localhost:3000/test-guide/session?step=68-74) Photo 74 (asset 83) — open the full photograph**
+
+- **Role and start.** Guest at `/achievements`.
+- **Action.** At /achievements, Photo 74 (asset 83) — open the full photograph.
+- **Expected.** Viewer decodes 83.webp and displays Ruthvik · Belgium.
+- **Evidence.** Record the browser result and any assertion mismatch.
+
+**[68-75](http://localhost:3000/test-guide/session?step=68-75) Photo 75 (asset 1) — open the full photograph**
+
+- **Role and start.** Guest at `/achievements`.
+- **Action.** At /achievements, Photo 75 (asset 1) — open the full photograph.
+- **Expected.** Viewer decodes 1.webp and displays Ananchaperumal Pavanasam · Head coach.
+- **Evidence.** Record the browser result and any assertion mismatch.
+
+**[68-76](http://localhost:3000/test-guide/session?step=68-76) Photo 76 (asset 72) — open the full photograph**
+
+- **Role and start.** Guest at `/achievements`.
+- **Action.** At /achievements, Photo 76 (asset 72) — open the full photograph.
+- **Expected.** Viewer decodes 72.webp and displays R. Vinodh · Senior coach.
+- **Evidence.** Record the browser result and any assertion mismatch.
+
+**[68-77](http://localhost:3000/test-guide/session?step=68-77) Photo 77 (asset 73) — open the full photograph**
+
+- **Role and start.** Guest at `/achievements`.
+- **Action.** At /achievements, Photo 77 (asset 73) — open the full photograph.
+- **Expected.** Viewer decodes 73.webp and displays R. Vinodh · Senior coach.
+- **Evidence.** Record the browser result and any assertion mismatch.
+
+**[68-78](http://localhost:3000/test-guide/session?step=68-78) Photo 78 (asset 74) — open the full photograph**
+
+- **Role and start.** Guest at `/achievements`.
+- **Action.** At /achievements, Photo 78 (asset 74) — open the full photograph.
+- **Expected.** Viewer decodes 74.webp and displays R. Vinodh · Senior coach.
+- **Evidence.** Record the browser result and any assertion mismatch.
+
+**[68-79](http://localhost:3000/test-guide/session?step=68-79) Photo 79 (asset 75) — open the full photograph**
+
+- **Role and start.** Guest at `/achievements`.
+- **Action.** At /achievements, Photo 79 (asset 75) — open the full photograph.
+- **Expected.** Viewer decodes 75.webp and displays R. Vinodh · Senior coach.
+- **Evidence.** Record the browser result and any assertion mismatch.
+
+**[68-80](http://localhost:3000/test-guide/session?step=68-80) Photo 80 (asset 76) — open the full photograph**
+
+- **Role and start.** Guest at `/achievements`.
+- **Action.** At /achievements, Photo 80 (asset 76) — open the full photograph.
+- **Expected.** Viewer decodes 76.webp and displays R. Vinodh · Senior coach.
+- **Evidence.** Record the browser result and any assertion mismatch.
+
+**[68-81](http://localhost:3000/test-guide/session?step=68-81) Photo 81 (asset 77) — open the full photograph**
+
+- **Role and start.** Guest at `/achievements`.
+- **Action.** At /achievements, Photo 81 (asset 77) — open the full photograph.
+- **Expected.** Viewer decodes 77.webp and displays R. Vinodh · Senior coach.
+- **Evidence.** Record the browser result and any assertion mismatch.
+
+**[68-82](http://localhost:3000/test-guide/session?step=68-82) Photo 82 (asset 2) — open the full photograph**
+
+- **Role and start.** Guest at `/achievements`.
+- **Action.** At /achievements, Photo 82 (asset 2) — open the full photograph.
+- **Expected.** Viewer decodes 2.webp and displays Ganesh Aranganathan · Trainer.
+- **Evidence.** Record the browser result and any assertion mismatch.
+
+**[68-83](http://localhost:3000/test-guide/session?step=68-83) Photo 83 (asset 3) — open the full photograph**
+
+- **Role and start.** Guest at `/achievements`.
+- **Action.** At /achievements, Photo 83 (asset 3) — open the full photograph.
+- **Expected.** Viewer decodes 3.webp and displays Ganesh Aranganathan · Trainer.
+- **Evidence.** Record the browser result and any assertion mismatch.
+
+**[68-84](http://localhost:3000/test-guide/session?step=68-84) Photo 84 (asset 4) — open the full photograph**
+
+- **Role and start.** Guest at `/achievements`.
+- **Action.** At /achievements, Photo 84 (asset 4) — open the full photograph.
+- **Expected.** Viewer decodes 4.webp and displays Praveendar Sing C. · Trainer.
+- **Evidence.** Record the browser result and any assertion mismatch.
+
+
+### Module 69 — Gallery navigation and keyboard controls
+
+**[69-1](http://localhost:3000/test-guide/session?step=69-1) Photo 1 (asset 17) — go back by keyboard**
+
+- **Role and start.** Guest at `/achievements`.
+- **Action.** At /achievements, Photo 1 (asset 17) — go back by keyboard.
+- **Expected.** The viewer shows photo 84 of 84 with the matching file.
+- **Evidence.** Record the browser result and any assertion mismatch.
+
+**[69-2](http://localhost:3000/test-guide/session?step=69-2) Photo 2 (asset 71) — go forward by keyboard**
+
+- **Role and start.** Guest at `/achievements`.
+- **Action.** At /achievements, Photo 2 (asset 71) — go forward by keyboard.
+- **Expected.** The viewer shows photo 3 of 84 with the matching file.
+- **Evidence.** Record the browser result and any assertion mismatch.
+
+**[69-3](http://localhost:3000/test-guide/session?step=69-3) Photo 3 (asset 25) — go back by button**
+
+- **Role and start.** Guest at `/achievements`.
+- **Action.** At /achievements, Photo 3 (asset 25) — go back by button.
+- **Expected.** The viewer shows photo 2 of 84 with the matching file.
+- **Evidence.** Record the browser result and any assertion mismatch.
+
+**[69-4](http://localhost:3000/test-guide/session?step=69-4) Photo 4 (asset 44) — go forward by button**
+
+- **Role and start.** Guest at `/achievements`.
+- **Action.** At /achievements, Photo 4 (asset 44) — go forward by button.
+- **Expected.** The viewer shows photo 5 of 84 with the matching file.
+- **Evidence.** Record the browser result and any assertion mismatch.
+
+**[69-5](http://localhost:3000/test-guide/session?step=69-5) Photo 5 (asset 84) — go back by keyboard**
+
+- **Role and start.** Guest at `/achievements`.
+- **Action.** At /achievements, Photo 5 (asset 84) — go back by keyboard.
+- **Expected.** The viewer shows photo 4 of 84 with the matching file.
+- **Evidence.** Record the browser result and any assertion mismatch.
+
+**[69-6](http://localhost:3000/test-guide/session?step=69-6) Photo 6 (asset 36) — go forward by keyboard**
+
+- **Role and start.** Guest at `/achievements`.
+- **Action.** At /achievements, Photo 6 (asset 36) — go forward by keyboard.
+- **Expected.** The viewer shows photo 7 of 84 with the matching file.
+- **Evidence.** Record the browser result and any assertion mismatch.
+
+**[69-7](http://localhost:3000/test-guide/session?step=69-7) Photo 7 (asset 61) — go back by button**
+
+- **Role and start.** Guest at `/achievements`.
+- **Action.** At /achievements, Photo 7 (asset 61) — go back by button.
+- **Expected.** The viewer shows photo 6 of 84 with the matching file.
+- **Evidence.** Record the browser result and any assertion mismatch.
+
+**[69-8](http://localhost:3000/test-guide/session?step=69-8) Photo 8 (asset 30) — go forward by button**
+
+- **Role and start.** Guest at `/achievements`.
+- **Action.** At /achievements, Photo 8 (asset 30) — go forward by button.
+- **Expected.** The viewer shows photo 9 of 84 with the matching file.
+- **Evidence.** Record the browser result and any assertion mismatch.
+
+**[69-9](http://localhost:3000/test-guide/session?step=69-9) Photo 9 (asset 5) — go back by keyboard**
+
+- **Role and start.** Guest at `/achievements`.
+- **Action.** At /achievements, Photo 9 (asset 5) — go back by keyboard.
+- **Expected.** The viewer shows photo 8 of 84 with the matching file.
+- **Evidence.** Record the browser result and any assertion mismatch.
+
+**[69-10](http://localhost:3000/test-guide/session?step=69-10) Photo 10 (asset 6) — go forward by keyboard**
+
+- **Role and start.** Guest at `/achievements`.
+- **Action.** At /achievements, Photo 10 (asset 6) — go forward by keyboard.
+- **Expected.** The viewer shows photo 11 of 84 with the matching file.
+- **Evidence.** Record the browser result and any assertion mismatch.
+
+**[69-11](http://localhost:3000/test-guide/session?step=69-11) Photo 11 (asset 7) — go back by button**
+
+- **Role and start.** Guest at `/achievements`.
+- **Action.** At /achievements, Photo 11 (asset 7) — go back by button.
+- **Expected.** The viewer shows photo 10 of 84 with the matching file.
+- **Evidence.** Record the browser result and any assertion mismatch.
+
+**[69-12](http://localhost:3000/test-guide/session?step=69-12) Photo 12 (asset 8) — go forward by button**
+
+- **Role and start.** Guest at `/achievements`.
+- **Action.** At /achievements, Photo 12 (asset 8) — go forward by button.
+- **Expected.** The viewer shows photo 13 of 84 with the matching file.
+- **Evidence.** Record the browser result and any assertion mismatch.
+
+**[69-13](http://localhost:3000/test-guide/session?step=69-13) Photo 13 (asset 9) — go back by keyboard**
+
+- **Role and start.** Guest at `/achievements`.
+- **Action.** At /achievements, Photo 13 (asset 9) — go back by keyboard.
+- **Expected.** The viewer shows photo 12 of 84 with the matching file.
+- **Evidence.** Record the browser result and any assertion mismatch.
+
+**[69-14](http://localhost:3000/test-guide/session?step=69-14) Photo 14 (asset 10) — go forward by keyboard**
+
+- **Role and start.** Guest at `/achievements`.
+- **Action.** At /achievements, Photo 14 (asset 10) — go forward by keyboard.
+- **Expected.** The viewer shows photo 15 of 84 with the matching file.
+- **Evidence.** Record the browser result and any assertion mismatch.
+
+**[69-15](http://localhost:3000/test-guide/session?step=69-15) Photo 15 (asset 11) — go back by button**
+
+- **Role and start.** Guest at `/achievements`.
+- **Action.** At /achievements, Photo 15 (asset 11) — go back by button.
+- **Expected.** The viewer shows photo 14 of 84 with the matching file.
+- **Evidence.** Record the browser result and any assertion mismatch.
+
+**[69-16](http://localhost:3000/test-guide/session?step=69-16) Photo 16 (asset 12) — go forward by button**
+
+- **Role and start.** Guest at `/achievements`.
+- **Action.** At /achievements, Photo 16 (asset 12) — go forward by button.
+- **Expected.** The viewer shows photo 17 of 84 with the matching file.
+- **Evidence.** Record the browser result and any assertion mismatch.
+
+**[69-17](http://localhost:3000/test-guide/session?step=69-17) Photo 17 (asset 13) — go back by keyboard**
+
+- **Role and start.** Guest at `/achievements`.
+- **Action.** At /achievements, Photo 17 (asset 13) — go back by keyboard.
+- **Expected.** The viewer shows photo 16 of 84 with the matching file.
+- **Evidence.** Record the browser result and any assertion mismatch.
+
+**[69-18](http://localhost:3000/test-guide/session?step=69-18) Photo 18 (asset 14) — go forward by keyboard**
+
+- **Role and start.** Guest at `/achievements`.
+- **Action.** At /achievements, Photo 18 (asset 14) — go forward by keyboard.
+- **Expected.** The viewer shows photo 19 of 84 with the matching file.
+- **Evidence.** Record the browser result and any assertion mismatch.
+
+**[69-19](http://localhost:3000/test-guide/session?step=69-19) Photo 19 (asset 15) — go back by button**
+
+- **Role and start.** Guest at `/achievements`.
+- **Action.** At /achievements, Photo 19 (asset 15) — go back by button.
+- **Expected.** The viewer shows photo 18 of 84 with the matching file.
+- **Evidence.** Record the browser result and any assertion mismatch.
+
+**[69-20](http://localhost:3000/test-guide/session?step=69-20) Photo 20 (asset 16) — go forward by button**
+
+- **Role and start.** Guest at `/achievements`.
+- **Action.** At /achievements, Photo 20 (asset 16) — go forward by button.
+- **Expected.** The viewer shows photo 21 of 84 with the matching file.
+- **Evidence.** Record the browser result and any assertion mismatch.
+
+**[69-21](http://localhost:3000/test-guide/session?step=69-21) Photo 21 (asset 18) — go back by keyboard**
+
+- **Role and start.** Guest at `/achievements`.
+- **Action.** At /achievements, Photo 21 (asset 18) — go back by keyboard.
+- **Expected.** The viewer shows photo 20 of 84 with the matching file.
+- **Evidence.** Record the browser result and any assertion mismatch.
+
+**[69-22](http://localhost:3000/test-guide/session?step=69-22) Photo 22 (asset 19) — go forward by keyboard**
+
+- **Role and start.** Guest at `/achievements`.
+- **Action.** At /achievements, Photo 22 (asset 19) — go forward by keyboard.
+- **Expected.** The viewer shows photo 23 of 84 with the matching file.
+- **Evidence.** Record the browser result and any assertion mismatch.
+
+**[69-23](http://localhost:3000/test-guide/session?step=69-23) Photo 23 (asset 20) — go back by button**
+
+- **Role and start.** Guest at `/achievements`.
+- **Action.** At /achievements, Photo 23 (asset 20) — go back by button.
+- **Expected.** The viewer shows photo 22 of 84 with the matching file.
+- **Evidence.** Record the browser result and any assertion mismatch.
+
+**[69-24](http://localhost:3000/test-guide/session?step=69-24) Photo 24 (asset 21) — go forward by button**
+
+- **Role and start.** Guest at `/achievements`.
+- **Action.** At /achievements, Photo 24 (asset 21) — go forward by button.
+- **Expected.** The viewer shows photo 25 of 84 with the matching file.
+- **Evidence.** Record the browser result and any assertion mismatch.
+
+**[69-25](http://localhost:3000/test-guide/session?step=69-25) Photo 25 (asset 22) — go back by keyboard**
+
+- **Role and start.** Guest at `/achievements`.
+- **Action.** At /achievements, Photo 25 (asset 22) — go back by keyboard.
+- **Expected.** The viewer shows photo 24 of 84 with the matching file.
+- **Evidence.** Record the browser result and any assertion mismatch.
+
+**[69-26](http://localhost:3000/test-guide/session?step=69-26) Photo 26 (asset 23) — go forward by keyboard**
+
+- **Role and start.** Guest at `/achievements`.
+- **Action.** At /achievements, Photo 26 (asset 23) — go forward by keyboard.
+- **Expected.** The viewer shows photo 27 of 84 with the matching file.
+- **Evidence.** Record the browser result and any assertion mismatch.
+
+**[69-27](http://localhost:3000/test-guide/session?step=69-27) Photo 27 (asset 24) — go back by button**
+
+- **Role and start.** Guest at `/achievements`.
+- **Action.** At /achievements, Photo 27 (asset 24) — go back by button.
+- **Expected.** The viewer shows photo 26 of 84 with the matching file.
+- **Evidence.** Record the browser result and any assertion mismatch.
+
+**[69-28](http://localhost:3000/test-guide/session?step=69-28) Photo 28 (asset 26) — go forward by button**
+
+- **Role and start.** Guest at `/achievements`.
+- **Action.** At /achievements, Photo 28 (asset 26) — go forward by button.
+- **Expected.** The viewer shows photo 29 of 84 with the matching file.
+- **Evidence.** Record the browser result and any assertion mismatch.
+
+**[69-29](http://localhost:3000/test-guide/session?step=69-29) Photo 29 (asset 27) — go back by keyboard**
+
+- **Role and start.** Guest at `/achievements`.
+- **Action.** At /achievements, Photo 29 (asset 27) — go back by keyboard.
+- **Expected.** The viewer shows photo 28 of 84 with the matching file.
+- **Evidence.** Record the browser result and any assertion mismatch.
+
+**[69-30](http://localhost:3000/test-guide/session?step=69-30) Photo 30 (asset 28) — go forward by keyboard**
+
+- **Role and start.** Guest at `/achievements`.
+- **Action.** At /achievements, Photo 30 (asset 28) — go forward by keyboard.
+- **Expected.** The viewer shows photo 31 of 84 with the matching file.
+- **Evidence.** Record the browser result and any assertion mismatch.
+
+**[69-31](http://localhost:3000/test-guide/session?step=69-31) Photo 31 (asset 29) — go back by button**
+
+- **Role and start.** Guest at `/achievements`.
+- **Action.** At /achievements, Photo 31 (asset 29) — go back by button.
+- **Expected.** The viewer shows photo 30 of 84 with the matching file.
+- **Evidence.** Record the browser result and any assertion mismatch.
+
+**[69-32](http://localhost:3000/test-guide/session?step=69-32) Photo 32 (asset 31) — go forward by button**
+
+- **Role and start.** Guest at `/achievements`.
+- **Action.** At /achievements, Photo 32 (asset 31) — go forward by button.
+- **Expected.** The viewer shows photo 33 of 84 with the matching file.
+- **Evidence.** Record the browser result and any assertion mismatch.
+
+**[69-33](http://localhost:3000/test-guide/session?step=69-33) Photo 33 (asset 32) — go back by keyboard**
+
+- **Role and start.** Guest at `/achievements`.
+- **Action.** At /achievements, Photo 33 (asset 32) — go back by keyboard.
+- **Expected.** The viewer shows photo 32 of 84 with the matching file.
+- **Evidence.** Record the browser result and any assertion mismatch.
+
+**[69-34](http://localhost:3000/test-guide/session?step=69-34) Photo 34 (asset 33) — go forward by keyboard**
+
+- **Role and start.** Guest at `/achievements`.
+- **Action.** At /achievements, Photo 34 (asset 33) — go forward by keyboard.
+- **Expected.** The viewer shows photo 35 of 84 with the matching file.
+- **Evidence.** Record the browser result and any assertion mismatch.
+
+**[69-35](http://localhost:3000/test-guide/session?step=69-35) Photo 35 (asset 34) — go back by button**
+
+- **Role and start.** Guest at `/achievements`.
+- **Action.** At /achievements, Photo 35 (asset 34) — go back by button.
+- **Expected.** The viewer shows photo 34 of 84 with the matching file.
+- **Evidence.** Record the browser result and any assertion mismatch.
+
+**[69-36](http://localhost:3000/test-guide/session?step=69-36) Photo 36 (asset 35) — go forward by button**
+
+- **Role and start.** Guest at `/achievements`.
+- **Action.** At /achievements, Photo 36 (asset 35) — go forward by button.
+- **Expected.** The viewer shows photo 37 of 84 with the matching file.
+- **Evidence.** Record the browser result and any assertion mismatch.
+
+**[69-37](http://localhost:3000/test-guide/session?step=69-37) Photo 37 (asset 37) — go back by keyboard**
+
+- **Role and start.** Guest at `/achievements`.
+- **Action.** At /achievements, Photo 37 (asset 37) — go back by keyboard.
+- **Expected.** The viewer shows photo 36 of 84 with the matching file.
+- **Evidence.** Record the browser result and any assertion mismatch.
+
+**[69-38](http://localhost:3000/test-guide/session?step=69-38) Photo 38 (asset 38) — go forward by keyboard**
+
+- **Role and start.** Guest at `/achievements`.
+- **Action.** At /achievements, Photo 38 (asset 38) — go forward by keyboard.
+- **Expected.** The viewer shows photo 39 of 84 with the matching file.
+- **Evidence.** Record the browser result and any assertion mismatch.
+
+**[69-39](http://localhost:3000/test-guide/session?step=69-39) Photo 39 (asset 39) — go back by button**
+
+- **Role and start.** Guest at `/achievements`.
+- **Action.** At /achievements, Photo 39 (asset 39) — go back by button.
+- **Expected.** The viewer shows photo 38 of 84 with the matching file.
+- **Evidence.** Record the browser result and any assertion mismatch.
+
+**[69-40](http://localhost:3000/test-guide/session?step=69-40) Photo 40 (asset 40) — go forward by button**
+
+- **Role and start.** Guest at `/achievements`.
+- **Action.** At /achievements, Photo 40 (asset 40) — go forward by button.
+- **Expected.** The viewer shows photo 41 of 84 with the matching file.
+- **Evidence.** Record the browser result and any assertion mismatch.
+
+**[69-41](http://localhost:3000/test-guide/session?step=69-41) Photo 41 (asset 41) — go back by keyboard**
+
+- **Role and start.** Guest at `/achievements`.
+- **Action.** At /achievements, Photo 41 (asset 41) — go back by keyboard.
+- **Expected.** The viewer shows photo 40 of 84 with the matching file.
+- **Evidence.** Record the browser result and any assertion mismatch.
+
+**[69-42](http://localhost:3000/test-guide/session?step=69-42) Photo 42 (asset 42) — go forward by keyboard**
+
+- **Role and start.** Guest at `/achievements`.
+- **Action.** At /achievements, Photo 42 (asset 42) — go forward by keyboard.
+- **Expected.** The viewer shows photo 43 of 84 with the matching file.
+- **Evidence.** Record the browser result and any assertion mismatch.
+
+**[69-43](http://localhost:3000/test-guide/session?step=69-43) Photo 43 (asset 43) — go back by button**
+
+- **Role and start.** Guest at `/achievements`.
+- **Action.** At /achievements, Photo 43 (asset 43) — go back by button.
+- **Expected.** The viewer shows photo 42 of 84 with the matching file.
+- **Evidence.** Record the browser result and any assertion mismatch.
+
+**[69-44](http://localhost:3000/test-guide/session?step=69-44) Photo 44 (asset 45) — go forward by button**
+
+- **Role and start.** Guest at `/achievements`.
+- **Action.** At /achievements, Photo 44 (asset 45) — go forward by button.
+- **Expected.** The viewer shows photo 45 of 84 with the matching file.
+- **Evidence.** Record the browser result and any assertion mismatch.
+
+**[69-45](http://localhost:3000/test-guide/session?step=69-45) Photo 45 (asset 46) — go back by keyboard**
+
+- **Role and start.** Guest at `/achievements`.
+- **Action.** At /achievements, Photo 45 (asset 46) — go back by keyboard.
+- **Expected.** The viewer shows photo 44 of 84 with the matching file.
+- **Evidence.** Record the browser result and any assertion mismatch.
+
+**[69-46](http://localhost:3000/test-guide/session?step=69-46) Photo 46 (asset 47) — go forward by keyboard**
+
+- **Role and start.** Guest at `/achievements`.
+- **Action.** At /achievements, Photo 46 (asset 47) — go forward by keyboard.
+- **Expected.** The viewer shows photo 47 of 84 with the matching file.
+- **Evidence.** Record the browser result and any assertion mismatch.
+
+**[69-47](http://localhost:3000/test-guide/session?step=69-47) Photo 47 (asset 48) — go back by button**
+
+- **Role and start.** Guest at `/achievements`.
+- **Action.** At /achievements, Photo 47 (asset 48) — go back by button.
+- **Expected.** The viewer shows photo 46 of 84 with the matching file.
+- **Evidence.** Record the browser result and any assertion mismatch.
+
+**[69-48](http://localhost:3000/test-guide/session?step=69-48) Photo 48 (asset 49) — go forward by button**
+
+- **Role and start.** Guest at `/achievements`.
+- **Action.** At /achievements, Photo 48 (asset 49) — go forward by button.
+- **Expected.** The viewer shows photo 49 of 84 with the matching file.
+- **Evidence.** Record the browser result and any assertion mismatch.
+
+**[69-49](http://localhost:3000/test-guide/session?step=69-49) Photo 49 (asset 50) — go back by keyboard**
+
+- **Role and start.** Guest at `/achievements`.
+- **Action.** At /achievements, Photo 49 (asset 50) — go back by keyboard.
+- **Expected.** The viewer shows photo 48 of 84 with the matching file.
+- **Evidence.** Record the browser result and any assertion mismatch.
+
+**[69-50](http://localhost:3000/test-guide/session?step=69-50) Photo 50 (asset 51) — go forward by keyboard**
+
+- **Role and start.** Guest at `/achievements`.
+- **Action.** At /achievements, Photo 50 (asset 51) — go forward by keyboard.
+- **Expected.** The viewer shows photo 51 of 84 with the matching file.
+- **Evidence.** Record the browser result and any assertion mismatch.
+
+**[69-51](http://localhost:3000/test-guide/session?step=69-51) Photo 51 (asset 52) — go back by button**
+
+- **Role and start.** Guest at `/achievements`.
+- **Action.** At /achievements, Photo 51 (asset 52) — go back by button.
+- **Expected.** The viewer shows photo 50 of 84 with the matching file.
+- **Evidence.** Record the browser result and any assertion mismatch.
+
+**[69-52](http://localhost:3000/test-guide/session?step=69-52) Photo 52 (asset 53) — go forward by button**
+
+- **Role and start.** Guest at `/achievements`.
+- **Action.** At /achievements, Photo 52 (asset 53) — go forward by button.
+- **Expected.** The viewer shows photo 53 of 84 with the matching file.
+- **Evidence.** Record the browser result and any assertion mismatch.
+
+**[69-53](http://localhost:3000/test-guide/session?step=69-53) Photo 53 (asset 54) — go back by keyboard**
+
+- **Role and start.** Guest at `/achievements`.
+- **Action.** At /achievements, Photo 53 (asset 54) — go back by keyboard.
+- **Expected.** The viewer shows photo 52 of 84 with the matching file.
+- **Evidence.** Record the browser result and any assertion mismatch.
+
+**[69-54](http://localhost:3000/test-guide/session?step=69-54) Photo 54 (asset 55) — go forward by keyboard**
+
+- **Role and start.** Guest at `/achievements`.
+- **Action.** At /achievements, Photo 54 (asset 55) — go forward by keyboard.
+- **Expected.** The viewer shows photo 55 of 84 with the matching file.
+- **Evidence.** Record the browser result and any assertion mismatch.
+
+**[69-55](http://localhost:3000/test-guide/session?step=69-55) Photo 55 (asset 56) — go back by button**
+
+- **Role and start.** Guest at `/achievements`.
+- **Action.** At /achievements, Photo 55 (asset 56) — go back by button.
+- **Expected.** The viewer shows photo 54 of 84 with the matching file.
+- **Evidence.** Record the browser result and any assertion mismatch.
+
+**[69-56](http://localhost:3000/test-guide/session?step=69-56) Photo 56 (asset 57) — go forward by button**
+
+- **Role and start.** Guest at `/achievements`.
+- **Action.** At /achievements, Photo 56 (asset 57) — go forward by button.
+- **Expected.** The viewer shows photo 57 of 84 with the matching file.
+- **Evidence.** Record the browser result and any assertion mismatch.
+
+**[69-57](http://localhost:3000/test-guide/session?step=69-57) Photo 57 (asset 58) — go back by keyboard**
+
+- **Role and start.** Guest at `/achievements`.
+- **Action.** At /achievements, Photo 57 (asset 58) — go back by keyboard.
+- **Expected.** The viewer shows photo 56 of 84 with the matching file.
+- **Evidence.** Record the browser result and any assertion mismatch.
+
+**[69-58](http://localhost:3000/test-guide/session?step=69-58) Photo 58 (asset 59) — go forward by keyboard**
+
+- **Role and start.** Guest at `/achievements`.
+- **Action.** At /achievements, Photo 58 (asset 59) — go forward by keyboard.
+- **Expected.** The viewer shows photo 59 of 84 with the matching file.
+- **Evidence.** Record the browser result and any assertion mismatch.
+
+**[69-59](http://localhost:3000/test-guide/session?step=69-59) Photo 59 (asset 60) — go back by button**
+
+- **Role and start.** Guest at `/achievements`.
+- **Action.** At /achievements, Photo 59 (asset 60) — go back by button.
+- **Expected.** The viewer shows photo 58 of 84 with the matching file.
+- **Evidence.** Record the browser result and any assertion mismatch.
+
+**[69-60](http://localhost:3000/test-guide/session?step=69-60) Photo 60 (asset 62) — go forward by button**
+
+- **Role and start.** Guest at `/achievements`.
+- **Action.** At /achievements, Photo 60 (asset 62) — go forward by button.
+- **Expected.** The viewer shows photo 61 of 84 with the matching file.
+- **Evidence.** Record the browser result and any assertion mismatch.
+
+**[69-61](http://localhost:3000/test-guide/session?step=69-61) Photo 61 (asset 63) — go back by keyboard**
+
+- **Role and start.** Guest at `/achievements`.
+- **Action.** At /achievements, Photo 61 (asset 63) — go back by keyboard.
+- **Expected.** The viewer shows photo 60 of 84 with the matching file.
+- **Evidence.** Record the browser result and any assertion mismatch.
+
+**[69-62](http://localhost:3000/test-guide/session?step=69-62) Photo 62 (asset 64) — go forward by keyboard**
+
+- **Role and start.** Guest at `/achievements`.
+- **Action.** At /achievements, Photo 62 (asset 64) — go forward by keyboard.
+- **Expected.** The viewer shows photo 63 of 84 with the matching file.
+- **Evidence.** Record the browser result and any assertion mismatch.
+
+**[69-63](http://localhost:3000/test-guide/session?step=69-63) Photo 63 (asset 65) — go back by button**
+
+- **Role and start.** Guest at `/achievements`.
+- **Action.** At /achievements, Photo 63 (asset 65) — go back by button.
+- **Expected.** The viewer shows photo 62 of 84 with the matching file.
+- **Evidence.** Record the browser result and any assertion mismatch.
+
+**[69-64](http://localhost:3000/test-guide/session?step=69-64) Photo 64 (asset 66) — go forward by button**
+
+- **Role and start.** Guest at `/achievements`.
+- **Action.** At /achievements, Photo 64 (asset 66) — go forward by button.
+- **Expected.** The viewer shows photo 65 of 84 with the matching file.
+- **Evidence.** Record the browser result and any assertion mismatch.
+
+**[69-65](http://localhost:3000/test-guide/session?step=69-65) Photo 65 (asset 67) — go back by keyboard**
+
+- **Role and start.** Guest at `/achievements`.
+- **Action.** At /achievements, Photo 65 (asset 67) — go back by keyboard.
+- **Expected.** The viewer shows photo 64 of 84 with the matching file.
+- **Evidence.** Record the browser result and any assertion mismatch.
+
+**[69-66](http://localhost:3000/test-guide/session?step=69-66) Photo 66 (asset 68) — go forward by keyboard**
+
+- **Role and start.** Guest at `/achievements`.
+- **Action.** At /achievements, Photo 66 (asset 68) — go forward by keyboard.
+- **Expected.** The viewer shows photo 67 of 84 with the matching file.
+- **Evidence.** Record the browser result and any assertion mismatch.
+
+**[69-67](http://localhost:3000/test-guide/session?step=69-67) Photo 67 (asset 69) — go back by button**
+
+- **Role and start.** Guest at `/achievements`.
+- **Action.** At /achievements, Photo 67 (asset 69) — go back by button.
+- **Expected.** The viewer shows photo 66 of 84 with the matching file.
+- **Evidence.** Record the browser result and any assertion mismatch.
+
+**[69-68](http://localhost:3000/test-guide/session?step=69-68) Photo 68 (asset 70) — go forward by button**
+
+- **Role and start.** Guest at `/achievements`.
+- **Action.** At /achievements, Photo 68 (asset 70) — go forward by button.
+- **Expected.** The viewer shows photo 69 of 84 with the matching file.
+- **Evidence.** Record the browser result and any assertion mismatch.
+
+**[69-69](http://localhost:3000/test-guide/session?step=69-69) Photo 69 (asset 78) — go back by keyboard**
+
+- **Role and start.** Guest at `/achievements`.
+- **Action.** At /achievements, Photo 69 (asset 78) — go back by keyboard.
+- **Expected.** The viewer shows photo 68 of 84 with the matching file.
+- **Evidence.** Record the browser result and any assertion mismatch.
+
+**[69-70](http://localhost:3000/test-guide/session?step=69-70) Photo 70 (asset 79) — go forward by keyboard**
+
+- **Role and start.** Guest at `/achievements`.
+- **Action.** At /achievements, Photo 70 (asset 79) — go forward by keyboard.
+- **Expected.** The viewer shows photo 71 of 84 with the matching file.
+- **Evidence.** Record the browser result and any assertion mismatch.
+
+**[69-71](http://localhost:3000/test-guide/session?step=69-71) Photo 71 (asset 80) — go back by button**
+
+- **Role and start.** Guest at `/achievements`.
+- **Action.** At /achievements, Photo 71 (asset 80) — go back by button.
+- **Expected.** The viewer shows photo 70 of 84 with the matching file.
+- **Evidence.** Record the browser result and any assertion mismatch.
+
+**[69-72](http://localhost:3000/test-guide/session?step=69-72) Photo 72 (asset 81) — go forward by button**
+
+- **Role and start.** Guest at `/achievements`.
+- **Action.** At /achievements, Photo 72 (asset 81) — go forward by button.
+- **Expected.** The viewer shows photo 73 of 84 with the matching file.
+- **Evidence.** Record the browser result and any assertion mismatch.
+
+**[69-73](http://localhost:3000/test-guide/session?step=69-73) Photo 73 (asset 82) — go back by keyboard**
+
+- **Role and start.** Guest at `/achievements`.
+- **Action.** At /achievements, Photo 73 (asset 82) — go back by keyboard.
+- **Expected.** The viewer shows photo 72 of 84 with the matching file.
+- **Evidence.** Record the browser result and any assertion mismatch.
+
+**[69-74](http://localhost:3000/test-guide/session?step=69-74) Photo 74 (asset 83) — go forward by keyboard**
+
+- **Role and start.** Guest at `/achievements`.
+- **Action.** At /achievements, Photo 74 (asset 83) — go forward by keyboard.
+- **Expected.** The viewer shows photo 75 of 84 with the matching file.
+- **Evidence.** Record the browser result and any assertion mismatch.
+
+**[69-75](http://localhost:3000/test-guide/session?step=69-75) Photo 75 (asset 1) — go back by button**
+
+- **Role and start.** Guest at `/achievements`.
+- **Action.** At /achievements, Photo 75 (asset 1) — go back by button.
+- **Expected.** The viewer shows photo 74 of 84 with the matching file.
+- **Evidence.** Record the browser result and any assertion mismatch.
+
+**[69-76](http://localhost:3000/test-guide/session?step=69-76) Photo 76 (asset 72) — go forward by button**
+
+- **Role and start.** Guest at `/achievements`.
+- **Action.** At /achievements, Photo 76 (asset 72) — go forward by button.
+- **Expected.** The viewer shows photo 77 of 84 with the matching file.
+- **Evidence.** Record the browser result and any assertion mismatch.
+
+**[69-77](http://localhost:3000/test-guide/session?step=69-77) Photo 77 (asset 73) — go back by keyboard**
+
+- **Role and start.** Guest at `/achievements`.
+- **Action.** At /achievements, Photo 77 (asset 73) — go back by keyboard.
+- **Expected.** The viewer shows photo 76 of 84 with the matching file.
+- **Evidence.** Record the browser result and any assertion mismatch.
+
+**[69-78](http://localhost:3000/test-guide/session?step=69-78) Photo 78 (asset 74) — go forward by keyboard**
+
+- **Role and start.** Guest at `/achievements`.
+- **Action.** At /achievements, Photo 78 (asset 74) — go forward by keyboard.
+- **Expected.** The viewer shows photo 79 of 84 with the matching file.
+- **Evidence.** Record the browser result and any assertion mismatch.
+
+**[69-79](http://localhost:3000/test-guide/session?step=69-79) Photo 79 (asset 75) — go back by button**
+
+- **Role and start.** Guest at `/achievements`.
+- **Action.** At /achievements, Photo 79 (asset 75) — go back by button.
+- **Expected.** The viewer shows photo 78 of 84 with the matching file.
+- **Evidence.** Record the browser result and any assertion mismatch.
+
+**[69-80](http://localhost:3000/test-guide/session?step=69-80) Photo 80 (asset 76) — go forward by button**
+
+- **Role and start.** Guest at `/achievements`.
+- **Action.** At /achievements, Photo 80 (asset 76) — go forward by button.
+- **Expected.** The viewer shows photo 81 of 84 with the matching file.
+- **Evidence.** Record the browser result and any assertion mismatch.
+
+**[69-81](http://localhost:3000/test-guide/session?step=69-81) Photo 81 (asset 77) — go back by keyboard**
+
+- **Role and start.** Guest at `/achievements`.
+- **Action.** At /achievements, Photo 81 (asset 77) — go back by keyboard.
+- **Expected.** The viewer shows photo 80 of 84 with the matching file.
+- **Evidence.** Record the browser result and any assertion mismatch.
+
+**[69-82](http://localhost:3000/test-guide/session?step=69-82) Photo 82 (asset 2) — go forward by keyboard**
+
+- **Role and start.** Guest at `/achievements`.
+- **Action.** At /achievements, Photo 82 (asset 2) — go forward by keyboard.
+- **Expected.** The viewer shows photo 83 of 84 with the matching file.
+- **Evidence.** Record the browser result and any assertion mismatch.
+
+**[69-83](http://localhost:3000/test-guide/session?step=69-83) Photo 83 (asset 3) — go back by button**
+
+- **Role and start.** Guest at `/achievements`.
+- **Action.** At /achievements, Photo 83 (asset 3) — go back by button.
+- **Expected.** The viewer shows photo 82 of 84 with the matching file.
+- **Evidence.** Record the browser result and any assertion mismatch.
+
+**[69-84](http://localhost:3000/test-guide/session?step=69-84) Photo 84 (asset 4) — go forward by button**
+
+- **Role and start.** Guest at `/achievements`.
+- **Action.** At /achievements, Photo 84 (asset 4) — go forward by button.
+- **Expected.** The viewer shows photo 1 of 84 with the matching file.
+- **Evidence.** Record the browser result and any assertion mismatch.
+
+
+### Module 70 — Homepage and admissions at 360 × 800
+
+**[70-1](http://localhost:3000/test-guide/session?step=70-1) 360px — check page width**
+
+- **Role and start.** Guest at `/`.
+- **Action.** At /, 360px — check page width.
+- **Expected.** No horizontal page overflow.
+- **Evidence.** Record the browser result and any assertion mismatch.
+
+**[70-2](http://localhost:3000/test-guide/session?step=70-2) 360px — read the main heading**
+
+- **Role and start.** Guest at `/`.
+- **Action.** At /, 360px — read the main heading.
+- **Expected.** The academy name appears in one primary heading.
+- **Evidence.** Record the browser result and any assertion mismatch.
+
+**[70-3](http://localhost:3000/test-guide/session?step=70-3) 360px — inspect the crest**
+
+- **Role and start.** Guest at `/`.
+- **Action.** At /, 360px — inspect the crest.
+- **Expected.** The academy crest loads.
+- **Evidence.** Record the browser result and any assertion mismatch.
+
+**[70-4](http://localhost:3000/test-guide/session?step=70-4) 360px — locate the trial button**
+
+- **Role and start.** Guest at `/`.
+- **Action.** At /, 360px — locate the trial button.
+- **Expected.** The button fits in the first screen.
+- **Evidence.** Record the browser result and any assertion mismatch.
+
+**[70-5](http://localhost:3000/test-guide/session?step=70-5) 360px — inspect Classes & fees**
+
+- **Role and start.** Guest at `/`.
+- **Action.** At /, 360px — inspect Classes & fees.
+- **Expected.** Visible link points to #pricing
+- **Evidence.** Record the browser result and any assertion mismatch.
+
+**[70-6](http://localhost:3000/test-guide/session?step=70-6) 360px — inspect Meet the team**
+
+- **Role and start.** Guest at `/`.
+- **Action.** At /, 360px — inspect Meet the team.
+- **Expected.** Visible link points to #coaches
+- **Evidence.** Record the browser result and any assertion mismatch.
+
+**[70-7](http://localhost:3000/test-guide/session?step=70-7) 360px — inspect Courses**
+
+- **Role and start.** Guest at `/`.
+- **Action.** At /, 360px — inspect Courses.
+- **Expected.** Visible link points to /courses
+- **Evidence.** Record the browser result and any assertion mismatch.
+
+**[70-8](http://localhost:3000/test-guide/session?step=70-8) 360px — inspect Play chess**
+
+- **Role and start.** Guest at `/`.
+- **Action.** At /, 360px — inspect Play chess.
+- **Expected.** Visible link points to /play
+- **Evidence.** Record the browser result and any assertion mismatch.
+
+**[70-9](http://localhost:3000/test-guide/session?step=70-9) 360px — inspect Book private coaching**
+
+- **Role and start.** Guest at `/`.
+- **Action.** At /, 360px — inspect Book private coaching.
+- **Expected.** Visible link points to /dashboard/book-session
+- **Evidence.** Record the browser result and any assertion mismatch.
+
+**[70-10](http://localhost:3000/test-guide/session?step=70-10) 360px — inspect Platform memberships**
+
+- **Role and start.** Guest at `/`.
+- **Action.** At /, 360px — inspect Platform memberships.
+- **Expected.** Visible link points to /plans#membership
+- **Evidence.** Record the browser result and any assertion mismatch.
+
+**[70-11](http://localhost:3000/test-guide/session?step=70-11) 360px — inspect Ask on WhatsApp**
+
+- **Role and start.** Guest at `/`.
+- **Action.** At /, 360px — inspect Ask on WhatsApp.
+- **Expected.** Visible link points to https://wa.me/919629223331
+- **Evidence.** Record the browser result and any assertion mismatch.
+
+**[70-12](http://localhost:3000/test-guide/session?step=70-12) 360px — inspect Call +91 96292 23331**
+
+- **Role and start.** Guest at `/`.
+- **Action.** At /, 360px — inspect Call +91 96292 23331.
+- **Expected.** Visible link points to tel:+919629223331
+- **Evidence.** Record the browser result and any assertion mismatch.
+
+**[70-13](http://localhost:3000/test-guide/session?step=70-13) 360px — inspect Instagram @chanakkya_chess_academy**
+
+- **Role and start.** Guest at `/`.
+- **Action.** At /, 360px — inspect Instagram @chanakkya_chess_academy.
+- **Expected.** Visible link points to https://www.instagram.com/chanakkya_chess_academy/
+- **Evidence.** Record the browser result and any assertion mismatch.
+
+**[70-14](http://localhost:3000/test-guide/session?step=70-14) 360px — inspect Ananchaperumal Pavanasam**
+
+- **Role and start.** Guest at `/`.
+- **Action.** At /, 360px — inspect Ananchaperumal Pavanasam.
+- **Expected.** Coach portrait 1 and credential “FIDE Master” appear together.
+- **Evidence.** Record the browser result and any assertion mismatch.
+
+**[70-15](http://localhost:3000/test-guide/session?step=70-15) 360px — inspect R. Vinodh**
+
+- **Role and start.** Guest at `/`.
+- **Action.** At /, 360px — inspect R. Vinodh.
+- **Expected.** Coach portrait 75 and credential “21 years” appear together.
+- **Evidence.** Record the browser result and any assertion mismatch.
+
+**[70-16](http://localhost:3000/test-guide/session?step=70-16) 360px — inspect Ganesh Aranganathan**
+
+- **Role and start.** Guest at `/`.
+- **Action.** At /, 360px — inspect Ganesh Aranganathan.
+- **Expected.** Coach portrait 2 and credential “university chess player” appear together.
+- **Evidence.** Record the browser result and any assertion mismatch.
+
+**[70-17](http://localhost:3000/test-guide/session?step=70-17) 360px — inspect Praveendar Sing C.**
+
+- **Role and start.** Guest at `/`.
+- **Action.** At /, 360px — inspect Praveendar Sing C..
+- **Expected.** Coach portrait 4 and credential “State Senior Arbiter” appear together.
+- **Evidence.** Record the browser result and any assertion mismatch.
+
+**[70-18](http://localhost:3000/test-guide/session?step=70-18) 360px — compare In person fees**
+
+- **Role and start.** Guest at `/`.
+- **Action.** At /, 360px — compare In person fees.
+- **Expected.** ₹700 per month
+- **Evidence.** Record the browser result and any assertion mismatch.
+
+**[70-19](http://localhost:3000/test-guide/session?step=70-19) 360px — compare Online worldwide fees**
+
+- **Role and start.** Guest at `/`.
+- **Action.** At /, 360px — compare Online worldwide fees.
+- **Expected.** ₹2,000–₹7,000 per month
+- **Evidence.** Record the browser result and any assertion mismatch.
+
+**[70-20](http://localhost:3000/test-guide/session?step=70-20) 360px — find Ladies Club, Block 26**
+
+- **Role and start.** Guest at `/`.
+- **Action.** At /, 360px — find Ladies Club, Block 26.
+- **Expected.** One branch lists Ladies Club, Block 26
+- **Evidence.** Record the browser result and any assertion mismatch.
+
+**[70-21](http://localhost:3000/test-guide/session?step=70-21) 360px — find Ragevenda City**
+
+- **Role and start.** Guest at `/`.
+- **Action.** At /, 360px — find Ragevenda City.
+- **Expected.** One branch lists Ragevenda City
+- **Evidence.** Record the browser result and any assertion mismatch.
+
+**[70-22](http://localhost:3000/test-guide/session?step=70-22) 360px — find Arch Gate**
+
+- **Role and start.** Guest at `/`.
+- **Action.** At /, 360px — find Arch Gate.
+- **Expected.** One branch lists Arch Gate
+- **Evidence.** Record the browser result and any assertion mismatch.
+
+**[70-23](http://localhost:3000/test-guide/session?step=70-23) 360px — find Mulli School**
+
+- **Role and start.** Guest at `/`.
+- **Action.** At /, 360px — find Mulli School.
+- **Expected.** One branch lists Mulli School
+- **Evidence.** Record the browser result and any assertion mismatch.
+
+**[70-24](http://localhost:3000/test-guide/session?step=70-24) 360px — find Saradharam Building**
+
+- **Role and start.** Guest at `/`.
+- **Action.** At /, 360px — find Saradharam Building.
+- **Expected.** One branch lists Saradharam Building
+- **Evidence.** Record the browser result and any assertion mismatch.
+
+**[70-25](http://localhost:3000/test-guide/session?step=70-25) 360px — count highlights**
+
+- **Role and start.** Guest at `/`.
+- **Action.** At /, 360px — count highlights.
+- **Expected.** Eight student highlights appear.
+- **Evidence.** Record the browser result and any assertion mismatch.
+
+**[70-26](http://localhost:3000/test-guide/session?step=70-26) 360px — find all achievements**
+
+- **Role and start.** Guest at `/`.
+- **Action.** At /, 360px — find all achievements.
+- **Expected.** Gallery link leads to /achievements.
+- **Evidence.** Record the browser result and any assertion mismatch.
+
+**[70-27](http://localhost:3000/test-guide/session?step=70-27) 360px — advance the spotlight**
+
+- **Role and start.** Guest at `/`.
+- **Action.** At /, 360px — advance the spotlight.
+- **Expected.** The featured student changes and playback pauses.
+- **Evidence.** Record the browser result and any assertion mismatch.
+
+**[70-28](http://localhost:3000/test-guide/session?step=70-28) 360px — return to the previous student**
+
+- **Role and start.** Guest at `/`.
+- **Action.** At /, 360px — return to the previous student.
+- **Expected.** The previous portrait decodes.
+- **Evidence.** Record the browser result and any assertion mismatch.
+
+**[70-29](http://localhost:3000/test-guide/session?step=70-29) 360px — scroll the achievements rail**
+
+- **Role and start.** Guest at `/`.
+- **Action.** At /, 360px — scroll the achievements rail.
+- **Expected.** The first thumbnail moves left.
+- **Evidence.** Record the browser result and any assertion mismatch.
+
+**[70-30](http://localhost:3000/test-guide/session?step=70-30) 360px — inspect the trial dialog**
+
+- **Role and start.** Guest at `/`.
+- **Action.** At /, 360px — inspect the trial dialog.
+- **Expected.** All fields fit horizontally.
+- **Evidence.** Record the browser result and any assertion mismatch.
+
+**[70-31](http://localhost:3000/test-guide/session?step=70-31) 360px — validate parent with "   "**
+
+- **Role and start.** Guest at `/`.
+- **Action.** At /, 360px — validate parent with "   ".
+- **Expected.** Browser rejects the invalid parent value.
+- **Evidence.** Record the browser result and any assertion mismatch.
+
+**[70-32](http://localhost:3000/test-guide/session?step=70-32) 360px — validate student with "  "**
+
+- **Role and start.** Guest at `/`.
+- **Action.** At /, 360px — validate student with "  ".
+- **Expected.** Browser rejects the invalid student value.
+- **Evidence.** Record the browser result and any assertion mismatch.
+
+**[70-33](http://localhost:3000/test-guide/session?step=70-33) 360px — validate age with "0"**
+
+- **Role and start.** Guest at `/`.
+- **Action.** At /, 360px — validate age with "0".
+- **Expected.** Browser rejects the invalid age value.
+- **Evidence.** Record the browser result and any assertion mismatch.
+
+**[70-34](http://localhost:3000/test-guide/session?step=70-34) 360px — validate age with "100"**
+
+- **Role and start.** Guest at `/`.
+- **Action.** At /, 360px — validate age with "100".
+- **Expected.** Browser rejects the invalid age value.
+- **Evidence.** Record the browser result and any assertion mismatch.
+
+**[70-35](http://localhost:3000/test-guide/session?step=70-35) 360px — validate phone with "123"**
+
+- **Role and start.** Guest at `/`.
+- **Action.** At /, 360px — validate phone with "123".
+- **Expected.** Browser rejects the invalid phone value.
+- **Evidence.** Record the browser result and any assertion mismatch.
+
+**[70-36](http://localhost:3000/test-guide/session?step=70-36) 360px — validate email with "wrong@"**
+
+- **Role and start.** Guest at `/`.
+- **Action.** At /, 360px — validate email with "wrong@".
+- **Expected.** Browser rejects the invalid email value.
+- **Evidence.** Record the browser result and any assertion mismatch.
+
+**[70-37](http://localhost:3000/test-guide/session?step=70-37) 360px — choose in-person classes**
+
+- **Role and start.** Guest at `/`.
+- **Action.** At /, 360px — choose in-person classes.
+- **Expected.** All five branches are available and selection is mandatory.
+- **Evidence.** Record the browser result and any assertion mismatch.
+
+**[70-38](http://localhost:3000/test-guide/session?step=70-38) 360px — switch to online classes**
+
+- **Role and start.** Guest at `/`.
+- **Action.** At /, 360px — switch to online classes.
+- **Expected.** Branch selection disappears.
+- **Evidence.** Record the browser result and any assertion mismatch.
+
+**[70-39](http://localhost:3000/test-guide/session?step=70-39) 360px — inspect the levels**
+
+- **Role and start.** Guest at `/`.
+- **Action.** At /, 360px — inspect the levels.
+- **Expected.** Four experience choices are available.
+- **Evidence.** Record the browser result and any assertion mismatch.
+
+**[70-40](http://localhost:3000/test-guide/session?step=70-40) 360px — simulate a 500 response without sending an enquiry**
+
+- **Role and start.** Guest at `/`.
+- **Action.** At /, 360px — simulate a 500 response without sending an enquiry.
+- **Expected.** An error appears and input is retained.
+- **Evidence.** Record the browser result and any assertion mismatch.
+
+**[70-41](http://localhost:3000/test-guide/session?step=70-41) 360px — simulate a 201 response without sending an enquiry**
+
+- **Role and start.** Guest at `/`.
+- **Action.** At /, 360px — simulate a 201 response without sending an enquiry.
+- **Expected.** Receipt appears with a private WhatsApp handoff and no booking promise.
+- **Evidence.** Record the browser result and any assertion mismatch.
+
+
+### Module 71 — Homepage and admissions at 390 × 844
+
+**[71-1](http://localhost:3000/test-guide/session?step=71-1) 390px — check page width**
+
+- **Role and start.** Guest at `/`.
+- **Action.** At /, 390px — check page width.
+- **Expected.** No horizontal page overflow.
+- **Evidence.** Record the browser result and any assertion mismatch.
+
+**[71-2](http://localhost:3000/test-guide/session?step=71-2) 390px — read the main heading**
+
+- **Role and start.** Guest at `/`.
+- **Action.** At /, 390px — read the main heading.
+- **Expected.** The academy name appears in one primary heading.
+- **Evidence.** Record the browser result and any assertion mismatch.
+
+**[71-3](http://localhost:3000/test-guide/session?step=71-3) 390px — inspect the crest**
+
+- **Role and start.** Guest at `/`.
+- **Action.** At /, 390px — inspect the crest.
+- **Expected.** The academy crest loads.
+- **Evidence.** Record the browser result and any assertion mismatch.
+
+**[71-4](http://localhost:3000/test-guide/session?step=71-4) 390px — locate the trial button**
+
+- **Role and start.** Guest at `/`.
+- **Action.** At /, 390px — locate the trial button.
+- **Expected.** The button fits in the first screen.
+- **Evidence.** Record the browser result and any assertion mismatch.
+
+**[71-5](http://localhost:3000/test-guide/session?step=71-5) 390px — inspect Classes & fees**
+
+- **Role and start.** Guest at `/`.
+- **Action.** At /, 390px — inspect Classes & fees.
+- **Expected.** Visible link points to #pricing
+- **Evidence.** Record the browser result and any assertion mismatch.
+
+**[71-6](http://localhost:3000/test-guide/session?step=71-6) 390px — inspect Meet the team**
+
+- **Role and start.** Guest at `/`.
+- **Action.** At /, 390px — inspect Meet the team.
+- **Expected.** Visible link points to #coaches
+- **Evidence.** Record the browser result and any assertion mismatch.
+
+**[71-7](http://localhost:3000/test-guide/session?step=71-7) 390px — inspect Courses**
+
+- **Role and start.** Guest at `/`.
+- **Action.** At /, 390px — inspect Courses.
+- **Expected.** Visible link points to /courses
+- **Evidence.** Record the browser result and any assertion mismatch.
+
+**[71-8](http://localhost:3000/test-guide/session?step=71-8) 390px — inspect Play chess**
+
+- **Role and start.** Guest at `/`.
+- **Action.** At /, 390px — inspect Play chess.
+- **Expected.** Visible link points to /play
+- **Evidence.** Record the browser result and any assertion mismatch.
+
+**[71-9](http://localhost:3000/test-guide/session?step=71-9) 390px — inspect Book private coaching**
+
+- **Role and start.** Guest at `/`.
+- **Action.** At /, 390px — inspect Book private coaching.
+- **Expected.** Visible link points to /dashboard/book-session
+- **Evidence.** Record the browser result and any assertion mismatch.
+
+**[71-10](http://localhost:3000/test-guide/session?step=71-10) 390px — inspect Platform memberships**
+
+- **Role and start.** Guest at `/`.
+- **Action.** At /, 390px — inspect Platform memberships.
+- **Expected.** Visible link points to /plans#membership
+- **Evidence.** Record the browser result and any assertion mismatch.
+
+**[71-11](http://localhost:3000/test-guide/session?step=71-11) 390px — inspect Ask on WhatsApp**
+
+- **Role and start.** Guest at `/`.
+- **Action.** At /, 390px — inspect Ask on WhatsApp.
+- **Expected.** Visible link points to https://wa.me/919629223331
+- **Evidence.** Record the browser result and any assertion mismatch.
+
+**[71-12](http://localhost:3000/test-guide/session?step=71-12) 390px — inspect Call +91 96292 23331**
+
+- **Role and start.** Guest at `/`.
+- **Action.** At /, 390px — inspect Call +91 96292 23331.
+- **Expected.** Visible link points to tel:+919629223331
+- **Evidence.** Record the browser result and any assertion mismatch.
+
+**[71-13](http://localhost:3000/test-guide/session?step=71-13) 390px — inspect Instagram @chanakkya_chess_academy**
+
+- **Role and start.** Guest at `/`.
+- **Action.** At /, 390px — inspect Instagram @chanakkya_chess_academy.
+- **Expected.** Visible link points to https://www.instagram.com/chanakkya_chess_academy/
+- **Evidence.** Record the browser result and any assertion mismatch.
+
+**[71-14](http://localhost:3000/test-guide/session?step=71-14) 390px — inspect Ananchaperumal Pavanasam**
+
+- **Role and start.** Guest at `/`.
+- **Action.** At /, 390px — inspect Ananchaperumal Pavanasam.
+- **Expected.** Coach portrait 1 and credential “FIDE Master” appear together.
+- **Evidence.** Record the browser result and any assertion mismatch.
+
+**[71-15](http://localhost:3000/test-guide/session?step=71-15) 390px — inspect R. Vinodh**
+
+- **Role and start.** Guest at `/`.
+- **Action.** At /, 390px — inspect R. Vinodh.
+- **Expected.** Coach portrait 75 and credential “21 years” appear together.
+- **Evidence.** Record the browser result and any assertion mismatch.
+
+**[71-16](http://localhost:3000/test-guide/session?step=71-16) 390px — inspect Ganesh Aranganathan**
+
+- **Role and start.** Guest at `/`.
+- **Action.** At /, 390px — inspect Ganesh Aranganathan.
+- **Expected.** Coach portrait 2 and credential “university chess player” appear together.
+- **Evidence.** Record the browser result and any assertion mismatch.
+
+**[71-17](http://localhost:3000/test-guide/session?step=71-17) 390px — inspect Praveendar Sing C.**
+
+- **Role and start.** Guest at `/`.
+- **Action.** At /, 390px — inspect Praveendar Sing C..
+- **Expected.** Coach portrait 4 and credential “State Senior Arbiter” appear together.
+- **Evidence.** Record the browser result and any assertion mismatch.
+
+**[71-18](http://localhost:3000/test-guide/session?step=71-18) 390px — compare In person fees**
+
+- **Role and start.** Guest at `/`.
+- **Action.** At /, 390px — compare In person fees.
+- **Expected.** ₹700 per month
+- **Evidence.** Record the browser result and any assertion mismatch.
+
+**[71-19](http://localhost:3000/test-guide/session?step=71-19) 390px — compare Online worldwide fees**
+
+- **Role and start.** Guest at `/`.
+- **Action.** At /, 390px — compare Online worldwide fees.
+- **Expected.** ₹2,000–₹7,000 per month
+- **Evidence.** Record the browser result and any assertion mismatch.
+
+**[71-20](http://localhost:3000/test-guide/session?step=71-20) 390px — find Ladies Club, Block 26**
+
+- **Role and start.** Guest at `/`.
+- **Action.** At /, 390px — find Ladies Club, Block 26.
+- **Expected.** One branch lists Ladies Club, Block 26
+- **Evidence.** Record the browser result and any assertion mismatch.
+
+**[71-21](http://localhost:3000/test-guide/session?step=71-21) 390px — find Ragevenda City**
+
+- **Role and start.** Guest at `/`.
+- **Action.** At /, 390px — find Ragevenda City.
+- **Expected.** One branch lists Ragevenda City
+- **Evidence.** Record the browser result and any assertion mismatch.
+
+**[71-22](http://localhost:3000/test-guide/session?step=71-22) 390px — find Arch Gate**
+
+- **Role and start.** Guest at `/`.
+- **Action.** At /, 390px — find Arch Gate.
+- **Expected.** One branch lists Arch Gate
+- **Evidence.** Record the browser result and any assertion mismatch.
+
+**[71-23](http://localhost:3000/test-guide/session?step=71-23) 390px — find Mulli School**
+
+- **Role and start.** Guest at `/`.
+- **Action.** At /, 390px — find Mulli School.
+- **Expected.** One branch lists Mulli School
+- **Evidence.** Record the browser result and any assertion mismatch.
+
+**[71-24](http://localhost:3000/test-guide/session?step=71-24) 390px — find Saradharam Building**
+
+- **Role and start.** Guest at `/`.
+- **Action.** At /, 390px — find Saradharam Building.
+- **Expected.** One branch lists Saradharam Building
+- **Evidence.** Record the browser result and any assertion mismatch.
+
+**[71-25](http://localhost:3000/test-guide/session?step=71-25) 390px — count highlights**
+
+- **Role and start.** Guest at `/`.
+- **Action.** At /, 390px — count highlights.
+- **Expected.** Eight student highlights appear.
+- **Evidence.** Record the browser result and any assertion mismatch.
+
+**[71-26](http://localhost:3000/test-guide/session?step=71-26) 390px — find all achievements**
+
+- **Role and start.** Guest at `/`.
+- **Action.** At /, 390px — find all achievements.
+- **Expected.** Gallery link leads to /achievements.
+- **Evidence.** Record the browser result and any assertion mismatch.
+
+**[71-27](http://localhost:3000/test-guide/session?step=71-27) 390px — advance the spotlight**
+
+- **Role and start.** Guest at `/`.
+- **Action.** At /, 390px — advance the spotlight.
+- **Expected.** The featured student changes and playback pauses.
+- **Evidence.** Record the browser result and any assertion mismatch.
+
+**[71-28](http://localhost:3000/test-guide/session?step=71-28) 390px — return to the previous student**
+
+- **Role and start.** Guest at `/`.
+- **Action.** At /, 390px — return to the previous student.
+- **Expected.** The previous portrait decodes.
+- **Evidence.** Record the browser result and any assertion mismatch.
+
+**[71-29](http://localhost:3000/test-guide/session?step=71-29) 390px — scroll the achievements rail**
+
+- **Role and start.** Guest at `/`.
+- **Action.** At /, 390px — scroll the achievements rail.
+- **Expected.** The first thumbnail moves left.
+- **Evidence.** Record the browser result and any assertion mismatch.
+
+**[71-30](http://localhost:3000/test-guide/session?step=71-30) 390px — inspect the trial dialog**
+
+- **Role and start.** Guest at `/`.
+- **Action.** At /, 390px — inspect the trial dialog.
+- **Expected.** All fields fit horizontally.
+- **Evidence.** Record the browser result and any assertion mismatch.
+
+**[71-31](http://localhost:3000/test-guide/session?step=71-31) 390px — validate parent with "   "**
+
+- **Role and start.** Guest at `/`.
+- **Action.** At /, 390px — validate parent with "   ".
+- **Expected.** Browser rejects the invalid parent value.
+- **Evidence.** Record the browser result and any assertion mismatch.
+
+**[71-32](http://localhost:3000/test-guide/session?step=71-32) 390px — validate student with "  "**
+
+- **Role and start.** Guest at `/`.
+- **Action.** At /, 390px — validate student with "  ".
+- **Expected.** Browser rejects the invalid student value.
+- **Evidence.** Record the browser result and any assertion mismatch.
+
+**[71-33](http://localhost:3000/test-guide/session?step=71-33) 390px — validate age with "0"**
+
+- **Role and start.** Guest at `/`.
+- **Action.** At /, 390px — validate age with "0".
+- **Expected.** Browser rejects the invalid age value.
+- **Evidence.** Record the browser result and any assertion mismatch.
+
+**[71-34](http://localhost:3000/test-guide/session?step=71-34) 390px — validate age with "100"**
+
+- **Role and start.** Guest at `/`.
+- **Action.** At /, 390px — validate age with "100".
+- **Expected.** Browser rejects the invalid age value.
+- **Evidence.** Record the browser result and any assertion mismatch.
+
+**[71-35](http://localhost:3000/test-guide/session?step=71-35) 390px — validate phone with "123"**
+
+- **Role and start.** Guest at `/`.
+- **Action.** At /, 390px — validate phone with "123".
+- **Expected.** Browser rejects the invalid phone value.
+- **Evidence.** Record the browser result and any assertion mismatch.
+
+**[71-36](http://localhost:3000/test-guide/session?step=71-36) 390px — validate email with "wrong@"**
+
+- **Role and start.** Guest at `/`.
+- **Action.** At /, 390px — validate email with "wrong@".
+- **Expected.** Browser rejects the invalid email value.
+- **Evidence.** Record the browser result and any assertion mismatch.
+
+**[71-37](http://localhost:3000/test-guide/session?step=71-37) 390px — choose in-person classes**
+
+- **Role and start.** Guest at `/`.
+- **Action.** At /, 390px — choose in-person classes.
+- **Expected.** All five branches are available and selection is mandatory.
+- **Evidence.** Record the browser result and any assertion mismatch.
+
+**[71-38](http://localhost:3000/test-guide/session?step=71-38) 390px — switch to online classes**
+
+- **Role and start.** Guest at `/`.
+- **Action.** At /, 390px — switch to online classes.
+- **Expected.** Branch selection disappears.
+- **Evidence.** Record the browser result and any assertion mismatch.
+
+**[71-39](http://localhost:3000/test-guide/session?step=71-39) 390px — inspect the levels**
+
+- **Role and start.** Guest at `/`.
+- **Action.** At /, 390px — inspect the levels.
+- **Expected.** Four experience choices are available.
+- **Evidence.** Record the browser result and any assertion mismatch.
+
+**[71-40](http://localhost:3000/test-guide/session?step=71-40) 390px — simulate a 500 response without sending an enquiry**
+
+- **Role and start.** Guest at `/`.
+- **Action.** At /, 390px — simulate a 500 response without sending an enquiry.
+- **Expected.** An error appears and input is retained.
+- **Evidence.** Record the browser result and any assertion mismatch.
+
+**[71-41](http://localhost:3000/test-guide/session?step=71-41) 390px — simulate a 201 response without sending an enquiry**
+
+- **Role and start.** Guest at `/`.
+- **Action.** At /, 390px — simulate a 201 response without sending an enquiry.
+- **Expected.** Receipt appears with a private WhatsApp handoff and no booking promise.
+- **Evidence.** Record the browser result and any assertion mismatch.
+
+
+### Module 72 — Homepage and admissions at 768 × 1024
+
+**[72-1](http://localhost:3000/test-guide/session?step=72-1) 768px — check page width**
+
+- **Role and start.** Guest at `/`.
+- **Action.** At /, 768px — check page width.
+- **Expected.** No horizontal page overflow.
+- **Evidence.** Record the browser result and any assertion mismatch.
+
+**[72-2](http://localhost:3000/test-guide/session?step=72-2) 768px — read the main heading**
+
+- **Role and start.** Guest at `/`.
+- **Action.** At /, 768px — read the main heading.
+- **Expected.** The academy name appears in one primary heading.
+- **Evidence.** Record the browser result and any assertion mismatch.
+
+**[72-3](http://localhost:3000/test-guide/session?step=72-3) 768px — inspect the crest**
+
+- **Role and start.** Guest at `/`.
+- **Action.** At /, 768px — inspect the crest.
+- **Expected.** The academy crest loads.
+- **Evidence.** Record the browser result and any assertion mismatch.
+
+**[72-4](http://localhost:3000/test-guide/session?step=72-4) 768px — locate the trial button**
+
+- **Role and start.** Guest at `/`.
+- **Action.** At /, 768px — locate the trial button.
+- **Expected.** The button fits in the first screen.
+- **Evidence.** Record the browser result and any assertion mismatch.
+
+**[72-5](http://localhost:3000/test-guide/session?step=72-5) 768px — inspect Classes & fees**
+
+- **Role and start.** Guest at `/`.
+- **Action.** At /, 768px — inspect Classes & fees.
+- **Expected.** Visible link points to #pricing
+- **Evidence.** Record the browser result and any assertion mismatch.
+
+**[72-6](http://localhost:3000/test-guide/session?step=72-6) 768px — inspect Meet the team**
+
+- **Role and start.** Guest at `/`.
+- **Action.** At /, 768px — inspect Meet the team.
+- **Expected.** Visible link points to #coaches
+- **Evidence.** Record the browser result and any assertion mismatch.
+
+**[72-7](http://localhost:3000/test-guide/session?step=72-7) 768px — inspect Courses**
+
+- **Role and start.** Guest at `/`.
+- **Action.** At /, 768px — inspect Courses.
+- **Expected.** Visible link points to /courses
+- **Evidence.** Record the browser result and any assertion mismatch.
+
+**[72-8](http://localhost:3000/test-guide/session?step=72-8) 768px — inspect Play chess**
+
+- **Role and start.** Guest at `/`.
+- **Action.** At /, 768px — inspect Play chess.
+- **Expected.** Visible link points to /play
+- **Evidence.** Record the browser result and any assertion mismatch.
+
+**[72-9](http://localhost:3000/test-guide/session?step=72-9) 768px — inspect Book private coaching**
+
+- **Role and start.** Guest at `/`.
+- **Action.** At /, 768px — inspect Book private coaching.
+- **Expected.** Visible link points to /dashboard/book-session
+- **Evidence.** Record the browser result and any assertion mismatch.
+
+**[72-10](http://localhost:3000/test-guide/session?step=72-10) 768px — inspect Platform memberships**
+
+- **Role and start.** Guest at `/`.
+- **Action.** At /, 768px — inspect Platform memberships.
+- **Expected.** Visible link points to /plans#membership
+- **Evidence.** Record the browser result and any assertion mismatch.
+
+**[72-11](http://localhost:3000/test-guide/session?step=72-11) 768px — inspect Ask on WhatsApp**
+
+- **Role and start.** Guest at `/`.
+- **Action.** At /, 768px — inspect Ask on WhatsApp.
+- **Expected.** Visible link points to https://wa.me/919629223331
+- **Evidence.** Record the browser result and any assertion mismatch.
+
+**[72-12](http://localhost:3000/test-guide/session?step=72-12) 768px — inspect Call +91 96292 23331**
+
+- **Role and start.** Guest at `/`.
+- **Action.** At /, 768px — inspect Call +91 96292 23331.
+- **Expected.** Visible link points to tel:+919629223331
+- **Evidence.** Record the browser result and any assertion mismatch.
+
+**[72-13](http://localhost:3000/test-guide/session?step=72-13) 768px — inspect Instagram @chanakkya_chess_academy**
+
+- **Role and start.** Guest at `/`.
+- **Action.** At /, 768px — inspect Instagram @chanakkya_chess_academy.
+- **Expected.** Visible link points to https://www.instagram.com/chanakkya_chess_academy/
+- **Evidence.** Record the browser result and any assertion mismatch.
+
+**[72-14](http://localhost:3000/test-guide/session?step=72-14) 768px — inspect Ananchaperumal Pavanasam**
+
+- **Role and start.** Guest at `/`.
+- **Action.** At /, 768px — inspect Ananchaperumal Pavanasam.
+- **Expected.** Coach portrait 1 and credential “FIDE Master” appear together.
+- **Evidence.** Record the browser result and any assertion mismatch.
+
+**[72-15](http://localhost:3000/test-guide/session?step=72-15) 768px — inspect R. Vinodh**
+
+- **Role and start.** Guest at `/`.
+- **Action.** At /, 768px — inspect R. Vinodh.
+- **Expected.** Coach portrait 75 and credential “21 years” appear together.
+- **Evidence.** Record the browser result and any assertion mismatch.
+
+**[72-16](http://localhost:3000/test-guide/session?step=72-16) 768px — inspect Ganesh Aranganathan**
+
+- **Role and start.** Guest at `/`.
+- **Action.** At /, 768px — inspect Ganesh Aranganathan.
+- **Expected.** Coach portrait 2 and credential “university chess player” appear together.
+- **Evidence.** Record the browser result and any assertion mismatch.
+
+**[72-17](http://localhost:3000/test-guide/session?step=72-17) 768px — inspect Praveendar Sing C.**
+
+- **Role and start.** Guest at `/`.
+- **Action.** At /, 768px — inspect Praveendar Sing C..
+- **Expected.** Coach portrait 4 and credential “State Senior Arbiter” appear together.
+- **Evidence.** Record the browser result and any assertion mismatch.
+
+**[72-18](http://localhost:3000/test-guide/session?step=72-18) 768px — compare In person fees**
+
+- **Role and start.** Guest at `/`.
+- **Action.** At /, 768px — compare In person fees.
+- **Expected.** ₹700 per month
+- **Evidence.** Record the browser result and any assertion mismatch.
+
+**[72-19](http://localhost:3000/test-guide/session?step=72-19) 768px — compare Online worldwide fees**
+
+- **Role and start.** Guest at `/`.
+- **Action.** At /, 768px — compare Online worldwide fees.
+- **Expected.** ₹2,000–₹7,000 per month
+- **Evidence.** Record the browser result and any assertion mismatch.
+
+**[72-20](http://localhost:3000/test-guide/session?step=72-20) 768px — find Ladies Club, Block 26**
+
+- **Role and start.** Guest at `/`.
+- **Action.** At /, 768px — find Ladies Club, Block 26.
+- **Expected.** One branch lists Ladies Club, Block 26
+- **Evidence.** Record the browser result and any assertion mismatch.
+
+**[72-21](http://localhost:3000/test-guide/session?step=72-21) 768px — find Ragevenda City**
+
+- **Role and start.** Guest at `/`.
+- **Action.** At /, 768px — find Ragevenda City.
+- **Expected.** One branch lists Ragevenda City
+- **Evidence.** Record the browser result and any assertion mismatch.
+
+**[72-22](http://localhost:3000/test-guide/session?step=72-22) 768px — find Arch Gate**
+
+- **Role and start.** Guest at `/`.
+- **Action.** At /, 768px — find Arch Gate.
+- **Expected.** One branch lists Arch Gate
+- **Evidence.** Record the browser result and any assertion mismatch.
+
+**[72-23](http://localhost:3000/test-guide/session?step=72-23) 768px — find Mulli School**
+
+- **Role and start.** Guest at `/`.
+- **Action.** At /, 768px — find Mulli School.
+- **Expected.** One branch lists Mulli School
+- **Evidence.** Record the browser result and any assertion mismatch.
+
+**[72-24](http://localhost:3000/test-guide/session?step=72-24) 768px — find Saradharam Building**
+
+- **Role and start.** Guest at `/`.
+- **Action.** At /, 768px — find Saradharam Building.
+- **Expected.** One branch lists Saradharam Building
+- **Evidence.** Record the browser result and any assertion mismatch.
+
+**[72-25](http://localhost:3000/test-guide/session?step=72-25) 768px — count highlights**
+
+- **Role and start.** Guest at `/`.
+- **Action.** At /, 768px — count highlights.
+- **Expected.** Eight student highlights appear.
+- **Evidence.** Record the browser result and any assertion mismatch.
+
+**[72-26](http://localhost:3000/test-guide/session?step=72-26) 768px — find all achievements**
+
+- **Role and start.** Guest at `/`.
+- **Action.** At /, 768px — find all achievements.
+- **Expected.** Gallery link leads to /achievements.
+- **Evidence.** Record the browser result and any assertion mismatch.
+
+**[72-27](http://localhost:3000/test-guide/session?step=72-27) 768px — advance the spotlight**
+
+- **Role and start.** Guest at `/`.
+- **Action.** At /, 768px — advance the spotlight.
+- **Expected.** The featured student changes and playback pauses.
+- **Evidence.** Record the browser result and any assertion mismatch.
+
+**[72-28](http://localhost:3000/test-guide/session?step=72-28) 768px — return to the previous student**
+
+- **Role and start.** Guest at `/`.
+- **Action.** At /, 768px — return to the previous student.
+- **Expected.** The previous portrait decodes.
+- **Evidence.** Record the browser result and any assertion mismatch.
+
+**[72-29](http://localhost:3000/test-guide/session?step=72-29) 768px — scroll the achievements rail**
+
+- **Role and start.** Guest at `/`.
+- **Action.** At /, 768px — scroll the achievements rail.
+- **Expected.** The first thumbnail moves left.
+- **Evidence.** Record the browser result and any assertion mismatch.
+
+**[72-30](http://localhost:3000/test-guide/session?step=72-30) 768px — inspect the trial dialog**
+
+- **Role and start.** Guest at `/`.
+- **Action.** At /, 768px — inspect the trial dialog.
+- **Expected.** All fields fit horizontally.
+- **Evidence.** Record the browser result and any assertion mismatch.
+
+**[72-31](http://localhost:3000/test-guide/session?step=72-31) 768px — validate parent with "   "**
+
+- **Role and start.** Guest at `/`.
+- **Action.** At /, 768px — validate parent with "   ".
+- **Expected.** Browser rejects the invalid parent value.
+- **Evidence.** Record the browser result and any assertion mismatch.
+
+**[72-32](http://localhost:3000/test-guide/session?step=72-32) 768px — validate student with "  "**
+
+- **Role and start.** Guest at `/`.
+- **Action.** At /, 768px — validate student with "  ".
+- **Expected.** Browser rejects the invalid student value.
+- **Evidence.** Record the browser result and any assertion mismatch.
+
+**[72-33](http://localhost:3000/test-guide/session?step=72-33) 768px — validate age with "0"**
+
+- **Role and start.** Guest at `/`.
+- **Action.** At /, 768px — validate age with "0".
+- **Expected.** Browser rejects the invalid age value.
+- **Evidence.** Record the browser result and any assertion mismatch.
+
+**[72-34](http://localhost:3000/test-guide/session?step=72-34) 768px — validate age with "100"**
+
+- **Role and start.** Guest at `/`.
+- **Action.** At /, 768px — validate age with "100".
+- **Expected.** Browser rejects the invalid age value.
+- **Evidence.** Record the browser result and any assertion mismatch.
+
+**[72-35](http://localhost:3000/test-guide/session?step=72-35) 768px — validate phone with "123"**
+
+- **Role and start.** Guest at `/`.
+- **Action.** At /, 768px — validate phone with "123".
+- **Expected.** Browser rejects the invalid phone value.
+- **Evidence.** Record the browser result and any assertion mismatch.
+
+**[72-36](http://localhost:3000/test-guide/session?step=72-36) 768px — validate email with "wrong@"**
+
+- **Role and start.** Guest at `/`.
+- **Action.** At /, 768px — validate email with "wrong@".
+- **Expected.** Browser rejects the invalid email value.
+- **Evidence.** Record the browser result and any assertion mismatch.
+
+**[72-37](http://localhost:3000/test-guide/session?step=72-37) 768px — choose in-person classes**
+
+- **Role and start.** Guest at `/`.
+- **Action.** At /, 768px — choose in-person classes.
+- **Expected.** All five branches are available and selection is mandatory.
+- **Evidence.** Record the browser result and any assertion mismatch.
+
+**[72-38](http://localhost:3000/test-guide/session?step=72-38) 768px — switch to online classes**
+
+- **Role and start.** Guest at `/`.
+- **Action.** At /, 768px — switch to online classes.
+- **Expected.** Branch selection disappears.
+- **Evidence.** Record the browser result and any assertion mismatch.
+
+**[72-39](http://localhost:3000/test-guide/session?step=72-39) 768px — inspect the levels**
+
+- **Role and start.** Guest at `/`.
+- **Action.** At /, 768px — inspect the levels.
+- **Expected.** Four experience choices are available.
+- **Evidence.** Record the browser result and any assertion mismatch.
+
+**[72-40](http://localhost:3000/test-guide/session?step=72-40) 768px — simulate a 500 response without sending an enquiry**
+
+- **Role and start.** Guest at `/`.
+- **Action.** At /, 768px — simulate a 500 response without sending an enquiry.
+- **Expected.** An error appears and input is retained.
+- **Evidence.** Record the browser result and any assertion mismatch.
+
+**[72-41](http://localhost:3000/test-guide/session?step=72-41) 768px — simulate a 201 response without sending an enquiry**
+
+- **Role and start.** Guest at `/`.
+- **Action.** At /, 768px — simulate a 201 response without sending an enquiry.
+- **Expected.** Receipt appears with a private WhatsApp handoff and no booking promise.
+- **Evidence.** Record the browser result and any assertion mismatch.
+
+
+### Module 73 — Homepage and admissions at 1440 × 920
+
+**[73-1](http://localhost:3000/test-guide/session?step=73-1) 1440px — check page width**
+
+- **Role and start.** Guest at `/`.
+- **Action.** At /, 1440px — check page width.
+- **Expected.** No horizontal page overflow.
+- **Evidence.** Record the browser result and any assertion mismatch.
+
+**[73-2](http://localhost:3000/test-guide/session?step=73-2) 1440px — read the main heading**
+
+- **Role and start.** Guest at `/`.
+- **Action.** At /, 1440px — read the main heading.
+- **Expected.** The academy name appears in one primary heading.
+- **Evidence.** Record the browser result and any assertion mismatch.
+
+**[73-3](http://localhost:3000/test-guide/session?step=73-3) 1440px — inspect the crest**
+
+- **Role and start.** Guest at `/`.
+- **Action.** At /, 1440px — inspect the crest.
+- **Expected.** The academy crest loads.
+- **Evidence.** Record the browser result and any assertion mismatch.
+
+**[73-4](http://localhost:3000/test-guide/session?step=73-4) 1440px — locate the trial button**
+
+- **Role and start.** Guest at `/`.
+- **Action.** At /, 1440px — locate the trial button.
+- **Expected.** The button fits in the first screen.
+- **Evidence.** Record the browser result and any assertion mismatch.
+
+**[73-5](http://localhost:3000/test-guide/session?step=73-5) 1440px — inspect Classes & fees**
+
+- **Role and start.** Guest at `/`.
+- **Action.** At /, 1440px — inspect Classes & fees.
+- **Expected.** Visible link points to #pricing
+- **Evidence.** Record the browser result and any assertion mismatch.
+
+**[73-6](http://localhost:3000/test-guide/session?step=73-6) 1440px — inspect Meet the team**
+
+- **Role and start.** Guest at `/`.
+- **Action.** At /, 1440px — inspect Meet the team.
+- **Expected.** Visible link points to #coaches
+- **Evidence.** Record the browser result and any assertion mismatch.
+
+**[73-7](http://localhost:3000/test-guide/session?step=73-7) 1440px — inspect Courses**
+
+- **Role and start.** Guest at `/`.
+- **Action.** At /, 1440px — inspect Courses.
+- **Expected.** Visible link points to /courses
+- **Evidence.** Record the browser result and any assertion mismatch.
+
+**[73-8](http://localhost:3000/test-guide/session?step=73-8) 1440px — inspect Play chess**
+
+- **Role and start.** Guest at `/`.
+- **Action.** At /, 1440px — inspect Play chess.
+- **Expected.** Visible link points to /play
+- **Evidence.** Record the browser result and any assertion mismatch.
+
+**[73-9](http://localhost:3000/test-guide/session?step=73-9) 1440px — inspect Book private coaching**
+
+- **Role and start.** Guest at `/`.
+- **Action.** At /, 1440px — inspect Book private coaching.
+- **Expected.** Visible link points to /dashboard/book-session
+- **Evidence.** Record the browser result and any assertion mismatch.
+
+**[73-10](http://localhost:3000/test-guide/session?step=73-10) 1440px — inspect Platform memberships**
+
+- **Role and start.** Guest at `/`.
+- **Action.** At /, 1440px — inspect Platform memberships.
+- **Expected.** Visible link points to /plans#membership
+- **Evidence.** Record the browser result and any assertion mismatch.
+
+**[73-11](http://localhost:3000/test-guide/session?step=73-11) 1440px — inspect Ask on WhatsApp**
+
+- **Role and start.** Guest at `/`.
+- **Action.** At /, 1440px — inspect Ask on WhatsApp.
+- **Expected.** Visible link points to https://wa.me/919629223331
+- **Evidence.** Record the browser result and any assertion mismatch.
+
+**[73-12](http://localhost:3000/test-guide/session?step=73-12) 1440px — inspect Call +91 96292 23331**
+
+- **Role and start.** Guest at `/`.
+- **Action.** At /, 1440px — inspect Call +91 96292 23331.
+- **Expected.** Visible link points to tel:+919629223331
+- **Evidence.** Record the browser result and any assertion mismatch.
+
+**[73-13](http://localhost:3000/test-guide/session?step=73-13) 1440px — inspect Instagram @chanakkya_chess_academy**
+
+- **Role and start.** Guest at `/`.
+- **Action.** At /, 1440px — inspect Instagram @chanakkya_chess_academy.
+- **Expected.** Visible link points to https://www.instagram.com/chanakkya_chess_academy/
+- **Evidence.** Record the browser result and any assertion mismatch.
+
+**[73-14](http://localhost:3000/test-guide/session?step=73-14) 1440px — inspect Ananchaperumal Pavanasam**
+
+- **Role and start.** Guest at `/`.
+- **Action.** At /, 1440px — inspect Ananchaperumal Pavanasam.
+- **Expected.** Coach portrait 1 and credential “FIDE Master” appear together.
+- **Evidence.** Record the browser result and any assertion mismatch.
+
+**[73-15](http://localhost:3000/test-guide/session?step=73-15) 1440px — inspect R. Vinodh**
+
+- **Role and start.** Guest at `/`.
+- **Action.** At /, 1440px — inspect R. Vinodh.
+- **Expected.** Coach portrait 75 and credential “21 years” appear together.
+- **Evidence.** Record the browser result and any assertion mismatch.
+
+**[73-16](http://localhost:3000/test-guide/session?step=73-16) 1440px — inspect Ganesh Aranganathan**
+
+- **Role and start.** Guest at `/`.
+- **Action.** At /, 1440px — inspect Ganesh Aranganathan.
+- **Expected.** Coach portrait 2 and credential “university chess player” appear together.
+- **Evidence.** Record the browser result and any assertion mismatch.
+
+**[73-17](http://localhost:3000/test-guide/session?step=73-17) 1440px — inspect Praveendar Sing C.**
+
+- **Role and start.** Guest at `/`.
+- **Action.** At /, 1440px — inspect Praveendar Sing C..
+- **Expected.** Coach portrait 4 and credential “State Senior Arbiter” appear together.
+- **Evidence.** Record the browser result and any assertion mismatch.
+
+**[73-18](http://localhost:3000/test-guide/session?step=73-18) 1440px — compare In person fees**
+
+- **Role and start.** Guest at `/`.
+- **Action.** At /, 1440px — compare In person fees.
+- **Expected.** ₹700 per month
+- **Evidence.** Record the browser result and any assertion mismatch.
+
+**[73-19](http://localhost:3000/test-guide/session?step=73-19) 1440px — compare Online worldwide fees**
+
+- **Role and start.** Guest at `/`.
+- **Action.** At /, 1440px — compare Online worldwide fees.
+- **Expected.** ₹2,000–₹7,000 per month
+- **Evidence.** Record the browser result and any assertion mismatch.
+
+**[73-20](http://localhost:3000/test-guide/session?step=73-20) 1440px — find Ladies Club, Block 26**
+
+- **Role and start.** Guest at `/`.
+- **Action.** At /, 1440px — find Ladies Club, Block 26.
+- **Expected.** One branch lists Ladies Club, Block 26
+- **Evidence.** Record the browser result and any assertion mismatch.
+
+**[73-21](http://localhost:3000/test-guide/session?step=73-21) 1440px — find Ragevenda City**
+
+- **Role and start.** Guest at `/`.
+- **Action.** At /, 1440px — find Ragevenda City.
+- **Expected.** One branch lists Ragevenda City
+- **Evidence.** Record the browser result and any assertion mismatch.
+
+**[73-22](http://localhost:3000/test-guide/session?step=73-22) 1440px — find Arch Gate**
+
+- **Role and start.** Guest at `/`.
+- **Action.** At /, 1440px — find Arch Gate.
+- **Expected.** One branch lists Arch Gate
+- **Evidence.** Record the browser result and any assertion mismatch.
+
+**[73-23](http://localhost:3000/test-guide/session?step=73-23) 1440px — find Mulli School**
+
+- **Role and start.** Guest at `/`.
+- **Action.** At /, 1440px — find Mulli School.
+- **Expected.** One branch lists Mulli School
+- **Evidence.** Record the browser result and any assertion mismatch.
+
+**[73-24](http://localhost:3000/test-guide/session?step=73-24) 1440px — find Saradharam Building**
+
+- **Role and start.** Guest at `/`.
+- **Action.** At /, 1440px — find Saradharam Building.
+- **Expected.** One branch lists Saradharam Building
+- **Evidence.** Record the browser result and any assertion mismatch.
+
+**[73-25](http://localhost:3000/test-guide/session?step=73-25) 1440px — count highlights**
+
+- **Role and start.** Guest at `/`.
+- **Action.** At /, 1440px — count highlights.
+- **Expected.** Eight student highlights appear.
+- **Evidence.** Record the browser result and any assertion mismatch.
+
+**[73-26](http://localhost:3000/test-guide/session?step=73-26) 1440px — find all achievements**
+
+- **Role and start.** Guest at `/`.
+- **Action.** At /, 1440px — find all achievements.
+- **Expected.** Gallery link leads to /achievements.
+- **Evidence.** Record the browser result and any assertion mismatch.
+
+**[73-27](http://localhost:3000/test-guide/session?step=73-27) 1440px — advance the spotlight**
+
+- **Role and start.** Guest at `/`.
+- **Action.** At /, 1440px — advance the spotlight.
+- **Expected.** The featured student changes and playback pauses.
+- **Evidence.** Record the browser result and any assertion mismatch.
+
+**[73-28](http://localhost:3000/test-guide/session?step=73-28) 1440px — return to the previous student**
+
+- **Role and start.** Guest at `/`.
+- **Action.** At /, 1440px — return to the previous student.
+- **Expected.** The previous portrait decodes.
+- **Evidence.** Record the browser result and any assertion mismatch.
+
+**[73-29](http://localhost:3000/test-guide/session?step=73-29) 1440px — scroll the achievements rail**
+
+- **Role and start.** Guest at `/`.
+- **Action.** At /, 1440px — scroll the achievements rail.
+- **Expected.** The first thumbnail moves left.
+- **Evidence.** Record the browser result and any assertion mismatch.
+
+**[73-30](http://localhost:3000/test-guide/session?step=73-30) 1440px — inspect the trial dialog**
+
+- **Role and start.** Guest at `/`.
+- **Action.** At /, 1440px — inspect the trial dialog.
+- **Expected.** All fields fit horizontally.
+- **Evidence.** Record the browser result and any assertion mismatch.
+
+**[73-31](http://localhost:3000/test-guide/session?step=73-31) 1440px — validate parent with "   "**
+
+- **Role and start.** Guest at `/`.
+- **Action.** At /, 1440px — validate parent with "   ".
+- **Expected.** Browser rejects the invalid parent value.
+- **Evidence.** Record the browser result and any assertion mismatch.
+
+**[73-32](http://localhost:3000/test-guide/session?step=73-32) 1440px — validate student with "  "**
+
+- **Role and start.** Guest at `/`.
+- **Action.** At /, 1440px — validate student with "  ".
+- **Expected.** Browser rejects the invalid student value.
+- **Evidence.** Record the browser result and any assertion mismatch.
+
+**[73-33](http://localhost:3000/test-guide/session?step=73-33) 1440px — validate age with "0"**
+
+- **Role and start.** Guest at `/`.
+- **Action.** At /, 1440px — validate age with "0".
+- **Expected.** Browser rejects the invalid age value.
+- **Evidence.** Record the browser result and any assertion mismatch.
+
+**[73-34](http://localhost:3000/test-guide/session?step=73-34) 1440px — validate age with "100"**
+
+- **Role and start.** Guest at `/`.
+- **Action.** At /, 1440px — validate age with "100".
+- **Expected.** Browser rejects the invalid age value.
+- **Evidence.** Record the browser result and any assertion mismatch.
+
+**[73-35](http://localhost:3000/test-guide/session?step=73-35) 1440px — validate phone with "123"**
+
+- **Role and start.** Guest at `/`.
+- **Action.** At /, 1440px — validate phone with "123".
+- **Expected.** Browser rejects the invalid phone value.
+- **Evidence.** Record the browser result and any assertion mismatch.
+
+**[73-36](http://localhost:3000/test-guide/session?step=73-36) 1440px — validate email with "wrong@"**
+
+- **Role and start.** Guest at `/`.
+- **Action.** At /, 1440px — validate email with "wrong@".
+- **Expected.** Browser rejects the invalid email value.
+- **Evidence.** Record the browser result and any assertion mismatch.
+
+**[73-37](http://localhost:3000/test-guide/session?step=73-37) 1440px — choose in-person classes**
+
+- **Role and start.** Guest at `/`.
+- **Action.** At /, 1440px — choose in-person classes.
+- **Expected.** All five branches are available and selection is mandatory.
+- **Evidence.** Record the browser result and any assertion mismatch.
+
+**[73-38](http://localhost:3000/test-guide/session?step=73-38) 1440px — switch to online classes**
+
+- **Role and start.** Guest at `/`.
+- **Action.** At /, 1440px — switch to online classes.
+- **Expected.** Branch selection disappears.
+- **Evidence.** Record the browser result and any assertion mismatch.
+
+**[73-39](http://localhost:3000/test-guide/session?step=73-39) 1440px — inspect the levels**
+
+- **Role and start.** Guest at `/`.
+- **Action.** At /, 1440px — inspect the levels.
+- **Expected.** Four experience choices are available.
+- **Evidence.** Record the browser result and any assertion mismatch.
+
+**[73-40](http://localhost:3000/test-guide/session?step=73-40) 1440px — simulate a 500 response without sending an enquiry**
+
+- **Role and start.** Guest at `/`.
+- **Action.** At /, 1440px — simulate a 500 response without sending an enquiry.
+- **Expected.** An error appears and input is retained.
+- **Evidence.** Record the browser result and any assertion mismatch.
+
+**[73-41](http://localhost:3000/test-guide/session?step=73-41) 1440px — simulate a 201 response without sending an enquiry**
+
+- **Role and start.** Guest at `/`.
+- **Action.** At /, 1440px — simulate a 201 response without sending an enquiry.
+- **Expected.** Receipt appears with a private WhatsApp handoff and no booking promise.
+- **Evidence.** Record the browser result and any assertion mismatch.
 <!-- END expanded academy checks -->
 
 ### Live classroom library and meetings
@@ -9551,3 +13084,17 @@ Keep regression tests and the presentation in different local databases. Use the
 5. Open Assignments in Aarav's account. Use Continue on the Italian study and practise the next chapter. Return to coach Progress to show the updated count. Open the student recap under Live Classrooms.
 
 For regression tests run live-room-check.ts and opening-check.ts sequentially against the original walkthrough fixture database. The opening check also tests Test, Random, Review, Speed expiry and a Stockfish reply. Set QA_CLASSROOM_API_LOGIN=1 to reuse the application login API within separate browser sessions on slow local builds.
+
+## Live classroom — Academy courses
+
+Use a local demo database. Sign in as a coach and an enrolled student in different browsers. Open /coach/classrooms, create a batch class with a valid meeting URL and join from /dashboard/classrooms. Keep the two boards visible.
+
+1. Under Teaching library, expand Academy courses. Choose Intermediate and Knight forks. Open the topic. Confirm six lessons, 300 puzzles and ten games. The student should have no library or coach notes.
+2. Choose Preview example. Compare boards before sharing. Share with class once. Use Next move and Back one. Confirm the student follows each change. Pause sync and step again. Only the coach board should change.
+3. Choose Replay game, then Preview key position. Predict the move before stepping. Browse Games by opening or game ID and Puzzles by rating or ID. Try an empty search and a query with no matches.
+4. Select Try 1. Share the board, check Best move under Ask the class and start a timed round. Submit the answer in the student browser. Confirm the answer stays private until the round ends. Repeat with Preview homework and leave the second puzzle unanswered. End it and choose Assign unfinished puzzle. Check the student dashboard.
+5. In Offline packs choose Save level. Confirm 10/10 topics and only nine new pack requests after opening one topic. Block only */curriculum/*.pack in developer tools. Open another saved topic. Confirm it still works with no new pack request. Live board polling continues.
+6. Remove the level. Check that personal imports still open. Open an uncached topic with requests blocked. Expect recovery guidance. Unblock downloads and retry. Repeat in a fresh browser profile to verify separate storage.
+7. Check small phone, tablet and desktop widths. End the class and verify the student loses room access. End the external call separately.
+
+This extra workflow requires the source project's course pack and teaching library. Set QA_ACADEMY_COURSES=1 only on a disposable local fixture with those features installed.

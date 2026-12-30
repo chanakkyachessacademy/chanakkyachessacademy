@@ -57,15 +57,15 @@ export default async function Page() {
       />
 
       <AcademyHero />
+      <AcademyGallery preview />
       <CoachingFees />
       <AcademyTeam />
-      <AcademyGallery />
+      <Branches />
       <DailyPuzzle puzzle={dailyPuzzle} />
       <UpcomingEventsSection />
       <PlatformFeaturesSection />
       <LearningRoadmapSection />
       <FaqSection />
-      <Branches />
       <ContactSection />
     </main>
   )

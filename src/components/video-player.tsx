@@ -283,7 +283,7 @@ export function VideoPlayer({
                         </Button>
                     ) : (
                         <Button asChild size="lg" className="bg-primary hover:bg-primary/90 text-primary-foreground border-0 px-8 font-semibold gap-2 shadow-md">
-                            <Link href="/#pricing">
+                            <Link href="/plans#membership">
                                 <Crown className="w-5 h-5" />
                                 Upgrade Plan
                             </Link>

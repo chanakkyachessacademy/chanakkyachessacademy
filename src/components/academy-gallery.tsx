@@ -1,5 +1,7 @@
 'use client'
 
+import styles from './academy.module.css'
+import Link from 'next/link'
 import Image from 'next/image'
 import { useRef, useState } from 'react'
 import { ChevronLeft, ChevronRight, X } from 'lucide-react'
@@ -31,14 +33,19 @@ const albums: [number, number, string][] = [
 const photos = albums.flatMap(([start, end, caption]) =>
   Array.from({ length: end - start + 1 }, (_, i) => ({ id: start + i, caption })),
 )
-const featured = [7, 30, 44, 61, 71, 84, 26, 36]
+const featured = [17, 71, 25, 44, 84, 36, 61, 30]
 photos.sort(
   (a, b) =>
     (featured.includes(a.id) ? featured.indexOf(a.id) : 99) -
     (featured.includes(b.id) ? featured.indexOf(b.id) : 99),
 )
 
-export function AcademyGallery() {
+export function AcademyGallery({ preview = false }: { preview?: boolean }) {
+  const rail = useRef<HTMLDivElement>(null)
+  function scroll(direction: number) {
+    const el = rail.current
+    if (el) el.scrollBy({ left: direction * ((el.firstElementChild?.clientWidth ?? 0) + 20) })
+  }
   const [expanded, setExpanded] = useState(false)
   const [index, setIndex] = useState(0)
   const dialog = useRef<HTMLDialogElement>(null)
@@ -48,39 +55,64 @@ export function AcademyGallery() {
     <section id="achievements" className="container scroll-mt-20 py-16">
       <div className="mb-7 flex flex-wrap items-end justify-between gap-4">
         <div>
-          <p className="text-sm font-semibold uppercase tracking-widest text-primary">
-            Academy gallery
-          </p>
-          <h2 className="mt-2 text-3xl font-bold md:text-4xl">Our players around the world</h2>
+          <p className={styles.eyebrow}>{preview ? 'Hall of champions' : 'Academy gallery'}</p>
+          <h2 className={styles.heading}>
+            {preview ? 'Student achievements' : 'Our players around the world'}
+          </h2>
         </div>
-        <button
-          className="rounded-full border px-5 py-2 font-semibold hover:bg-muted"
-          aria-expanded={expanded}
-          onClick={() => setExpanded(!expanded)}
-        >
-          {expanded ? 'Show highlights' : 'View all ' + photos.length + ' photos'}
-        </button>
+        {preview ? (
+          <div className="flex items-center gap-2">
+            <Link className="mr-3 text-sm font-semibold hover:underline" href="/achievements">
+              View all achievements →
+            </Link>
+            <button
+              aria-label="Scroll highlights left"
+              onClick={() => scroll(-1)}
+              className="rounded-full border p-2 hover:bg-muted"
+            >
+              <ChevronLeft size={22} />
+            </button>
+            <button
+              aria-label="Scroll highlights right"
+              onClick={() => scroll(1)}
+              className="rounded-full border p-2 hover:bg-muted"
+            >
+              <ChevronRight size={22} />
+            </button>
+          </div>
+        ) : (
+          <button
+            className="rounded-full border px-5 py-2 font-semibold hover:bg-muted"
+            aria-expanded={expanded}
+            onClick={() => setExpanded(!expanded)}
+          >
+            {expanded ? 'Show highlights' : 'View all ' + photos.length + ' photos'}
+          </button>
+        )}
       </div>
-      <div className="grid grid-cols-2 gap-4 md:grid-cols-4">
+      <div ref={rail} className={preview ? styles.rail : 'grid grid-cols-2 gap-4 md:grid-cols-4'}>
         {photos.slice(0, expanded ? photos.length : 8).map(({ id, caption }, i) => (
           <button
-            className="group text-left"
+            className="group flex flex-col text-left"
             key={id}
             onClick={() => {
               setIndex(i)
               dialog.current?.showModal()
             }}
           >
-            <span className="relative block aspect-[4/5] overflow-hidden rounded-xl bg-muted">
+            <span className="relative block w-full aspect-[4/5] overflow-hidden rounded-2xl bg-muted">
               <Image
                 unoptimized
                 fill
-                className="object-cover object-top transition-transform group-hover:scale-105"
+                className="object-cover object-[center_24%] motion-safe:transition-transform motion-safe:group-hover:scale-105"
                 src={'/academy/' + id + '-small.webp'}
                 alt={'Open photo ' + (i + 1)}
               />
             </span>
-            <span className="mt-2 block text-sm font-medium">{caption}</span>
+            <span className="mt-3 block font-semibold">{caption.split(' · ')[0]}</span>
+            <span className="block text-sm text-muted-foreground">
+              {caption.split(' · ').slice(1).join(' · ')}
+            </span>
           </button>
         ))}
       </div>

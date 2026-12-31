@@ -115,7 +115,7 @@ export const portalChecks: Record<string, Check> = {
   }),
   '20-1': async (run) => {
     const page = await run.page('student')
-    for (const path of ['/dashboard', '/dashboard/attendance', '/dashboard/classrooms', '/dashboard/quizzes', '/dashboard/book-session', '/dashboard/fees']) {
+    for (const path of ['/dashboard', '/dashboard/attendance', '/dashboard/classrooms', '/dashboard/quizzes', '/dashboard/certificates', '/dashboard/fees']) {
       await openDashboard(page, path)
       await expect(page.getByRole('navigation', { name: 'Student dashboard' }).filter({ visible: true })).toBeVisible()
       await expect(page.getByRole('heading', { level: 1 }).first()).toBeVisible()

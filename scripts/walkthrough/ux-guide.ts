@@ -1,5 +1,5 @@
 import { expect } from '@playwright/test'
-import type { Locator, Page, Route } from 'playwright'
+import type { Locator, Page } from 'playwright'
 import { base, blocked, pass, verify, type Role, type Run } from './context'
 import type { GuideCheck } from './expanded-guide'
 
@@ -266,8 +266,20 @@ const publicUX = group(51, 'Public discovery and enrollment UX', 'content', 'gue
   { route: '/', area: 'Guest sign-in', control: 'Play chess', target: link(/Play chess/i), interaction: navigate('Play chess', /^\/login$/) },
 ])
 
+function whatsapp(intent: RegExp): Interaction {
+  return {
+    action: 'Inspect the WhatsApp destination and prefilled enquiry without sending it.',
+    expected: 'The link opens the academy number with the appropriate enquiry.',
+    run: async (_page, target) => {
+      const url = new URL((await target.getAttribute('href')) ?? '')
+      expect(url.origin + url.pathname).toBe('https://wa.me/919629223331')
+      expect(url.searchParams.get('text')).toMatch(intent)
+    },
+  }
+}
+
 const studentUX = group(52, 'Student and guardian daily task UX', 'academy', 'student', [
-  { route: '/dashboard', area: 'Student home', control: 'Book 1-on-1 Class', target: link('Book 1-on-1 Class'), interaction: navigate('Book 1-on-1 Class', /^\/dashboard\/book-session$/) },
+  { route: '/dashboard', area: 'Student home', control: 'Enquire on WhatsApp', target: link('Enquire on WhatsApp'), interaction: whatsapp(/private coaching rates/i) },
   { route: '/dashboard/attendance', area: 'Attendance calendar', control: 'Request leave', target: button('Request leave'), interaction: reveal('Request leave', 'The request leave dialog opens with a labeled reason field.', label('Reason for absence')), demo: true },
   { route: '/dashboard/classrooms', area: 'Classroom list', control: 'Upcoming & Live', target: button('Upcoming & Live'), interaction: {
     action: 'Activate Past Sessions, then select Upcoming & Live again.',
@@ -279,34 +291,8 @@ const studentUX = group(52, 'Student and guardian daily task UX', 'academy', 'st
     },
   }, demo: true },
   { route: '/dashboard/quizzes', area: 'Academy quiz list', control: 'Forks and double attacks quiz', target: link(/Forks and double attacks quiz/i), interaction: navigate('Forks and double attacks quiz', /^\/dashboard\/quizzes\/[^/]+$/), demo: true },
-  { route: '/dashboard/book-session', area: 'Private class booking', control: 'Your Head Coach', target: button('Your Head Coach'), interaction: {
-    action: 'Choose a different coach, then choose Your Head Coach for the private class.',
-    expected: 'The previous coach is deselected and Your Head Coach reports that it is selected.',
-    run: async (_page, target) => {
-      const other = firstVisible(target.locator('..').getByRole('button', { name: /^(?!Your Head Coach$).+/ }))
-      await other.click()
-      await expect(target).toHaveAttribute('aria-pressed', 'false')
-      await target.click()
-      await expect(target).toHaveAttribute('aria-pressed', 'true')
-    },
-  }, demo: true },
-  { route: '/dashboard/fees', area: 'Student fee history', control: 'Pay fee', target: button('Pay fee'), interaction: {
-    action: 'Simulate an unavailable checkout response, activate Pay fee, and inspect the message near the button.',
-    expected: 'The simulated checkout failure is announced as status feedback and Pay fee is available again.',
-    run: async (page, target) => {
-      const endpoint = '**/api/academy/checkout'
-      const error = 'Demo checkout is unavailable. Please try again shortly.'
-      const simulated = (route: Route) => route.fulfill({ status: 503, json: { error } })
-      await page.route(endpoint, simulated)
-      try {
-        await target.click()
-        await expect(page.getByRole('status').filter({ hasText: error })).toBeVisible()
-        await expect(target).toBeEnabled()
-      } finally {
-        await page.unroute(endpoint, simulated)
-      }
-    },
-  }, demo: true },
+  { route: '/plans', area: 'Private coaching', control: 'Ask about private coaching rates', target: link('Ask about private coaching rates'), interaction: whatsapp(/one-to-one coaching rates/i) },
+  { route: '/dashboard/fees', area: 'Student fee history', control: 'Pay via WhatsApp', target: link('Pay via WhatsApp'), interaction: whatsapp(/fee payment details/i), demo: true },
   { route: '/dashboard/guardian', area: 'Linked guardian reports', control: 'Ananya Rao', target: button('Ananya Rao'), interaction: reveal('Ananya Rao', 'The guardian report displays Ananya Rao’s heading.', heading('Ananya Rao')), role: 'guardian', demo: true },
 ])
 

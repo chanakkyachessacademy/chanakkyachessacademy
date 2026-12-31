@@ -76,7 +76,7 @@ const studentSections = (guardian?: boolean): NavSection[] => [
   {
     title: 'Coaching & Account',
     items: [
-      { href: '/dashboard/book-session', label: 'Private Coaching', icon: CalendarDays },
+      { href: '/plans', label: 'Coaching fees', icon: CalendarDays },
       { href: '/dashboard/fees', label: 'Academy Fees', icon: CreditCard },
       ...(guardian
         ? [{ href: '/dashboard/guardian', label: 'Guardian Reports', icon: Users }]

@@ -18,8 +18,8 @@ export default async function AcademyFeesPage({
   const user = await requirePortalUser('student', '/dashboard/fees')
   const payload = await getPayload({ config })
   const { payment } = await searchParams
-  const today = new Intl.DateTimeFormat('en-CA', {
-    dateStyle: 'short',
+  const today = new Intl.DateTimeFormat('sv-SE', {
+    year: 'numeric', month: '2-digit', day: '2-digit',
     timeZone: 'Asia/Kolkata',
   }).format(new Date())
 
@@ -84,7 +84,7 @@ export default async function AcademyFeesPage({
     <div className="space-y-6">
       <PortalPageHeader
         title="Academy fees"
-        description="Pay outstanding academy invoices online or review completed receipts."
+        description="Arrange payment on WhatsApp or review completed receipts."
       />
 
       {payment === 'processing' && (
@@ -150,7 +150,7 @@ export default async function AcademyFeesPage({
                       return (
                         <li
                           key={id}
-                          className="flex flex-wrap items-center justify-between gap-4 rounded-2xl border border-border/80 bg-card p-5 shadow-xs"
+                          className="flex flex-wrap items-center justify-between gap-4 [overflow-wrap:anywhere] rounded-2xl border border-border/80 bg-card p-5 shadow-xs"
                         >
                           <div className="space-y-1">
                             <div className="flex items-center gap-2">
@@ -168,11 +168,11 @@ export default async function AcademyFeesPage({
                             </div>
                             <p className="text-xs text-muted-foreground">Due on {dueOn}</p>
                           </div>
-                          <div className="flex items-center gap-4">
+                          <div className="flex flex-wrap items-center gap-4">
                             <span className="font-mono text-lg font-extrabold tabular-nums text-foreground">
                               {formatMoney(amount, currency)}
                             </span>
-                            <a className="underline" href="https://wa.me/919629223331?text=Please%20share%20fee%20payment%20details">Pay via WhatsApp</a>
+                            <a className="inline-flex min-h-11 items-center rounded-md px-2 underline focus-visible:outline-2 focus-visible:outline-offset-2" href="https://wa.me/919629223331?text=Please%20share%20fee%20payment%20details">Pay via WhatsApp</a>
                           </div>
                         </li>
                       )

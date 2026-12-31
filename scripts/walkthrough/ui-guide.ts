@@ -209,7 +209,7 @@ const studentUI = module(47, 'Student and Guardian responsive and interaction UI
 responsive(studentUI, [
   ['/dashboard', 'Student overview', heading('Student Dashboard')], ['/dashboard/attendance', 'Student attendance', button('Request leave')],
   ['/dashboard/classrooms', 'Student classroom directory', heading('Live classrooms')], ['/dashboard/quizzes', 'Student quizzes', heading('Academy quizzes')],
-  ['/dashboard/book-session', 'Private coaching booking', heading('Book Your 1-on-1 Chess Class')], ['/dashboard/fees', 'Student fees', heading('Academy fees')],
+  ['/plans', 'Private coaching enquiry', heading('Coaching fees')], ['/dashboard/fees', 'Student fees', heading('Academy fees')],
   ['/dashboard/guardian', 'Guardian learner reports', heading('Guardian progress reports'), 'guardian'],
   ['/dashboard', 'Guardian workspace', heading('Student Dashboard'), 'guardian'],
   ['/dashboard', 'Free learner overview', heading('Student Dashboard'), 'free'],
@@ -320,22 +320,22 @@ scenario(studentUI, '/dashboard', 'Keyboard expansion announces the homework car
   await page.keyboard.press('Enter')
   await expect(visible(page.getByRole('button', { name: 'Hide', exact: true }))).toHaveAttribute('aria-expanded', 'true')
 }, { demo: true })
-scenario(studentUI, '/dashboard/fees', 'Payment region survives a browser reload', 'Choose Outside India in Preferred payment region and reload.', 'The international preference persists, then the prior preference is restored.', async page => {
-  const select = label('Preferred payment region')(page)
-  const original = await select.inputValue()
-  try {
-    await select.selectOption('international')
-    await page.reload({ waitUntil: 'domcontentloaded' })
-    await expect(select).toHaveValue('international')
-  } finally { await select.selectOption(original) }
-})
+scenario(studentUI, '/dashboard/fees', 'Fee enquiry survives a browser reload', 'Reload the outstanding fees page.', 'The academy payment link remains available.', async page => {
+  const action = link('Pay via WhatsApp')(page)
+  await shown(action)
+  const href = await action.getAttribute('href')
+  expect(href).toMatch(/^https:\/\/wa\.me\/919629223331\?text=/)
+  await page.reload({ waitUntil: 'domcontentloaded' })
+  await expect(action).toHaveAttribute('href', href!)
+}, { demo: true })
 showAfter(studentUI, '/dashboard/guardian', 'Keyboard tab switch shows Aarav’s report', 'Aarav Mehta', button('Aarav Mehta'), heading('Aarav Mehta'), { keyboard: true, role: 'guardian', demo: true })
-scenario(studentUI, '/dashboard/book-session?payment=cancelled', 'Booking return announces a cancelled payment', 'Open the cancelled-payment return for private coaching.', 'A status message reports that the payment was cancelled.', async page => {
-  await shown(visible(page.getByRole('status').filter({ hasText: /cancelled/i })))
+scenario(studentUI, '/dashboard/book-session?payment=cancelled', 'Legacy booking return opens coaching fees', 'Visit the former booking URL.', 'Visitors can enquire about private coaching rates.', async page => {
+  await expect(page).toHaveURL(/\/plans$/)
+  await shown(link('Ask about private coaching rates')(page))
 })
 scenario(studentUI, '/dashboard/fees', 'Free learner gets an empty fee history instead of a pay action', 'Open Academy fees as the free demo student and inspect the fee list.', 'The empty fee message is visible and there is no Pay fee action.', async page => {
   await shown(heading('No academy fee records yet')(page))
-  await expect(button('Pay fee')(page)).toBeHidden()
+  await expect(link('Pay via WhatsApp')(page)).toBeHidden()
 }, { role: 'free', demo: true })
 
 const coachUI = module(48, 'Coach workspace responsive and keyboard UI', 'coaching', 'coach')

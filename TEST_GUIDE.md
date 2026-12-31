@@ -267,7 +267,7 @@ Open each linked check to record its outcome and evidence. Use `pnpm test:walkth
 **[20-1](http://localhost:3000/test-guide/session?step=20-1) Do student pages stay inside the Student Dashboard?**
 
 - **Role and start.** Student at `/dashboard`.
-- **Action.** Open Overview, Attendance, Classrooms, Quizzes, Private Coaching, and Fees.
+- **Action.** Open Overview, Attendance, Classrooms, Quizzes, Certificates, and Fees.
 - **Expected.** All six stay inside /dashboard and keep its navigation.
 - **Evidence.** Record the URLs and visible navigation label.
 
@@ -2352,12 +2352,12 @@ For a local walkthrough, open module 31 in `/test-guide` on the client demo, or 
 - **Expected.** The Games Explorer heading is visible on the page for this role.
 - **Evidence.** Record the visible Games Explorer heading.
 
-**[35-10](http://localhost:3000/test-guide/session?step=35-10) Student learning overview shows Payment settings**
+**[35-10](http://localhost:3000/test-guide/session?step=35-10) Student learning overview shows Enquire on WhatsApp**
 
 - **Role and start.** Student at `/dashboard`.
-- **Action.** Open /dashboard and locate the Payment settings heading.
-- **Expected.** The Payment settings heading is visible on the page for this role.
-- **Evidence.** Record the visible Payment settings heading.
+- **Action.** Open /dashboard and locate the Enquire on WhatsApp link.
+- **Expected.** The Enquire on WhatsApp link is visible on the page for this role.
+- **Evidence.** Record the visible Enquire on WhatsApp link.
 
 **[35-11](http://localhost:3000/test-guide/session?step=35-11) Student learning overview shows Upcoming 1-on-1 Classes**
 
@@ -2415,12 +2415,12 @@ For a local walkthrough, open module 31 in `/test-guide` on the client demo, or 
 - **Expected.** The All (6) button is visible on the page for this role.
 - **Evidence.** Record the visible All (6) button.
 
-**[35-19](http://localhost:3000/test-guide/session?step=35-19) Student learning overview shows Preferred payment region**
+**[35-19](http://localhost:3000/test-guide/session?step=35-19) Student learning overview shows Worksheets**
 
 - **Role and start.** Student at `/dashboard`.
-- **Action.** Open /dashboard and locate the Preferred payment region label.
-- **Expected.** The Preferred payment region label is visible on the page for this role.
-- **Evidence.** Record the visible Preferred payment region label.
+- **Action.** Open /dashboard and locate the Worksheets link.
+- **Expected.** The Worksheets link is visible on the page for this role.
+- **Evidence.** Record the visible Worksheets link.
 
 **[35-20](http://localhost:3000/test-guide/session?step=35-20) Student learning overview shows Live Attendance**
 
@@ -2450,11 +2450,11 @@ For a local walkthrough, open module 31 in `/test-guide` on the client demo, or 
 - **Expected.** The link opens /dashboard/attendance on this site.
 - **Evidence.** Record the link label and browser destination.
 
-**[35-24](http://localhost:3000/test-guide/session?step=35-24) Student Dashboard opens Private Coaching**
+**[35-24](http://localhost:3000/test-guide/session?step=35-24) Student Dashboard opens Coaching fees**
 
 - **Role and start.** Student at `/dashboard`.
-- **Action.** Open /dashboard, open the Private Coaching link in another tab and check the destination.
-- **Expected.** The link opens /dashboard/book-session on this site.
+- **Action.** Open /dashboard, open the Coaching fees link in another tab and check the destination.
+- **Expected.** The link opens /plans on this site.
 - **Evidence.** Record the link label and browser destination.
 
 **[35-25](http://localhost:3000/test-guide/session?step=35-25) Student Dashboard opens Academy Fees**
@@ -2614,12 +2614,12 @@ For a local walkthrough, open module 31 in `/test-guide` on the client demo, or 
 - **Expected.** The paid content is visible on the page for this role.
 - **Evidence.** Record the visible paid text.
 
-**[36-21](http://localhost:3000/test-guide/session?step=36-21) Student fee records shows Pay**
+**[36-21](http://localhost:3000/test-guide/session?step=36-21) Student fee records shows Pay via WhatsApp**
 
 - **Role and start.** Student at `/dashboard/fees`.
-- **Action.** Open /dashboard/fees and locate the Pay button.
-- **Expected.** The Pay button is visible on the page for this role.
-- **Evidence.** Record the visible Pay button.
+- **Action.** Open /dashboard/fees and locate the Pay via WhatsApp link.
+- **Expected.** The Pay via WhatsApp link is visible on the page for this role.
+- **Evidence.** Record the visible Pay via WhatsApp link.
 
 **[36-22](http://localhost:3000/test-guide/session?step=36-22) Fee workspace shows Due & Overdue**
 
@@ -2635,103 +2635,103 @@ For a local walkthrough, open module 31 in `/test-guide` on the client demo, or 
 - **Expected.** The Payment History heading is visible on the page for this role.
 - **Evidence.** Record the visible Payment History heading.
 
-**[36-24](http://localhost:3000/test-guide/session?step=36-24) Fee workspace shows Payment settings**
+**[36-24](http://localhost:3000/test-guide/session?step=36-24) Fee workspace shows Outstanding Balance**
 
 - **Role and start.** Student at `/dashboard/fees`.
-- **Action.** Open /dashboard/fees and locate the Payment settings heading.
-- **Expected.** The Payment settings heading is visible on the page for this role.
-- **Evidence.** Record the visible Payment settings heading.
+- **Action.** Open /dashboard/fees and locate the Outstanding Balance content.
+- **Expected.** The Outstanding Balance content is visible on the page for this role.
+- **Evidence.** Record the visible Outstanding Balance text.
 
-**[36-25](http://localhost:3000/test-guide/session?step=36-25) Fee workspace shows Preferred payment region**
+**[36-25](http://localhost:3000/test-guide/session?step=36-25) Fee workspace shows Paid Receipts**
 
 - **Role and start.** Student at `/dashboard/fees`.
-- **Action.** Open /dashboard/fees and locate the Preferred payment region label.
-- **Expected.** The Preferred payment region label is visible on the page for this role.
-- **Evidence.** Record the visible Preferred payment region label.
+- **Action.** Open /dashboard/fees and locate the Paid Receipts content.
+- **Expected.** The Paid Receipts content is visible on the page for this role.
+- **Evidence.** Record the visible Paid Receipts text.
 
-**[36-26](http://localhost:3000/test-guide/session?step=36-26) Private coaching booking shows Book Your 1-on-1 Chess Class**
+**[36-26](http://localhost:3000/test-guide/session?step=36-26) Coaching options shows Coaching fees**
 
-- **Role and start.** Student at `/dashboard/book-session`.
-- **Action.** Open /dashboard/book-session and locate the Book Your 1-on-1 Chess Class heading.
-- **Expected.** The Book Your 1-on-1 Chess Class heading is visible on the page for this role.
-- **Evidence.** Record the visible Book Your 1-on-1 Chess Class heading.
+- **Role and start.** Student at `/plans`.
+- **Action.** Open /plans and locate the Coaching fees heading.
+- **Expected.** The Coaching fees heading is visible on the page for this role.
+- **Evidence.** Record the visible Coaching fees heading.
 
-**[36-27](http://localhost:3000/test-guide/session?step=36-27) Private coaching booking shows Select Coaching Format & Duration**
+**[36-27](http://localhost:3000/test-guide/session?step=36-27) Coaching options shows Twice a week**
 
-- **Role and start.** Student at `/dashboard/book-session`.
-- **Action.** Open /dashboard/book-session and locate the Select Coaching Format & Duration heading.
-- **Expected.** The Select Coaching Format & Duration heading is visible on the page for this role.
-- **Evidence.** Record the visible Select Coaching Format & Duration heading.
+- **Role and start.** Student at `/plans`.
+- **Action.** Open /plans and locate the Twice a week content.
+- **Expected.** The Twice a week content is visible on the page for this role.
+- **Evidence.** Record the visible Twice a week text.
 
-**[36-28](http://localhost:3000/test-guide/session?step=36-28) Private coaching booking shows Personalized 1-on-1 Coaching**
+**[36-28](http://localhost:3000/test-guide/session?step=36-28) Coaching options shows In person**
 
-- **Role and start.** Student at `/dashboard/book-session`.
-- **Action.** Open /dashboard/book-session and locate the Personalized 1-on-1 Coaching heading.
-- **Expected.** The Personalized 1-on-1 Coaching heading is visible on the page for this role.
-- **Evidence.** Record the visible Personalized 1-on-1 Coaching heading.
+- **Role and start.** Student at `/plans`.
+- **Action.** Open /plans and locate the In person heading.
+- **Expected.** The In person heading is visible on the page for this role.
+- **Evidence.** Record the visible In person heading.
 
-**[36-29](http://localhost:3000/test-guide/session?step=36-29) Private coaching booking shows Quick Focus Session**
+**[36-29](http://localhost:3000/test-guide/session?step=36-29) Coaching options shows Online worldwide**
 
-- **Role and start.** Student at `/dashboard/book-session`.
-- **Action.** Open /dashboard/book-session and locate the Quick Focus Session heading.
-- **Expected.** The Quick Focus Session heading is visible on the page for this role.
-- **Evidence.** Record the visible Quick Focus Session heading.
+- **Role and start.** Student at `/plans`.
+- **Action.** Open /plans and locate the Online worldwide heading.
+- **Expected.** The Online worldwide heading is visible on the page for this role.
+- **Evidence.** Record the visible Online worldwide heading.
 
-**[36-30](http://localhost:3000/test-guide/session?step=36-30) Private coaching booking shows Deep-Dive Masterclass**
+**[36-30](http://localhost:3000/test-guide/session?step=36-30) Coaching options shows Monthly fee depends on playing level**
 
-- **Role and start.** Student at `/dashboard/book-session`.
-- **Action.** Open /dashboard/book-session and locate the Deep-Dive Masterclass heading.
-- **Expected.** The Deep-Dive Masterclass heading is visible on the page for this role.
-- **Evidence.** Record the visible Deep-Dive Masterclass heading.
+- **Role and start.** Student at `/plans`.
+- **Action.** Open /plans and locate the Monthly fee depends on playing level content.
+- **Expected.** The Monthly fee depends on playing level content is visible on the page for this role.
+- **Evidence.** Record the visible Monthly fee depends on playing level text.
 
-**[36-31](http://localhost:3000/test-guide/session?step=36-31) Private coaching booking shows Monthly 4-Session Pack**
+**[36-31](http://localhost:3000/test-guide/session?step=36-31) Coaching options shows Neyveli Township**
 
-- **Role and start.** Student at `/dashboard/book-session`.
-- **Action.** Open /dashboard/book-session and locate the Monthly 4-Session Pack heading.
-- **Expected.** The Monthly 4-Session Pack heading is visible on the page for this role.
-- **Evidence.** Record the visible Monthly 4-Session Pack heading.
+- **Role and start.** Student at `/plans`.
+- **Action.** Open /plans and locate the Neyveli Township content.
+- **Expected.** The Neyveli Township content is visible on the page for this role.
+- **Evidence.** Record the visible Neyveli Township text.
 
-**[36-32](http://localhost:3000/test-guide/session?step=36-32) Private coaching booking shows Choose Your Chess Topic / Focus Area**
+**[36-32](http://localhost:3000/test-guide/session?step=36-32) Coaching options shows Vadalur**
 
-- **Role and start.** Student at `/dashboard/book-session`.
-- **Action.** Open /dashboard/book-session and locate the Choose Your Chess Topic / Focus Area heading.
-- **Expected.** The Choose Your Chess Topic / Focus Area heading is visible on the page for this role.
-- **Evidence.** Record the visible Choose Your Chess Topic / Focus Area heading.
+- **Role and start.** Student at `/plans`.
+- **Action.** Open /plans and locate the Vadalur content.
+- **Expected.** The Vadalur content is visible on the page for this role.
+- **Evidence.** Record the visible Vadalur text.
 
-**[36-33](http://localhost:3000/test-guide/session?step=36-33) Private coaching booking shows Opening Repertoire & Prep**
+**[36-33](http://localhost:3000/test-guide/session?step=36-33) Coaching options shows batch timings and availability**
 
-- **Role and start.** Student at `/dashboard/book-session`.
-- **Action.** Open /dashboard/book-session and locate the Opening Repertoire & Prep heading.
-- **Expected.** The Opening Repertoire & Prep heading is visible on the page for this role.
-- **Evidence.** Record the visible Opening Repertoire & Prep heading.
+- **Role and start.** Student at `/plans`.
+- **Action.** Open /plans and locate the batch timings and availability content.
+- **Expected.** The batch timings and availability content is visible on the page for this role.
+- **Evidence.** Record the visible batch timings and availability text.
 
-**[36-34](http://localhost:3000/test-guide/session?step=36-34) Private coaching booking shows Middlegame Strategy & Planning**
+**[36-34](http://localhost:3000/test-guide/session?step=36-34) Coaching options shows per month**
 
-- **Role and start.** Student at `/dashboard/book-session`.
-- **Action.** Open /dashboard/book-session and locate the Middlegame Strategy & Planning heading.
-- **Expected.** The Middlegame Strategy & Planning heading is visible on the page for this role.
-- **Evidence.** Record the visible Middlegame Strategy & Planning heading.
+- **Role and start.** Student at `/plans`.
+- **Action.** Open /plans and locate the per month content.
+- **Expected.** The per month content is visible on the page for this role.
+- **Evidence.** Record the visible per month text.
 
-**[36-35](http://localhost:3000/test-guide/session?step=36-35) Private coaching booking shows Choose Coach**
+**[36-35](http://localhost:3000/test-guide/session?step=36-35) Coaching options shows Call**
 
-- **Role and start.** Student at `/dashboard/book-session`.
-- **Action.** Open /dashboard/book-session and locate the Choose Coach content.
-- **Expected.** The Choose Coach content is visible on the page for this role.
-- **Evidence.** Record the visible Choose Coach text.
+- **Role and start.** Student at `/plans`.
+- **Action.** Open /plans and locate the Call link.
+- **Expected.** The Call link is visible on the page for this role.
+- **Evidence.** Record the visible Call link.
 
-**[36-36](http://localhost:3000/test-guide/session?step=36-36) Private coaching booking shows Choose Day**
+**[36-36](http://localhost:3000/test-guide/session?step=36-36) Coaching options shows Arrange payment on WhatsApp**
 
-- **Role and start.** Student at `/dashboard/book-session`.
-- **Action.** Open /dashboard/book-session and locate the Choose Day content.
-- **Expected.** The Choose Day content is visible on the page for this role.
-- **Evidence.** Record the visible Choose Day text.
+- **Role and start.** Student at `/plans`.
+- **Action.** Open /plans and locate the Arrange payment on WhatsApp link.
+- **Expected.** The Arrange payment on WhatsApp link is visible on the page for this role.
+- **Evidence.** Record the visible Arrange payment on WhatsApp link.
 
-**[36-37](http://localhost:3000/test-guide/session?step=36-37) Private coaching booking shows Your Head Coach**
+**[36-37](http://localhost:3000/test-guide/session?step=36-37) Coaching options shows Ask about private coaching rates**
 
-- **Role and start.** Student at `/dashboard/book-session`.
-- **Action.** Open /dashboard/book-session and locate the Your Head Coach button.
-- **Expected.** The Your Head Coach button is visible on the page for this role.
-- **Evidence.** Record the visible Your Head Coach button.
+- **Role and start.** Student at `/plans`.
+- **Action.** Open /plans and locate the Ask about private coaching rates link.
+- **Expected.** The Ask about private coaching rates link is visible on the page for this role.
+- **Evidence.** Record the visible Ask about private coaching rates link.
 
 **[36-38](http://localhost:3000/test-guide/session?step=36-38) Student leave workflow shows My leave requests**
 
@@ -6063,24 +6063,24 @@ For a local walkthrough, open module 31 in `/test-guide` on the client demo, or 
 - **Expected.** The primary element fits horizontally at 1440px. The document fits the viewport, with any wide grid confined to its scroll area.
 - **Evidence.** Record viewport width, document width, and the primary element’s horizontal bounds.
 
-**[47-13](http://localhost:3105/test-guide/session?step=47-13) Private coaching booking keeps its primary content usable at 360px**
+**[47-13](http://localhost:3105/test-guide/session?step=47-13) Private coaching enquiry keeps its primary content usable at 360px**
 
-- **Role and start.** Student at `/dashboard/book-session`.
-- **Action.** Open /dashboard/book-session at 360px. Bring the private coaching booking heading or primary control into view and check the page width.
+- **Role and start.** Student at `/plans`.
+- **Action.** Open /plans at 360px. Bring the private coaching enquiry heading or primary control into view and check the page width.
 - **Expected.** The primary element fits horizontally at 360px. The document fits the viewport, with any wide grid confined to its scroll area.
 - **Evidence.** Record viewport width, document width, and the primary element’s horizontal bounds.
 
-**[47-14](http://localhost:3105/test-guide/session?step=47-14) Private coaching booking keeps its primary content usable at 768px**
+**[47-14](http://localhost:3105/test-guide/session?step=47-14) Private coaching enquiry keeps its primary content usable at 768px**
 
-- **Role and start.** Student at `/dashboard/book-session`.
-- **Action.** Open /dashboard/book-session at 768px. Bring the private coaching booking heading or primary control into view and check the page width.
+- **Role and start.** Student at `/plans`.
+- **Action.** Open /plans at 768px. Bring the private coaching enquiry heading or primary control into view and check the page width.
 - **Expected.** The primary element fits horizontally at 768px. The document fits the viewport, with any wide grid confined to its scroll area.
 - **Evidence.** Record viewport width, document width, and the primary element’s horizontal bounds.
 
-**[47-15](http://localhost:3105/test-guide/session?step=47-15) Private coaching booking keeps its primary content usable at 1440px**
+**[47-15](http://localhost:3105/test-guide/session?step=47-15) Private coaching enquiry keeps its primary content usable at 1440px**
 
-- **Role and start.** Student at `/dashboard/book-session`.
-- **Action.** Open /dashboard/book-session at 1440px. Bring the private coaching booking heading or primary control into view and check the page width.
+- **Role and start.** Student at `/plans`.
+- **Action.** Open /plans at 1440px. Bring the private coaching enquiry heading or primary control into view and check the page width.
 - **Expected.** The primary element fits horizontally at 1440px. The document fits the viewport, with any wide grid confined to its scroll area.
 - **Evidence.** Record viewport width, document width, and the primary element’s horizontal bounds.
 
@@ -6287,12 +6287,12 @@ For a local walkthrough, open module 31 in `/test-guide` on the client demo, or 
 - **Expected.** The same homework control is expanded.
 - **Evidence.** Record the resulting focus, control state or visible feedback for keyboard expansion announces the homework card state.
 
-**[47-45](http://localhost:3105/test-guide/session?step=47-45) Payment region survives a browser reload**
+**[47-45](http://localhost:3105/test-guide/session?step=47-45) Fee enquiry survives a browser reload**
 
 - **Role and start.** Student at `/dashboard/fees`.
-- **Action.** Choose Outside India in Preferred payment region and reload.
-- **Expected.** The international preference persists, then the prior preference is restored.
-- **Evidence.** Record the resulting focus, control state or visible feedback for payment region survives a browser reload.
+- **Action.** Reload the outstanding fees page.
+- **Expected.** The academy payment link remains available.
+- **Evidence.** Record the resulting focus, control state or visible feedback for fee enquiry survives a browser reload.
 
 **[47-46](http://localhost:3105/test-guide/session?step=47-46) Keyboard tab switch shows Aarav’s report**
 
@@ -6301,12 +6301,12 @@ For a local walkthrough, open module 31 in `/test-guide` on the client demo, or 
 - **Expected.** Keyboard tab switch shows Aarav’s report.
 - **Evidence.** Record the resulting focus, control state or visible feedback for keyboard tab switch shows aarav’s report.
 
-**[47-47](http://localhost:3105/test-guide/session?step=47-47) Booking return announces a cancelled payment**
+**[47-47](http://localhost:3105/test-guide/session?step=47-47) Legacy booking return opens coaching fees**
 
 - **Role and start.** Student at `/dashboard/book-session?payment=cancelled`.
-- **Action.** Open the cancelled-payment return for private coaching.
-- **Expected.** A status message reports that the payment was cancelled.
-- **Evidence.** Record the resulting focus, control state or visible feedback for booking return announces a cancelled payment.
+- **Action.** Visit the former booking URL.
+- **Expected.** Visitors can enquire about private coaching rates.
+- **Evidence.** Record the resulting focus, control state or visible feedback for legacy booking return opens coaching fees.
 
 **[47-48](http://localhost:3105/test-guide/session?step=47-48) Free learner gets an empty fee history instead of a pay action**
 
@@ -7408,46 +7408,46 @@ For a local walkthrough, open module 31 in `/test-guide` on the client demo, or 
 
 ### Module 52 — Student and guardian daily task UX
 
-**[52-1](http://localhost:3105/test-guide/session?step=52-1) Student home: Book 1-on-1 Class exposes a descriptive name in the accessibility tree**
+**[52-1](http://localhost:3105/test-guide/session?step=52-1) Student home: Enquire on WhatsApp exposes a descriptive name in the accessibility tree**
 
 - **Role and start.** Student at `/dashboard`.
-- **Action.** On Student home, locate Book 1-on-1 Class. Inspect the control in Chromium’s accessibility tree.
+- **Action.** On Student home, locate Enquire on WhatsApp. Inspect the control in Chromium’s accessibility tree.
 - **Expected.** The control has an interactive role and a descriptive accessible name.
 - **Evidence.** Record the role and accessible name as shown by Chromium.
 
-**[52-2](http://localhost:3105/test-guide/session?step=52-2) Student home: Book 1-on-1 Class has a 24px touch target on a phone**
+**[52-2](http://localhost:3105/test-guide/session?step=52-2) Student home: Enquire on WhatsApp has a 24px touch target on a phone**
 
 - **Role and start.** Student at `/dashboard`.
-- **Action.** On Student home, locate Book 1-on-1 Class. Open the page at 390px and measure the rendered control.
+- **Action.** On Student home, locate Enquire on WhatsApp. Open the page at 390px and measure the rendered control.
 - **Expected.** The rendered hit area is at least 24 by 24 CSS pixels.
 - **Evidence.** Record the control width and height in CSS pixels.
 
-**[52-3](http://localhost:3105/test-guide/session?step=52-3) Student home: Book 1-on-1 Class stays reachable past fixed bars on a short phone**
+**[52-3](http://localhost:3105/test-guide/session?step=52-3) Student home: Enquire on WhatsApp stays reachable past fixed bars on a short phone**
 
 - **Role and start.** Student at `/dashboard`.
-- **Action.** On Student home, locate Book 1-on-1 Class. At 390 × 560px, scroll to the control and test the element at its center.
+- **Action.** On Student home, locate Enquire on WhatsApp. At 390 × 560px, scroll to the control and test the element at its center.
 - **Expected.** The control receives the hit at its center.
 - **Evidence.** Record the screen coordinates and element that receives the hit.
 
-**[52-4](http://localhost:3105/test-guide/session?step=52-4) Student home: Book 1-on-1 Class shows a visible focus treatment for keyboard users**
+**[52-4](http://localhost:3105/test-guide/session?step=52-4) Student home: Enquire on WhatsApp shows a visible focus treatment for keyboard users**
 
 - **Role and start.** Student at `/dashboard`.
-- **Action.** On Student home, locate Book 1-on-1 Class. Use keyboard focus and compare the control’s displayed styles before and after focus.
+- **Action.** On Student home, locate Enquire on WhatsApp. Use keyboard focus and compare the control’s displayed styles before and after focus.
 - **Expected.** Keyboard focus produces a visible outline, ring, border, or background change.
 - **Evidence.** Record which displayed focus treatment changed.
 
-**[52-5](http://localhost:3105/test-guide/session?step=52-5) Student home: Book 1-on-1 Class remains operable with larger text on a phone**
+**[52-5](http://localhost:3105/test-guide/session?step=52-5) Student home: Enquire on WhatsApp remains operable with larger text on a phone**
 
 - **Role and start.** Student at `/dashboard`.
-- **Action.** On Student home, locate Book 1-on-1 Class. At 390px, increase the document’s root text size to 125%, then scroll to the control.
+- **Action.** On Student home, locate Enquire on WhatsApp. At 390px, increase the document’s root text size to 125%, then scroll to the control.
 - **Expected.** The control fits within the viewport and its center can still be reached.
 - **Evidence.** Record the larger-text setting and horizontal control bounds.
 
-**[52-6](http://localhost:3105/test-guide/session?step=52-6) Student home: Book 1-on-1 Class gives the expected response**
+**[52-6](http://localhost:3105/test-guide/session?step=52-6) Student home: Enquire on WhatsApp gives the expected response**
 
 - **Role and start.** Student at `/dashboard`.
-- **Action.** Activate Book 1-on-1 Class on the current page.
-- **Expected.** Chromium opens the local destination matching ^\/dashboard\/book-session$.
+- **Action.** Inspect the WhatsApp destination and prefilled enquiry without sending it.
+- **Expected.** The link opens the academy number with the appropriate enquiry.
 - **Evidence.** Record the resulting URL, visible UI state, or field value.
 
 **[52-7](http://localhost:3105/test-guide/session?step=52-7) Attendance calendar: Request leave exposes a descriptive name in the accessibility tree**
@@ -7576,88 +7576,88 @@ For a local walkthrough, open module 31 in `/test-guide` on the client demo, or 
 - **Expected.** Chromium opens the local destination matching ^\/dashboard\/quizzes\/[^/]+$.
 - **Evidence.** Record the resulting URL, visible UI state, or field value.
 
-**[52-25](http://localhost:3105/test-guide/session?step=52-25) Private class booking: Your Head Coach exposes a descriptive name in the accessibility tree**
+**[52-25](http://localhost:3105/test-guide/session?step=52-25) Private coaching: Ask about private coaching rates exposes a descriptive name in the accessibility tree**
 
-- **Role and start.** Student at `/dashboard/book-session`.
-- **Action.** On Private class booking, locate Your Head Coach. Inspect the control in Chromium’s accessibility tree.
+- **Role and start.** Student at `/plans`.
+- **Action.** On Private coaching, locate Ask about private coaching rates. Inspect the control in Chromium’s accessibility tree.
 - **Expected.** The control has an interactive role and a descriptive accessible name.
 - **Evidence.** Record the role and accessible name as shown by Chromium.
 
-**[52-26](http://localhost:3105/test-guide/session?step=52-26) Private class booking: Your Head Coach has a 24px touch target on a phone**
+**[52-26](http://localhost:3105/test-guide/session?step=52-26) Private coaching: Ask about private coaching rates has a 24px touch target on a phone**
 
-- **Role and start.** Student at `/dashboard/book-session`.
-- **Action.** On Private class booking, locate Your Head Coach. Open the page at 390px and measure the rendered control.
+- **Role and start.** Student at `/plans`.
+- **Action.** On Private coaching, locate Ask about private coaching rates. Open the page at 390px and measure the rendered control.
 - **Expected.** The rendered hit area is at least 24 by 24 CSS pixels.
 - **Evidence.** Record the control width and height in CSS pixels.
 
-**[52-27](http://localhost:3105/test-guide/session?step=52-27) Private class booking: Your Head Coach stays reachable past fixed bars on a short phone**
+**[52-27](http://localhost:3105/test-guide/session?step=52-27) Private coaching: Ask about private coaching rates stays reachable past fixed bars on a short phone**
 
-- **Role and start.** Student at `/dashboard/book-session`.
-- **Action.** On Private class booking, locate Your Head Coach. At 390 × 560px, scroll to the control and test the element at its center.
+- **Role and start.** Student at `/plans`.
+- **Action.** On Private coaching, locate Ask about private coaching rates. At 390 × 560px, scroll to the control and test the element at its center.
 - **Expected.** The control receives the hit at its center.
 - **Evidence.** Record the screen coordinates and element that receives the hit.
 
-**[52-28](http://localhost:3105/test-guide/session?step=52-28) Private class booking: Your Head Coach shows a visible focus treatment for keyboard users**
+**[52-28](http://localhost:3105/test-guide/session?step=52-28) Private coaching: Ask about private coaching rates shows a visible focus treatment for keyboard users**
 
-- **Role and start.** Student at `/dashboard/book-session`.
-- **Action.** On Private class booking, locate Your Head Coach. Use keyboard focus and compare the control’s displayed styles before and after focus.
+- **Role and start.** Student at `/plans`.
+- **Action.** On Private coaching, locate Ask about private coaching rates. Use keyboard focus and compare the control’s displayed styles before and after focus.
 - **Expected.** Keyboard focus produces a visible outline, ring, border, or background change.
 - **Evidence.** Record which displayed focus treatment changed.
 
-**[52-29](http://localhost:3105/test-guide/session?step=52-29) Private class booking: Your Head Coach remains operable with larger text on a phone**
+**[52-29](http://localhost:3105/test-guide/session?step=52-29) Private coaching: Ask about private coaching rates remains operable with larger text on a phone**
 
-- **Role and start.** Student at `/dashboard/book-session`.
-- **Action.** On Private class booking, locate Your Head Coach. At 390px, increase the document’s root text size to 125%, then scroll to the control.
+- **Role and start.** Student at `/plans`.
+- **Action.** On Private coaching, locate Ask about private coaching rates. At 390px, increase the document’s root text size to 125%, then scroll to the control.
 - **Expected.** The control fits within the viewport and its center can still be reached.
 - **Evidence.** Record the larger-text setting and horizontal control bounds.
 
-**[52-30](http://localhost:3105/test-guide/session?step=52-30) Private class booking: Your Head Coach gives the expected response**
+**[52-30](http://localhost:3105/test-guide/session?step=52-30) Private coaching: Ask about private coaching rates gives the expected response**
 
-- **Role and start.** Student at `/dashboard/book-session`.
-- **Action.** Choose a different coach, then choose Your Head Coach for the private class.
-- **Expected.** The previous coach is deselected and Your Head Coach reports that it is selected.
+- **Role and start.** Student at `/plans`.
+- **Action.** Inspect the WhatsApp destination and prefilled enquiry without sending it.
+- **Expected.** The link opens the academy number with the appropriate enquiry.
 - **Evidence.** Record the resulting URL, visible UI state, or field value.
 
-**[52-31](http://localhost:3105/test-guide/session?step=52-31) Student fee history: Pay fee exposes a descriptive name in the accessibility tree**
+**[52-31](http://localhost:3105/test-guide/session?step=52-31) Student fee history: Pay via WhatsApp exposes a descriptive name in the accessibility tree**
 
 - **Role and start.** Student at `/dashboard/fees`.
-- **Action.** On Student fee history, locate Pay fee. Inspect the control in Chromium’s accessibility tree.
+- **Action.** On Student fee history, locate Pay via WhatsApp. Inspect the control in Chromium’s accessibility tree.
 - **Expected.** The control has an interactive role and a descriptive accessible name.
 - **Evidence.** Record the role and accessible name as shown by Chromium.
 
-**[52-32](http://localhost:3105/test-guide/session?step=52-32) Student fee history: Pay fee has a 24px touch target on a phone**
+**[52-32](http://localhost:3105/test-guide/session?step=52-32) Student fee history: Pay via WhatsApp has a 24px touch target on a phone**
 
 - **Role and start.** Student at `/dashboard/fees`.
-- **Action.** On Student fee history, locate Pay fee. Open the page at 390px and measure the rendered control.
+- **Action.** On Student fee history, locate Pay via WhatsApp. Open the page at 390px and measure the rendered control.
 - **Expected.** The rendered hit area is at least 24 by 24 CSS pixels.
 - **Evidence.** Record the control width and height in CSS pixels.
 
-**[52-33](http://localhost:3105/test-guide/session?step=52-33) Student fee history: Pay fee stays reachable past fixed bars on a short phone**
+**[52-33](http://localhost:3105/test-guide/session?step=52-33) Student fee history: Pay via WhatsApp stays reachable past fixed bars on a short phone**
 
 - **Role and start.** Student at `/dashboard/fees`.
-- **Action.** On Student fee history, locate Pay fee. At 390 × 560px, scroll to the control and test the element at its center.
+- **Action.** On Student fee history, locate Pay via WhatsApp. At 390 × 560px, scroll to the control and test the element at its center.
 - **Expected.** The control receives the hit at its center.
 - **Evidence.** Record the screen coordinates and element that receives the hit.
 
-**[52-34](http://localhost:3105/test-guide/session?step=52-34) Student fee history: Pay fee shows a visible focus treatment for keyboard users**
+**[52-34](http://localhost:3105/test-guide/session?step=52-34) Student fee history: Pay via WhatsApp shows a visible focus treatment for keyboard users**
 
 - **Role and start.** Student at `/dashboard/fees`.
-- **Action.** On Student fee history, locate Pay fee. Use keyboard focus and compare the control’s displayed styles before and after focus.
+- **Action.** On Student fee history, locate Pay via WhatsApp. Use keyboard focus and compare the control’s displayed styles before and after focus.
 - **Expected.** Keyboard focus produces a visible outline, ring, border, or background change.
 - **Evidence.** Record which displayed focus treatment changed.
 
-**[52-35](http://localhost:3105/test-guide/session?step=52-35) Student fee history: Pay fee remains operable with larger text on a phone**
+**[52-35](http://localhost:3105/test-guide/session?step=52-35) Student fee history: Pay via WhatsApp remains operable with larger text on a phone**
 
 - **Role and start.** Student at `/dashboard/fees`.
-- **Action.** On Student fee history, locate Pay fee. At 390px, increase the document’s root text size to 125%, then scroll to the control.
+- **Action.** On Student fee history, locate Pay via WhatsApp. At 390px, increase the document’s root text size to 125%, then scroll to the control.
 - **Expected.** The control fits within the viewport and its center can still be reached.
 - **Evidence.** Record the larger-text setting and horizontal control bounds.
 
-**[52-36](http://localhost:3105/test-guide/session?step=52-36) Student fee history: Pay fee gives the expected response**
+**[52-36](http://localhost:3105/test-guide/session?step=52-36) Student fee history: Pay via WhatsApp gives the expected response**
 
 - **Role and start.** Student at `/dashboard/fees`.
-- **Action.** Simulate an unavailable checkout response, activate Pay fee, and inspect the message near the button.
-- **Expected.** The simulated checkout failure is announced as status feedback and Pay fee is available again.
+- **Action.** Inspect the WhatsApp destination and prefilled enquiry without sending it.
+- **Expected.** The link opens the academy number with the appropriate enquiry.
 - **Evidence.** Record the resulting URL, visible UI state, or field value.
 
 **[52-37](http://localhost:3105/test-guide/session?step=52-37) Linked guardian reports: Ananya Rao exposes a descriptive name in the accessibility tree**

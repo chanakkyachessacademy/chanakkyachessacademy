@@ -1,6 +1,9 @@
 import canUseDOM from './canUseDOM'
 
 export const getServerSideURL = () => {
+  // Keep canonical links and Payload's trusted origin aligned on production.
+  if (process.env.VERCEL_ENV === 'production') return 'https://www.chanakkyachessacademy.in'
+
   return (
     process.env.NEXT_PUBLIC_SERVER_URL ||
     (process.env.VERCEL_PROJECT_PRODUCTION_URL

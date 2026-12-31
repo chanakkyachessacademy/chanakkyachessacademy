@@ -390,10 +390,10 @@ navigate(chessTools, '/games', 'Game archive', '/games/external', 'Review extern
 mobile(chessTools, '/play', 'Friend game lobby', 'Play Chess with a Friend', 'student')
 
 const learner = module(35, 'Student portal overview, navigation and personal learning', 'academy', 'student')
-surface(learner, '/dashboard', 'Student learning overview', [H('Student Dashboard'), H('My Batches'), H('Homework'), H('Game Reviews'), H('Practice & Play'), H('Daily Puzzle'), H('Play a Friend'), H('Video Classes'), H('Games Explorer'), H('Payment settings'), H('Upcoming 1-on-1 Classes'), H('Advanced Training Sampler'), T('Riverside Foundations'), T('Westside Endgame Workshop'), T('Online Rapid Preparation'), B('Active'), B('Reviewed'), B('All (6)'), A('Preferred payment region'), L('Live Attendance')])
+surface(learner, '/dashboard', 'Student learning overview', [H('Student Dashboard'), H('My Batches'), H('Homework'), H('Game Reviews'), H('Practice & Play'), H('Daily Puzzle'), H('Play a Friend'), H('Video Classes'), H('Games Explorer'), L('Enquire on WhatsApp'), H('Upcoming 1-on-1 Classes'), H('Advanced Training Sampler'), T('Riverside Foundations'), T('Westside Endgame Workshop'), T('Online Rapid Preparation'), B('Active'), B('Reviewed'), B('All (6)'), L('Worksheets'), L('Live Attendance')])
 for (const [target, label] of [
   ['/dashboard/classrooms', 'Live Classrooms'], ['/dashboard/quizzes', 'Quizzes'], ['/dashboard/attendance', 'My Attendance'],
-  ['/dashboard/book-session', 'Private Coaching'], ['/dashboard/fees', 'Academy Fees'],
+  ['/plans', 'Coaching fees'], ['/dashboard/fees', 'Academy Fees'],
 ] as const) navigate(learner, '/dashboard', 'Student Dashboard', target, label)
 mobile(learner, '/dashboard/fees', 'Student fees', 'Academy fees')
 
@@ -401,9 +401,9 @@ const learnerOperations = module(36, 'Student class, homework, assessments, fees
 surface(learnerOperations, '/dashboard/classrooms', 'Student classrooms', [H('Live classrooms'), H('Forks and double attacks'), H('Rook endgame technique'), H('Pins, forks and safe king moves'), H('Convert a rook endgame'), H('Calculate under the rapid clock'), B('Upcoming & Live'), B('Past Sessions')])
 surface(learnerOperations, '/dashboard/quizzes', 'Available academy quizzes', [H('Academy quizzes'), L('Forks and double attacks quiz'), L('Convert a rook endgame quiz'), L('Calculate under the rapid clock quiz')])
 surface(learnerOperations, '/dashboard/quizzes', 'Quiz progress', [H('Ready to take'), L('Planning under time pressure practice quiz'), L('Rook endgame technique quiz')])
-surface(learnerOperations, '/dashboard/fees', 'Student fee records', [H('Academy fees'), T('Saturday Tactics Club academy fee'), T('Wednesday Endgame Lab academy fee'), T('Sunday Tournament Squad academy fee'), T('paid'), B('Pay')])
-surface(learnerOperations, '/dashboard/fees', 'Fee workspace', [H('Due & Overdue'), H('Payment History'), H('Payment settings'), A('Preferred payment region')])
-surface(learnerOperations, '/dashboard/book-session', 'Private coaching booking', [H('Book Your 1-on-1 Chess Class'), H('Select Coaching Format & Duration'), H('Personalized 1-on-1 Coaching'), H('Quick Focus Session'), H('Deep-Dive Masterclass'), H('Monthly 4-Session Pack'), H('Choose Your Chess Topic / Focus Area'), H('Opening Repertoire & Prep'), H('Middlegame Strategy & Planning'), T('Choose Coach'), T('Choose Day'), B('Your Head Coach')])
+surface(learnerOperations, '/dashboard/fees', 'Student fee records', [H('Academy fees'), T('Saturday Tactics Club academy fee'), T('Wednesday Endgame Lab academy fee'), T('Sunday Tournament Squad academy fee'), T('paid'), L('Pay via WhatsApp')])
+surface(learnerOperations, '/dashboard/fees', 'Fee workspace', [H('Due & Overdue'), H('Payment History'), T('Outstanding Balance'), T('Paid Receipts')])
+surface(learnerOperations, '/plans', 'Coaching options', [H('Coaching fees'), T('Twice a week'), H('In person'), H('Online worldwide'), T('Monthly fee depends on playing level'), T('Neyveli Township'), T('Vadalur'), T('batch timings and availability'), T('per month'), L('Call'), L('Arrange payment on WhatsApp'), L('Ask about private coaching rates')])
 surface(learnerOperations, '/dashboard/attendance', 'Student leave workflow', [H('My leave requests')])
 surface(learnerOperations, '/dashboard/guardian', 'Linked guardian reports', [H('Guardian progress reports'), B('Ananya Rao'), B('Aarav Mehta'), T('Monthly Reports')], 'guardian')
 interact(learnerOperations, '/dashboard/guardian', 'Guardian can switch to Aarav’s linked report', 'Select the Aarav Mehta learner tab in Guardian reports.', H('Aarav Mehta'), press('Aarav Mehta'), 'guardian')

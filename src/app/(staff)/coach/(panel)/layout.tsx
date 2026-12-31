@@ -49,8 +49,8 @@ export default async function CoachLayout({ children }: { children: React.ReactN
 
   return (
     <PortalDeviceProvider owner={user.id} portal="coach">
-    <div className="min-h-dvh bg-muted/25 md:grid md:grid-cols-[15.5rem_minmax(0,1fr)]">
-      <aside className="sticky top-0 hidden h-dvh flex-col justify-between overflow-y-auto border-r border-border/80 bg-card px-4 py-6 md:flex">
+    <div className="min-h-dvh bg-muted/25 lg:grid lg:grid-cols-[15.5rem_minmax(0,1fr)]">
+      <aside className="sticky top-0 hidden h-dvh flex-col justify-between overflow-y-auto border-r border-border/80 bg-card px-4 py-6 lg:flex">
         <div>
           <div className="mb-6 px-3">
             <p className="text-lg font-bold tracking-tight">Coach Dashboard</p>
@@ -83,7 +83,7 @@ export default async function CoachLayout({ children }: { children: React.ReactN
         </header>
         <main
           id="coach-content"
-          className="mx-auto max-w-6xl px-4 py-6 pb-24 sm:px-6 md:pb-12 lg:px-8"
+          className="mx-auto max-w-6xl px-4 py-6 pb-24 sm:px-6 lg:pb-12 lg:px-8"
         >
           <Suspense>
             <PortalAccessNotice />

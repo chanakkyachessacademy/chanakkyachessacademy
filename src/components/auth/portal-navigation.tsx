@@ -169,7 +169,7 @@ export function PortalMobileMenu({ portal, guardian, badges }: NavigationProps) 
       <SheetTrigger asChild>
         <button
           type="button"
-          className="flex size-10 items-center justify-center rounded-xl border border-transparent text-foreground transition-colors hover:bg-muted md:hidden"
+          className="flex size-10 items-center justify-center rounded-xl border border-transparent text-foreground transition-colors hover:bg-muted lg:hidden"
         >
           <Menu aria-hidden="true" className="size-5" />
           <span className="sr-only">{portal === 'coach' ? 'Coach menu' : 'Student menu'}</span>
@@ -216,7 +216,7 @@ export function PortalMobileBottomNav({ portal }: { portal: 'student' | 'coach' 
   return (
     <div
       aria-label="Quick mobile tabs"
-      className="fixed inset-x-0 bottom-0 z-40 grid grid-cols-4 border-t border-border bg-card/95 backdrop-blur-md md:hidden"
+      className="fixed inset-x-0 bottom-0 z-40 grid grid-cols-4 border-t border-border bg-card/95 backdrop-blur-md lg:hidden"
     >
       {quickTabs.map(({ href, label, icon: Icon }) => {
         const active = pathname === href || (href !== rootHref && pathname.startsWith(href + '/'))

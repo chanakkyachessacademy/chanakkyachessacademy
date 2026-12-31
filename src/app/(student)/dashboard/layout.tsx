@@ -60,8 +60,8 @@ export default async function StudentLayout({ children }: { children: React.Reac
 
   return (
     <PortalDeviceProvider owner={user.id} portal="student">
-    <div className="min-h-dvh bg-muted/25 md:grid md:grid-cols-[15.5rem_minmax(0,1fr)]">
-      <aside className="sticky top-0 hidden h-dvh flex-col justify-between overflow-y-auto border-r border-border/80 bg-card px-4 py-6 md:flex">
+    <div className="min-h-dvh bg-muted/25 lg:grid lg:grid-cols-[15.5rem_minmax(0,1fr)]">
+      <aside className="sticky top-0 hidden h-dvh flex-col justify-between overflow-y-auto border-r border-border/80 bg-card px-4 py-6 lg:flex">
         <div>
           <div className="mb-6 px-3">
             <p className="text-lg font-bold tracking-tight">Student Dashboard</p>
@@ -85,8 +85,8 @@ export default async function StudentLayout({ children }: { children: React.Reac
         <header className="sticky top-0 z-30 flex min-h-16 items-center justify-between gap-2 border-b border-border/80 bg-card/95 px-4 py-2 backdrop-blur-md sm:px-6">
           <div className="flex min-w-0 items-center gap-2">
             <PortalMobileMenu portal="student" guardian={guardian} badges={badges} />
-            <Logo brand={display} className="[&>div:last-child]:hidden sm:[&>div:last-child]:flex" />
-            <p className="sr-only sm:not-sr-only sm:text-sm sm:font-semibold md:hidden">Student Dashboard</p>
+            <Logo brand={display} className="[&>div:last-child]:hidden lg:[&>div:last-child]:flex" />
+            <p className="sr-only sm:not-sr-only sm:text-sm sm:font-semibold lg:hidden">Student Dashboard</p>
           </div>
           <div className="flex shrink-0 items-center gap-1 sm:gap-1.5">
             <InstallPortalApp title="Student Dashboard" compact />
@@ -95,7 +95,7 @@ export default async function StudentLayout({ children }: { children: React.Reac
             <PortalSignOut />
           </div>
         </header>
-        <main className="mx-auto max-w-6xl px-4 py-6 pb-24 sm:px-6 md:pb-12 lg:px-8">
+        <main className="mx-auto max-w-6xl px-4 py-6 pb-24 sm:px-6 lg:pb-12 lg:px-8">
           <Suspense>
             <PortalAccessNotice />
           </Suspense>

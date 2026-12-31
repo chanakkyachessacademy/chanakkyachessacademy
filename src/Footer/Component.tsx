@@ -101,7 +101,7 @@ export async function Footer({ brand }: { brand?: AcademyDisplay }) {
                     <li key={linkIdx}>
                       <CMSLink
                         {...linkItem.link}
-                        className="hover:text-primary transition-colors inline-block"
+                        className="hover:text-primary transition-colors inline-flex min-h-11 items-center sm:min-h-7"
                       />
                     </li>
                   ))}
@@ -119,7 +119,7 @@ export async function Footer({ brand }: { brand?: AcademyDisplay }) {
                     <li key={i}>
                       <Link
                         href={item.url}
-                        className="hover:text-primary transition-colors inline-block"
+                        className="hover:text-primary transition-colors inline-flex min-h-11 items-center sm:min-h-7"
                       >
                         {item.label}
                       </Link>

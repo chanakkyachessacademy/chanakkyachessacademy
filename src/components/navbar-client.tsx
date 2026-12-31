@@ -162,6 +162,7 @@ export function NavbarClient({
   userName,
   cmsNavItems = [],
 }: NavbarClientProps) {
+  const [isInteractive, setIsInteractive] = useState(false);
   const [isScrolled, setIsScrolled] = useState(false);
   const [isLoggingOut, setIsLoggingOut] = useState(false);
   const [openPath, setOpenPath] = useState<string | null>(null);
@@ -174,6 +175,7 @@ export function NavbarClient({
 
   /* ---------------- Scroll background effect ---------------- */
   useEffect(() => {
+    setIsInteractive(true);
     const handleScroll = () => {
       setIsScrolled(window.scrollY > 20);
     };
@@ -366,6 +368,7 @@ export function NavbarClient({
   return (
     <>
       <header
+        data-interactive={isInteractive}
         className={cn(
           "fixed top-0 left-0 right-0 w-full z-50 transition-all duration-300",
           isHome

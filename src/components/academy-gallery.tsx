@@ -62,7 +62,7 @@ export function AcademyGallery({ preview = false }: { preview?: boolean }) {
         </div>
         {preview ? (
           <div className="flex items-center gap-2">
-            <Link className="mr-3 text-sm font-semibold hover:underline" href="/achievements">
+            <Link className="mr-3 inline-flex min-h-11 items-center text-sm font-semibold hover:underline" href="/achievements">
               View all achievements →
             </Link>
             <button

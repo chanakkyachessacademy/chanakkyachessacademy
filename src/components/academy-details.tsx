@@ -66,13 +66,13 @@ export async function AcademyHero() {
             aria-label="Academy shortcuts"
             className="mt-6 flex flex-wrap gap-x-5 gap-y-2 text-sm font-medium text-muted-foreground"
           >
-            <a href="/coaches" className="hover:text-primary">
+            <a href="/coaches" className="inline-flex min-h-11 items-center hover:text-primary">
               Meet the team
             </a>
-            <Link className="hover:text-primary" href="/courses">
+            <Link className="inline-flex min-h-11 items-center hover:text-primary" href="/courses">
               Courses
             </Link>
-            <Link className="hover:text-primary" href="/play">
+            <Link className="inline-flex min-h-11 items-center hover:text-primary" href="/play">
               Play chess
             </Link>
           </nav>

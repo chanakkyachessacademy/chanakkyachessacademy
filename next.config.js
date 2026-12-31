@@ -23,6 +23,9 @@ if (storageBase) {
 
 /** @type {import('next').NextConfig} */
 const nextConfig = {
+  ...(process.env.VERCEL_ENV === 'production'
+    ? { env: { NEXT_PUBLIC_SERVER_URL: 'https://www.chanakkyachessacademy.in' } }
+    : {}),
   distDir: process.env.QA_CLIENT_DEMO === '1' ? process.env.QA_CLIENT_DIST_DIR || '.next/client-demo' : '.next',
   outputFileTracingIncludes: { '/api/**': ['./node_modules/stockfish/src/stockfish-17.1-lite-single-03e3232.*'] },
   output: process.env.NEXT_STANDALONE === 'true' ? 'standalone' : undefined,

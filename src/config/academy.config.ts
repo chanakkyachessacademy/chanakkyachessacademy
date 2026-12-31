@@ -209,7 +209,7 @@ export const academyConfig: AcademyConfig = {
     city: 'Neyveli',
     state: 'Tamil Nadu',
     country: 'India',
-    website: clientDemo ? 'http://localhost:3105/' : (process.env.NEXT_PUBLIC_SERVER_URL || 'https://chanakkyachessacademy.vercel.app'),
+    website: clientDemo ? 'http://localhost:3105/' : (process.env.NEXT_PUBLIC_SERVER_URL || 'https://www.chanakkyachessacademy.in'),
   },
 
   social: { facebook: '', twitter: '', instagram: 'https://www.instagram.com/chanakkya_chess_academy/', linkedin: '', youtube: '' },

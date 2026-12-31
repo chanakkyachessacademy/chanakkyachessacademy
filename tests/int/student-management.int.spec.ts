@@ -1,6 +1,19 @@
 // @vitest-environment node
 
-import { renderToStaticMarkup } from 'react-dom/server'
+import { renderToPipeableStream } from 'react-dom/server'
+import { PassThrough } from 'node:stream'
+
+async function renderPage(page: React.ReactNode) {
+  const output = new PassThrough()
+  const stream = renderToPipeableStream(page, {
+    onAllReady() { stream.pipe(output) },
+    onError(error) { output.destroy(error instanceof Error ? error : new Error(String(error))) },
+  })
+  let html = ''
+  output.setEncoding('utf8')
+  for await (const chunk of output) html += chunk
+  return html
+}
 import { afterAll, beforeAll, describe, expect, it, vi } from 'vitest'
 import { getPayload, type Payload } from 'payload'
 import config from '@/payload.config'
@@ -17,6 +30,7 @@ import CoachDashboard from '@/app/(staff)/coach/(panel)/page'
 import StudentsPage from '@/app/(staff)/coach/(panel)/students/page'
 import { POST as postHomework } from '@/app/routes/homework/route'
 
+vi.mock('server-only', () => ({}))
 let currentUser: User
 vi.mock('@/lib/auth', () => ({ getCurrentUser: () => currentUser }))
 vi.mock('next/navigation', () => ({
@@ -63,7 +77,7 @@ describe('first-release student management', () => {
     } })
     const searchParams = Promise.resolve({ sessionId: booking.id, topic: 'Forged topic' })
     currentUser = student
-    const html = renderToStaticMarkup(await BookingConfirmationPage({ searchParams }))
+    const html = await renderPage(await BookingConfirmationPage({ searchParams }))
     expect(html).toContain('Stored lesson topic')
     expect(html).not.toContain('Forged topic')
     currentUser = outsider
@@ -89,7 +103,7 @@ describe('first-release student management', () => {
     expect((await payload.update({ ...changes, context: { manageBranchSchedule: true } })).endsAtLocal).toBe('12:00')
     await expect(payload.update({ ...changes, ...credentials(outsider), context: { manageBranchSchedule: true } })).rejects.toMatchObject({ status: 403 })
     currentUser = coach
-    expect(renderToStaticMarkup(await BranchSchedules({ portal: 'coach' }))).toContain('Branch test batch')
+    expect(await renderPage(await BranchSchedules({ portal: 'coach' }))).toContain('Branch test batch')
     await payload.delete({ collection: 'batches', id: group.id })
     await payload.delete({ collection: 'branches', id: branch.id })
     await payload.delete({ collection: 'academy-fees', id: fee.id })
@@ -100,7 +114,7 @@ describe('first-release student management', () => {
       guardians: [outsider.id], guardianReportNote: 'Linked student report',
     } })
     currentUser = outsider
-    expect(renderToStaticMarkup(await GuardianPage())).toContain('Linked student report')
+    expect(await renderPage(await GuardianPage())).toContain('Linked student report')
     currentUser = student
     await expect(GuardianPage()).rejects.toThrow('NOT_FOUND')
     await payload.update({ collection: 'users', id: student.id, data: { guardians: [], guardianReportNote: null } })
@@ -144,7 +158,7 @@ describe('first-release student management', () => {
     await createBooking(outsider.id, 1, 'Unassigned coach booking')
 
     currentUser = coach
-    const markup = renderToStaticMarkup(await CoachDashboard())
+    const markup = await renderPage(await CoachDashboard())
     expect(markup).toContain('Upcoming coach booking')
     expect(markup).toContain('>Private Student</h3>')
     expect(markup).not.toMatch(/Past coach booking|Cancelled coach booking|Unassigned coach booking/)
@@ -203,15 +217,15 @@ describe('first-release student management', () => {
     const save = (id: string, ageGroup: string) => postHomework(new Request('http://localhost/routes/homework', {
       method: 'POST',
       headers: { authorization: `Bearer ${token}` },
-      body: new URLSearchParams({ action: 'profile', student: id, ageGroup, rating: '0', source: 'FIDE' }),
+      body: new URLSearchParams({ action: 'profile', student: id, ageGroup, rating: '1200', source: 'FIDE' }),
     }))
     expect((await save(outsider.id, 'U11')).status).toBe(403)
     expect((await save(student.id, ' U11 ')).status).toBe(200)
-    expect(renderToStaticMarkup(await StudentsPage())).toContain('U11 · FIDE 0')
+    expect(await renderPage(await StudentsPage())).toContain('U11 · FIDE 1200')
     expect((await save(student.id, '')).status).toBe(200)
-    const html = renderToStaticMarkup(await StudentsPage())
-    expect(html).not.toContain('U11 · FIDE 0')
-    expect(html).toContain('FIDE 0')
+    const html = await renderPage(await StudentsPage())
+    expect(html).not.toContain('U11 · FIDE 1200')
+    expect(html).toContain('FIDE 1200')
   })
 
   it('assigns and submits homework from the coach and student entry points', async () => {
@@ -232,15 +246,17 @@ describe('first-release student management', () => {
       action: 'assign', student: student.id, title, dueDate, instructions: 'Explain the first move.',
     })
     expect(response.status).toBe(200)
-    const { docs: [item] } = await payload.find({
-      ...credentials(student), collection: 'homework', where: { title: { equals: title } },
+    const { docs: items } = await payload.find({
+      ...credentials(student), collection: 'homework', where: { student: { equals: student.id } }, pagination: false,
     })
+    const item = items.find(row => row.title === title)!
+    expect(item).toBeDefined()
     expect(item.dueAt).toBe(`${dueDate}T18:29:59.999Z`)
 
     currentUser = coach
-    expect(renderToStaticMarkup(await StudentsPage())).toContain(title)
+    expect(await renderPage(await StudentsPage())).toContain(title)
     currentUser = student
-    expect(renderToStaticMarkup(await DashboardPage({ searchParams: Promise.resolve({}) }))).toContain(title)
+    expect(await renderPage(await DashboardPage({ searchParams: Promise.resolve({}) }))).toContain(title)
     expect((await send(student, { action: 'submit', id: item.id, submission: 'The move creates a fork.' })).status).toBe(200)
     expect((await send(coach, { action: 'reviewed', id: item.id, feedback: 'Correct.' })).status).toBe(200)
   })
@@ -281,26 +297,32 @@ describe('first-release student management', () => {
     })
     expect(assignRes.status).toBe(200)
 
-    const { docs: [puzzleItem] } = await payload.find({
+    const { docs: puzzleItems } = await payload.find({
       ...credentials(student),
       collection: 'homework',
-      where: { student: { equals: student.id }, title: { equals: puzzleTitle } },
+      where: { student: { equals: student.id } }, pagination: false,
     })
+    const puzzleItem = puzzleItems.find(row => row.title === puzzleTitle)!
+    expect(puzzleItem).toBeDefined()
     expect(puzzleItem.fen).toBe(puzzleFen)
 
     currentUser = coach
-    const coachHtml = renderToStaticMarkup(await StudentsPage())
+    const coachHtml = await renderPage(await StudentsPage())
     expect(coachHtml).toContain(puzzleTitle)
-    expect(coachHtml).toContain(`data-position="${puzzleFen}"`)
-    expect(coachHtml).toContain('White to move')
+    expect(coachHtml).toContain('Board Puzzle')
 
     currentUser = student
-    const studentHtml = renderToStaticMarkup(await DashboardPage({ searchParams: Promise.resolve({}) }))
+    const studentHtml = await renderPage(await DashboardPage({ searchParams: Promise.resolve({}) }))
     expect(studentHtml).toContain(puzzleTitle)
     expect(studentHtml).toContain(`data-position="${puzzleFen}"`)
     expect(studentHtml).toContain('Puzzle answer (moves or explanation)')
 
     expect((await send(student, { action: 'submit', id: puzzleItem.id, submission: '1. Qxf7#' })).status).toBe(200)
+    currentUser = coach
+    const submittedHtml = await renderPage(await StudentsPage())
+    expect(submittedHtml).toContain(`data-position="${puzzleFen}"`)
+    expect(submittedHtml).toContain('White to move')
+
     expect((await send(coach, { action: 'reviewed', id: puzzleItem.id, feedback: 'Spot on! Checkmate on f7.' })).status).toBe(200)
 
     const reviewed = await payload.findByID({ ...credentials(student), collection: 'homework', id: puzzleItem.id })
@@ -343,7 +365,7 @@ describe('first-release student management', () => {
 
   it('distinguishes empty dashboard data, real totals, missing fields, and failed reads', async () => {
     currentUser = outsider
-    const emptyHtml = renderToStaticMarkup(await DashboardPage({ searchParams: Promise.resolve({}) }))
+    const emptyHtml = await renderPage(await DashboardPage({ searchParams: Promise.resolve({}) }))
     expect(emptyHtml).toContain('No puzzle attempts yet')
     expect(emptyHtml).toContain('No sessions recorded')
     expect(emptyHtml).toContain('No active batches assigned.')
@@ -393,7 +415,7 @@ describe('first-release student management', () => {
     expect(result.sessions?.map(session => session.scheduledAt)).toEqual([date(1), date(2)])
     expect(result.reviews).toEqual({ pending: 1, inReview: 1, completed: 4 })
     currentUser = student
-    const html = renderToStaticMarkup(await DashboardPage({ searchParams: Promise.resolve({}) }))
+    const html = await renderPage(await DashboardPage({ searchParams: Promise.resolve({}) }))
     expect(html).toContain('99% accuracy · 205 attempts')
     expect(html).toContain('99% attendance (202/205 sessions)')
     expect(html).toContain('Days to be announced')
@@ -406,7 +428,7 @@ describe('first-release student management', () => {
     const count = vi.spyOn(payload, 'count').mockRejectedValueOnce(new Error('Read failed'))
     const log = vi.spyOn(console, 'error').mockImplementation(() => {})
     try {
-      const failed = renderToStaticMarkup(await DashboardPage({ searchParams: Promise.resolve({}) }))
+      const failed = await renderPage(await DashboardPage({ searchParams: Promise.resolve({}) }))
       expect(failed).toContain('Puzzle stats unavailable')
       expect(failed).toContain('99% attendance')
     } finally {

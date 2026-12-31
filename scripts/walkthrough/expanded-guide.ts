@@ -390,7 +390,7 @@ navigate(chessTools, '/games', 'Game archive', '/games/external', 'Review extern
 mobile(chessTools, '/play', 'Friend game lobby', 'Play Chess with a Friend', 'student')
 
 const learner = module(35, 'Student portal overview, navigation and personal learning', 'academy', 'student')
-surface(learner, '/dashboard', 'Student learning overview', [H('Student Dashboard'), H('My Batches'), H('Homework'), H('Game Reviews'), H('Practice & Play'), H('Daily Puzzle'), H('Play a Friend'), H('Video Classes'), H('Games Explorer'), L('Enquire on WhatsApp'), H('Upcoming 1-on-1 Classes'), H('Advanced Training Sampler'), T('Riverside Foundations'), T('Westside Endgame Workshop'), T('Online Rapid Preparation'), B('Active'), B('Reviewed'), B('All (6)'), L('Worksheets'), L('Live Attendance')])
+surface(learner, '/dashboard', 'Student learning overview', [H('Student Dashboard'), H('My Batches'), H('Homework'), H('Game Reviews'), H('Practice & Play'), H('Daily Puzzle'), H('Play a Friend'), H('Video Classes'), H('Games Explorer'), L('Enquire on WhatsApp'), H('Upcoming 1-on-1 Classes'), L('Course Progress'), T('Riverside Foundations'), T('Westside Endgame Workshop'), T('Online Rapid Preparation'), B('Active'), B('Reviewed'), B('All (6)'), L('Worksheets'), L('Live Attendance')])
 for (const [target, label] of [
   ['/dashboard/classrooms', 'Live Classrooms'], ['/dashboard/quizzes', 'Quizzes'], ['/dashboard/attendance', 'My Attendance'],
   ['/plans', 'Coaching fees'], ['/dashboard/fees', 'Academy Fees'],

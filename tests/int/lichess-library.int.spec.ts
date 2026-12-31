@@ -4,7 +4,7 @@ import { Chess } from 'chess.js'
 import { columns, decodePuzzle, mateAlternative } from '@/lib/chess/lichess'
 import { defaults, matches } from '@/lib/chess/library-db'
 import { puzzleSolutionMoves } from '@/lib/chess/puzzle-solution'
-import { DUMMY_PUZZLES, getDailyDummyPuzzle, getRandomDummyPuzzle } from '@/lib/dummy-puzzles'
+import { DEFAULT_LICHESS_PUZZLE, DUMMY_PUZZLES, getDailyDummyPuzzle, getRandomDummyPuzzle } from '@/lib/dummy-puzzles'
 
 const row =
   '00sHx,q3k1nr/1pp1nQpp/3p4/1P2p3/4P3/B1PP1b2/B5PP/5K2 b k - 0 17,e8d7 a2e6 d7d8 f7f8,1760,80,83,72,mate mateIn2 middlegame short,https://lichess.org/yyznGmXs/black#34,Italian_Game,'
@@ -48,14 +48,16 @@ describe('Lichess puzzle library', () => {
     expect(mateAlternative(fen, [mates[0]], [mates[1]])).toBe(true)
     expect(mateAlternative(fen, [mates[0]], ['Qg5'])).toBe(false)
   })
-  it('uses a valid Lichess puzzle as the default daily fallback', () => {
+  it('validates the reference Lichess problem and every starter checkmate', () => {
     const entry = decodePuzzle(row.split(','))
+    expect(DEFAULT_LICHESS_PUZZLE.fen).toBe(entry.fen)
+    expect(puzzleSolutionMoves(DEFAULT_LICHESS_PUZZLE.solutionPgn).join(' ')).toBe(entry.solution)
     expect(DUMMY_PUZZLES.length).toBeGreaterThan(0)
     for (const fallback of [getDailyDummyPuzzle(), getRandomDummyPuzzle(), ...DUMMY_PUZZLES]) {
-      expect(fallback.fen).toBe(entry.fen)
+      expect(DUMMY_PUZZLES.some(puzzle => puzzle.fen === fallback.fen)).toBe(true)
       expect(fallback.whoToMove).toBe('white')
       const moves = puzzleSolutionMoves(fallback.solutionPgn)
-      expect(moves.join(' ')).toBe(entry.solution)
+      expect(moves).toHaveLength(1)
       const board = new Chess(fallback.fen)
       for (const san of moves) board.move(san, { strict: true })
       expect(board.isCheckmate()).toBe(true)

@@ -776,18 +776,12 @@ export const releaseBrowserChecks: Record<string, Check> = {
     return pass(fee.evidence + ' Admin found one report for ' + month + ', and the linked guardian could read it.')
   },
   '28-1': async (run) => {
-    const page = await run.visit('/plans', 'free')
-    for (const [cycle, amount] of [['Monthly Billing', '₹199'], ['Yearly Billing', '₹999']] as const) {
-      await page.getByRole('button', { name: new RegExp(cycle) }).click()
-      await expect(page.getByText(amount, { exact: true }).first()).toBeVisible()
-      await page.getByRole('button', { name: 'Enroll in Intermediate' }).click()
-      const dialog = page.getByRole('dialog')
-      await expect(dialog.getByText(amount, { exact: true }).first()).toBeVisible()
-      await expect(dialog.getByLabel('Payment region')).toHaveValue('india')
-      await page.keyboard.press('Escape')
-      await expect(dialog).toBeHidden()
-    }
-    return pass('Intermediate priced monthly and yearly at ₹199 and ₹999. Both matching checkout summaries showed India (INR).')
+    const page = await run.visit('/plans', 'student')
+    const pricing = page.locator('#pricing')
+    await expect(pricing.getByRole('link', { name: 'Arrange payment on WhatsApp' })).toHaveAttribute('href', 'https://wa.me/919629223331')
+    await expect(pricing.getByRole('link', { name: /^Call / })).toHaveAttribute('href', 'tel:+919629223331')
+    await expect(pricing.getByRole('link', { name: 'Ask about private coaching rates' })).toHaveAttribute('href', 'https://wa.me/919629223331?text=Please%20share%20one-to-one%20coaching%20rates')
+    return pass('Verified payment, phone and private coaching destinations without contacting the academy.')
   },
   '29-4': academyChecks['17-1'],
   '29-1': run => sparring(run, 'invite'),

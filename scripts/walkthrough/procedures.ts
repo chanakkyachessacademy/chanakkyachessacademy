@@ -285,19 +285,13 @@ const guideChecks: Record<string, Check | Supervised> = {
   },
   '7-1': async r => {
     const p = await r.visit('/plans', 'free')
-    await button(p, 'Monthly Billing').click()
-    const observed: string[] = []
-    const mismatches: string[] = []
-    for (const [name, expected] of Object.entries({ Beginner: 99, Intermediate: 199, Advanced: 399 })) {
-      const card = p.getByRole('region', { name, exact: true })
-      await expect(card).toBeVisible()
-      await expect(card.getByRole('listitem').first()).toBeVisible()
-      const price = await card.getByText(/^₹[\d,]+$/).innerText()
-      observed.push(name + ' ' + price)
-      if (Number(price.replace(/[^\d]/g, '')) !== expected) mismatches.push(name)
+    await expect(p.getByRole('heading', { name: 'Coaching fees', exact: true })).toBeVisible()
+    for (const mode of ['In person', 'Online worldwide']) {
+      const card = p.getByRole('heading', { name: mode, exact: true }).locator('..')
+      await expect(card).toContainText(/₹[0-9,]+.*per month/)
     }
-    const evidence = 'Monthly cards and benefits displayed: ' + observed.join(', ') + '.'
-    return mismatches.length ? fail(evidence + ' Prices differ from the guide.') : pass(evidence)
+    await expect(p.getByText('Twice a week', { exact: true })).toBeVisible()
+    return pass('Both coaching modes show monthly rupee pricing and twice-weekly frequency.')
   },
   '8-1': attendance(),
   '8-5': async r => {

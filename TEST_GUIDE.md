@@ -829,12 +829,12 @@ Use the checks in this table to verify the handoff between roles. Keep the same 
 
 ### Module 28 — Payments and academy operations
 
-**[28-1](http://localhost:3000/test-guide/session?step=28-1) Do plans show the selected billing cycle and price?**
+**[28-1](http://localhost:3000/test-guide/session?step=28-1) Do the fee contact links reach the academy?**
 
 - **Role and start.** Student at `/plans`.
-- **Action.** Switch monthly and yearly and select Intermediate using the appropriate payment preferences.
-- **Expected.** The displayed price, billing cycle and checkout summary agree.
-- **Evidence.** Both prices, selected currency and checkout summary.
+- **Action.** Inspect the payment, phone and private coaching links without sending a message.
+- **Expected.** All three links use the academy number and the private enquiry includes its topic.
+- **Evidence.** Record all three link destinations.
 
 **[28-2](http://localhost:3000/test-guide/session?step=28-2) Do payment choices match the selected region?**
 
@@ -2366,12 +2366,12 @@ For a local walkthrough, open module 31 in `/test-guide` on the client demo, or 
 - **Expected.** The Upcoming 1-on-1 Classes heading is visible on the page for this role.
 - **Evidence.** Record the visible Upcoming 1-on-1 Classes heading.
 
-**[35-12](http://localhost:3000/test-guide/session?step=35-12) Student learning overview shows Advanced Training Sampler**
+**[35-12](http://localhost:3000/test-guide/session?step=35-12) Student learning overview shows Course Progress**
 
 - **Role and start.** Student at `/dashboard`.
-- **Action.** Open /dashboard and locate the Advanced Training Sampler heading.
-- **Expected.** The Advanced Training Sampler heading is visible on the page for this role.
-- **Evidence.** Record the visible Advanced Training Sampler heading.
+- **Action.** Open /dashboard and locate the Course Progress link.
+- **Expected.** The Course Progress link is visible on the page for this role.
+- **Evidence.** Record the visible Course Progress link.
 
 **[35-13](http://localhost:3000/test-guide/session?step=35-13) Student learning overview shows Riverside Foundations**
 

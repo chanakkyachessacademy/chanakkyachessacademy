@@ -53,7 +53,7 @@ async function runFeatureTests() {
   try {
     const contactPayload = {
       name: 'Verification Bot',
-      email: 'bot@fmmaheswaran.com',
+      email: 'bot@chanakkya.example',
       subject: 'Automated Feature Verification',
       message: 'Testing contact form submission.'
     }

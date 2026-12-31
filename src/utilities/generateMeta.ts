@@ -2,13 +2,14 @@ import type { Metadata } from 'next'
 
 import type { Media, Page, Post, Config } from '../payload-types'
 
-import { mergeOpenGraph } from './mergeOpenGraph'
+import { academyMetadata } from './academyMetadata'
+import { academyConfig } from '@/config/academy.config'
 import { getServerSideURL } from './getURL'
 
 const getImageURL = (image?: Media | Config['db']['defaultIDType'] | null) => {
   const serverUrl = getServerSideURL()
 
-  let url = serverUrl + '/website-template-OG.webp'
+  let url = serverUrl + '/chanakkya-hero.webp'
 
   if (image && typeof image === 'object' && 'url' in image) {
     const ogUrl = image.sizes?.og?.url
@@ -21,30 +22,24 @@ const getImageURL = (image?: Media | Config['db']['defaultIDType'] | null) => {
 }
 
 export const generateMeta = async (args: {
+  posts?: boolean
   doc: Partial<Page> | Partial<Post> | null
 }): Promise<Metadata> => {
   const { doc } = args
 
   const ogImage = getImageURL(doc?.meta?.image)
 
-  const title = doc?.meta?.title
-    ? doc?.meta?.title + ' | Payload Website Template'
-    : 'Payload Website Template'
-
+  if (!doc) return { robots: { index: false } }
+  const slug = encodeURIComponent(doc.slug || '')
+  const path = args.posts ? '/posts/' + slug : slug === 'home' ? '/' : '/' + slug
+  const suffix = ' | ' + academyConfig.name
+  const rawTitle = doc.meta?.title || doc.title || academyConfig.name
+  const title = rawTitle.endsWith(suffix) ? rawTitle.slice(0, -suffix.length) : rawTitle
+  const meta = academyMetadata(path, title, doc.meta?.description || academyConfig.tagline)
+  const images = [{ url: ogImage, alt: title }]
   return {
-    description: doc?.meta?.description,
-    openGraph: mergeOpenGraph({
-      description: doc?.meta?.description || '',
-      images: ogImage
-        ? [
-          {
-            url: ogImage,
-          },
-        ]
-        : undefined,
-      title,
-      url: Array.isArray(doc?.slug) ? doc?.slug.join('/') : '/',
-    }),
-    title,
+    ...meta,
+    openGraph: { ...meta.openGraph, images },
+    twitter: { ...meta.twitter, images },
   }
 }

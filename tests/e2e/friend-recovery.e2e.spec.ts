@@ -29,7 +29,7 @@ for (const mode of ['TURN', 'WebRTC', 'server'])
       )
       test.setTimeout(240000)
       const origin = production
-        ? 'https://www.maheswaranchessschool.in'
+        ? 'https://www.chanakkyachessacademy.in'
         : process.env.QA_TARGET_ORIGIN || 'http://localhost:3000'
       if (production) {
         const endpoint = process.env.QA_REMOTE_PLAYWRIGHT_WS

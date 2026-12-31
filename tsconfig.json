@@ -53,6 +53,7 @@
     ".next/extended-dec28/dev/types/**/*.ts"
   ],
   "exclude": [
+    "test-results",
     "node_modules"
   ]
 }

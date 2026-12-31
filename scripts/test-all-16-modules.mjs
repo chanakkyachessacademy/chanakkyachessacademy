@@ -31,17 +31,9 @@ function recordCheck(moduleNum, moduleName, checkNum, checkName, passed, details
 
 async function run() {
   console.log('======================================================================')
-  console.log('  FM MAHESWARAN CHESS ACADEMY — 16-MODULE AI MANUAL TEST RUNNER')
+  console.log('  CHANAKKYA CHESS ACADEMY — 16-MODULE AI MANUAL TEST RUNNER')
   console.log(`  Target: ${BASE_URL} | Timestamp: ${new Date().toISOString()}`)
   console.log('======================================================================')
-  console.log('  QA PERSONAS & TEST CREDENTIALS CHEAT SHEET:')
-  console.log('  --------------------------------------------------------------------')
-  console.log('  1. Student: Arjun Kumar       | arjun.kumar@gmail.com      | Student@2026')
-  console.log('  2. Coach:   FM Maheswaran     | coach.maheswaran@chess.com | CoachFide@2026')
-  console.log('  3. Admin:   Nagarajan P       | admin@maduraichess.com     | ChessAdmin@2026')
-  console.log('  4. Free:    Rohit Verma       | rohit.verma@gmail.com      | Student@2026')
-  console.log('======================================================================\n')
-
   // MODULE 01: Auth & User RBAC
   try {
     const loginRes = await fetch(`${BASE_URL}/login`)
@@ -278,7 +270,7 @@ async function run() {
     const mcpDisc = await fetch(`${BASE_URL}/api/mcp`)
     const discData = await mcpDisc.json()
     const serverName = discData.server?.name || discData.name
-    const discPassed = mcpDisc.ok && (serverName === 'fm-maheswaran-chess-mcp' || serverName === 'maheswaran-chess-academy-mcp')
+    const discPassed = mcpDisc.ok && serverName === 'chanakkya-chess-academy-mcp'
     recordCheck(15, 'Model Context Protocol (MCP)', 1, 'MCP HTTP Discovery (GET /api/mcp)', discPassed, `Server: ${serverName}`)
 
     const rpcInit = await fetch(`${BASE_URL}/api/mcp`, {

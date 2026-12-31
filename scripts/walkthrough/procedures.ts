@@ -591,7 +591,7 @@ const guideChecks: Record<string, Check | Supervised> = {
     const data = await res.json()
     verify(
       res.ok() &&
-        data.server?.name === 'maheswaran-chess-academy-mcp' &&
+        data.server?.name === 'chanakkya-chess-academy-mcp' &&
         data.server.version === '1.0.0',
       'Discovery identity or version differed from the guide.',
     )

@@ -1,18 +1,18 @@
+import { academyMetadata } from '@/utilities/academyMetadata'
 import { Suspense } from 'react';
-import type { Metadata } from 'next';
 import { fetchPuzzleByDate } from '../fetchDailyPuzzle';
 import { DailyPuzzle } from '@/components/daily-puzzle';
 import { DatePicker } from './DatePicker';
 import { getRandomDummyPuzzle } from '@/lib/dummy-puzzles';
 import { DailyPuzzleSkeleton } from '@/components/ui/chess-skeletons';
-import { academyConfig } from '@/config/academy.config';
+
+export const metadata = academyMetadata(
+  '/puzzles',
+  'Daily Chess Puzzles',
+  'Solve a daily chess puzzle, practise calculation and explore the archive of tactical positions.',
+)
 
 export const revalidate = 300;
-
-export const metadata: Metadata = {
-  title: `Daily Chess Puzzles & Tactics Archive | ${academyConfig.name}`,
-  description: `Solve daily tactical chess puzzles, sharpen your calculation skills, and analyze master moves with Stockfish 17 evaluation at ${academyConfig.name}.`,
-};
 
 interface PuzzlesPageProps {
     searchParams: Promise<{ date?: string }>;

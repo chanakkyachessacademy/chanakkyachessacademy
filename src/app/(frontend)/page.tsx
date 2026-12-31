@@ -1,7 +1,14 @@
+import { academyMetadata } from '@/utilities/academyMetadata'
 import { AcademyGallery } from '@/components/achievement-photos'
 import { AcademyHero, AcademyTeam, CoachingFees, Branches } from '@/components/academy-details'
 import { academyConfig } from '@/config/academy.config'
 import { getServerSideURL } from '@/utilities/getURL'
+
+export const metadata = academyMetadata(
+  '/',
+  'Chess Classes in Neyveli, Vadalur & Online',
+  'Learn chess with FIDE Master Ananchaperumal Pavanasam and his team. Explore classes for ages 4–17 in Tamil Nadu and online, compare fees and request a trial.',
+)
 
 export const revalidate = 600
 
@@ -18,6 +25,7 @@ export default async function Page() {
     description: academyConfig.tagline,
     address: {
       '@type': 'PostalAddress',
+      addressRegion: academyConfig.contact.state,
       addressLocality: academyConfig.contact.city,
       addressCountry: academyConfig.contact.country,
     },
@@ -44,7 +52,7 @@ export default async function Page() {
     <main className="min-h-screen bg-background text-foreground overflow-x-hidden">
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, '\\u003c') }}
       />
 
       <AcademyHero />

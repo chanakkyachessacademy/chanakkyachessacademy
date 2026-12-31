@@ -1,6 +1,6 @@
 import { test, expect } from '@playwright/test'
 
-const BASE_URL = process.env.PROD_URL || 'https://www.maheswaranchessschool.in'
+const BASE_URL = process.env.PROD_URL || 'https://www.chanakkyachessacademy.in'
 
 test.describe(`TEST_GUIDE.md - Production Vercel Interactive QA (${BASE_URL})`, () => {
   test.beforeEach(async () => {

@@ -34,7 +34,7 @@ export function CoachesSection() {
                             <div className="grid grid-cols-1 md:grid-cols-2">
                                 <div className="relative h-[400px] md:h-auto">
                                     <Image
-                                        src="/images/coach-maheswaran.webp"
+                                        src="/academy/1.webp"
                                         alt={`${academyConfig.coach.name} - ${academyConfig.name}`}
                                         fill
                                         sizes="(max-width: 768px) 100vw, 50vw"

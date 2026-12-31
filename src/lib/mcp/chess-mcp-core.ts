@@ -20,7 +20,7 @@ export interface JsonRpcResponse {
 }
 
 export const MCP_SERVER_INFO = {
-  name: 'maheswaran-chess-academy-mcp',
+  name: 'chanakkya-chess-academy-mcp',
   version: '1.0.0',
   description: `Model Context Protocol (MCP) server for ${academyConfig.name} platform tools and resources.`,
 }

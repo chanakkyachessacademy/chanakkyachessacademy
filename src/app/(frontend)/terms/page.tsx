@@ -7,7 +7,8 @@ import { Badge } from '@/components/ui/badge'
 import { academyConfig } from '@/config/academy.config'
 
 export const metadata = {
-  title: `Terms of Service | ${academyConfig.name}`,
+  alternates: { canonical: '/terms' },
+  title: 'Terms of Service',
   description: `Official terms of service, subscription policies, and code of conduct for ${academyConfig.name}.`,
 }
 

@@ -7,7 +7,7 @@ export const REALISTIC_VIDEO_CLASSES = [
   // OPENINGS
   {
     title: 'Mastering the Italian Game: Giuoco Piano & Evans Gambit',
-    description: 'Learn fundamental opening principles, quick development, and aggressive pawn center strikes in the Italian Game with FM Maheswaran.',
+    description: 'Learn fundamental opening principles, quick development, and aggressive pawn center strikes in the Italian Game.',
     youtubeUrl: 'https://www.youtube.com/watch?v=DP9uUT3Kd-w',
     previewYoutubeUrl: 'https://www.youtube.com/watch?v=DP9uUT3Kd-w',
     difficulty: 'beginner' as const,
@@ -218,25 +218,25 @@ export async function seedChessData({
   payload.logger.info('👤 [1/13] Seeding Realistic Academy Users...')
   const usersToSeed = [
     {
-      email: 'admin@maduraichess.com',
+      email: 'admin@chanakkya.example',
       password: 'ChessAdmin@2026',
-      name: 'Director Nagarajan P',
+      name: 'Demo Administrator',
       roles: ['admin'],
       plan: 'advanced',
       isPremium: true,
     },
     {
-      email: 'admin@maheswaranchess.com',
+      email: 'director@chanakkya.example',
       password: 'ChessAdmin@2026',
-      name: 'Director Maheswaran',
+      name: 'Academy Director',
       roles: ['admin'],
       plan: 'advanced',
       isPremium: true,
     },
     {
-      email: 'coach.maheswaran@chess.com',
+      email: 'coach@chanakkya.example',
       password: 'CoachFide@2026',
-      name: 'Coach FM Maheswaran',
+      name: 'Chanakkya Demo Coach',
       roles: ['coach'],
       plan: 'advanced',
       isPremium: true,
@@ -317,7 +317,7 @@ export async function seedChessData({
     }
   }
 
-  const coachUser = userDocs['coach.maheswaran@chess.com'] || userDocs['admin@maduraichess.com']
+  const coachUser = userDocs['coach@chanakkya.example'] || userDocs['admin@chanakkya.example']
   const arjunUser = userDocs['arjun.kumar@gmail.com']
   const priyaUser = userDocs['priya.sharma@gmail.com']
   const rohitUser = userDocs['rohit.verma@gmail.com']
@@ -950,7 +950,7 @@ export async function seedChessData({
         durationMins: 60,
         sessionType: 'personalized_coaching',
         studentGoals: 'Master the Sicilian Najdorf critical lines and improve converting piece advantages into winning endgames.',
-        meetLink: 'https://meet.google.com/xyz-madurai-chess',
+        meetLink: 'https://meet.google.com/xyz-demo-chess',
         status: 'confirmed',
         amount: 800,
       },
@@ -966,7 +966,7 @@ export async function seedChessData({
         durationMins: 60,
         sessionType: 'game_analysis',
         studentGoals: 'Analyze round 5 game from State Championship and identify opening inaccuracy.',
-        meetLink: 'https://meet.google.com/xyz-madurai-chess',
+        meetLink: 'https://meet.google.com/xyz-demo-chess',
         status: 'completed',
         coachNotes: 'Priya demonstrated sound calculation. Advised to be more watchful of opponent knight outposts.',
         amount: 800,
@@ -1095,7 +1095,7 @@ export async function seedChessData({
       {
         user: arjunUser.id,
         type: 'game-review',
-        message: 'Coach FM Maheswaran has accepted your game review for "Arjun vs Rahul"!',
+        message: 'Chanakkya Demo Coach has accepted your game review for "Arjun vs Rahul"!',
         link: '/coach/reviews',
         isRead: false,
       },

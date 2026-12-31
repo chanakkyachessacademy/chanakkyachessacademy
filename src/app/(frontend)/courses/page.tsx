@@ -1,18 +1,18 @@
+import { academyMetadata } from '@/utilities/academyMetadata'
 import { getPayload } from 'payload'
 import configPromise from '@payload-config'
 import Link from 'next/link'
 import Image from 'next/image'
 import { Clock, BookOpen, Crown } from 'lucide-react'
-import type { Metadata } from 'next'
 import { academyConfig } from '@/config/academy.config'
 
-export const revalidate = 600
+export const metadata = academyMetadata(
+  '/courses',
+  'Chess Courses & Learning Paths',
+  'Explore chess courses covering openings, tactics, middlegame strategy and endgames, from beginner lessons to tournament preparation.',
+)
 
-export const metadata: Metadata = {
-  title: `Structured Chess Courses & Learning Paths | ${academyConfig.name}`,
-  description:
-    `Master chess from beginner to tournament mastery. Learn openings, tactics, middlegame strategy, and endgames with ${academyConfig.name}.`,
-}
+export const revalidate = 600
 
 const levelStyles: Record<string, { label: string; className: string }> = {
   beginner: {

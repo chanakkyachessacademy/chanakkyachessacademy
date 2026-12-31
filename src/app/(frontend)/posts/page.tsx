@@ -39,7 +39,8 @@ export default async function Page() {
 
 export function generateMetadata(): Metadata {
   return {
-    title: `Articles & Chess Insights | ${academyConfig.name}`,
+    alternates: { canonical: '/posts' },
+    title: 'Articles & Chess Insights',
     description: `Latest chess strategy articles, tournament reports, and master tutorials from ${academyConfig.name}.`,
   }
 }

@@ -1,7 +1,7 @@
 # Model Context Protocol (MCP) & AI Integration Guide
 
 ## 1. Overview
-The **Maheswaran Chess Academy MCP Server** provides tools, resources, and prompts for AI assistants (such as Claude Desktop, Cursor, Antigravity, or custom agents) to interact directly with academy databases, solve chess puzzles, explain positions, and search curriculum courses.
+The **Chanakkya Chess Academy MCP Server** provides tools, resources, and prompts for AI assistants (such as Claude Desktop, Cursor, Antigravity, or custom agents) to interact directly with academy databases, solve chess puzzles, explain positions, and search curriculum courses.
 
 ---
 
@@ -14,7 +14,7 @@ The **Maheswaran Chess Academy MCP Server** provides tools, resources, and promp
    - **AI Provider**: Choose between **Google Gemini**, **OpenAI**, **Groq**, **OpenRouter**, or **Anthropic**.
    - **AI Provider API Key**: Paste your key (e.g. `AIzaSy...` for Gemini or `sk-...` for OpenAI/Groq).
    - **Model Identifier**: Specify the model (e.g., `gemini-1.5-flash`, `gpt-4o-mini`, `llama-3.3-70b-versatile`).
-   - **Coach Tone & Persona**: Select Grandmaster Maheswaran, Tactical Mentor, Friendly Trainer, or Tournament Master.
+   - **Coach Tone & Persona**: Select the academy coach, Tactical Mentor, Friendly Trainer, or Tournament Master.
    - **Custom Coaching Guidelines**: Customize academy rules, calculation philosophies, or training advice.
    - **Feature Toggles**: Individually enable or disable puzzle hints, FEN analysis, or student chat.
 4. Click **Save Changes**. Changes take effect immediately without restarting the server!
@@ -30,7 +30,7 @@ The **Maheswaran Chess Academy MCP Server** provides tools, resources, and promp
 | `get_student_leaderboard` | `limit` (number, optional) | Retrieves top students by puzzle score and attendance. |
 | `search_courses` | `query` (string, optional) | Searches curriculum courses, lesson modules, and syllabuses. |
 | `get_upcoming_tournaments`| *(none)* | Lists upcoming student tournaments and championships. |
-| `ask_grandmaster_coach` | `question` (string, required), `fen` (optional) | Asks Chief Coach Maheswaran for strategic or tactical advice. |
+| `ask_grandmaster_coach` | `question` (string, required), `fen` (optional) | Asks the academy coach for strategic or tactical advice. |
 
 ---
 
@@ -46,7 +46,7 @@ Add the following to your `claude_desktop_config.json`:
       "command": "npx",
       "args": [
         "tsx",
-        "D:\\Mohan\\viyaga\\fm-maheswaran-payload-chess\\scripts\\mcp-server.ts"
+        "D:\\Mohan\\viyaga\\chanakkya-chess-academy\\scripts\\mcp-server.ts"
       ]
     }
   }

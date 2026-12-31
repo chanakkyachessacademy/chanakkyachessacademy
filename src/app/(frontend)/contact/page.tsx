@@ -1,16 +1,17 @@
+import { academyMetadata } from '@/utilities/academyMetadata'
 import { Branches } from '@/components/academy-details'
 import React from 'react'
-import type { Metadata } from 'next'
 import Link from 'next/link'
 import { Mail, MessageCircle, Calendar, Crown } from 'lucide-react'
 import { ContactSection } from '@/components/contact-section'
 import { Button } from '@/components/ui/button'
 import { academyConfig } from '@/config/academy.config'
 
-export const metadata: Metadata = {
-  title: `Contact & Admissions | ${academyConfig.name}`,
-  description: `Get in touch with ${academyConfig.name} and ${academyConfig.coach.title} ${academyConfig.coach.name} for trial assessments, group batches, and 1-on-1 chess coaching.`,
-}
+export const metadata = academyMetadata(
+  '/contact',
+  'Contact & Admissions',
+  'Contact Chanakkya Chess Academy in Neyveli to request a trial, ask about class timings or discuss online and in-person coaching.',
+)
 
 export default function ContactPage() {
   return (

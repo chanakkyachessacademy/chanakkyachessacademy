@@ -1,5 +1,5 @@
+import { academyMetadata } from '@/utilities/academyMetadata'
 import { AcademyGallery } from '@/components/achievement-photos'
-import type { Metadata } from 'next'
 import React from 'react'
 import configPromise from '@payload-config'
 import { getPayload } from 'payload'
@@ -10,12 +10,13 @@ import { academyConfig } from '@/config/academy.config'
 import { Button } from '@/components/ui/button'
 import { Badge } from '@/components/ui/badge'
 
-export const dynamic = 'force-dynamic'
+export const metadata = academyMetadata(
+  '/achievements',
+  'Student Chess Achievements',
+  'Browse tournament photos, awards and milestones from Chanakkya Chess Academy students in India and around the world.',
+)
 
-export const metadata: Metadata = {
-  title: `Student Achievements | ${academyConfig.name}`,
-  description: `Celebrating the trophies, rating leaps, and tournament victories of students trained at ${academyConfig.name}.`,
-}
+export const dynamic = 'force-dynamic'
 
 interface Achievement {
     id: string

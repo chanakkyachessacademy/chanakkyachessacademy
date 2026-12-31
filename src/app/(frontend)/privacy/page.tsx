@@ -7,7 +7,8 @@ import { Badge } from '@/components/ui/badge'
 import { academyConfig } from '@/config/academy.config'
 
 export const metadata = {
-  title: `Privacy Policy | ${academyConfig.name}`,
+  alternates: { canonical: '/privacy-policy' },
+  title: 'Privacy Policy',
   description: `Official privacy policy and data governance practices at ${academyConfig.name}.`,
 }
 

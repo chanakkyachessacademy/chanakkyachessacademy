@@ -1,6 +1,14 @@
+import { academyMetadata } from '@/utilities/academyMetadata'
 import { getPayload } from 'payload'
 import config from '@payload-config'
 import Link from 'next/link'
+
+export const metadata = academyMetadata(
+  '/events',
+  'Chess Events & Tournaments',
+  'Find featured chess tournaments and academy events, with dates and details for players and families.',
+)
+
 export const revalidate = 600
 export default async function Events() {
   const payload = await getPayload({ config })

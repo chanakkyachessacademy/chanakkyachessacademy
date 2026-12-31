@@ -21,17 +21,17 @@ async function seedComprehensiveDemo() {
   console.log('👤 [1/10] Seeding Realistic Academy Users...')
   const usersToSeed = [
     {
-      email: 'admin@maduraichess.com',
+      email: 'admin@chanakkya.example',
       password: 'ChessAdmin@2026',
-      name: 'Director Nagarajan P',
+      name: 'Demo Administrator',
       roles: ['admin'],
       plan: 'advanced',
       isPremium: true,
     },
     {
-      email: 'coach.maheswaran@chess.com',
+      email: 'coach@chanakkya.example',
       password: 'CoachFide@2026',
-      name: 'Coach FM Maheswaran',
+      name: 'Chanakkya Demo Coach',
       roles: ['coach'],
       plan: 'advanced',
       isPremium: true,
@@ -125,7 +125,7 @@ async function seedComprehensiveDemo() {
     }
   }
 
-  const coachUser = userDocs['coach.maheswaran@chess.com'] || userDocs['admin@maduraichess.com']
+  const coachUser = userDocs['coach@chanakkya.example'] || userDocs['admin@chanakkya.example']
   const arjunUser = userDocs['arjun.kumar@gmail.com']
   const priyaUser = userDocs['priya.sharma@gmail.com']
   const rahulUser = userDocs['rahul.nair@gmail.com']
@@ -143,7 +143,7 @@ async function seedComprehensiveDemo() {
     { file: 'public/images/about-chess.webp', alt: 'Chess Academy Students in Tournament Training' },
     { file: 'public/images/chess-coaching.webp', alt: 'Master Chess Coaching Session with FM Instructor' },
     { file: 'public/images/hero-chess.webp', alt: 'Grandmaster Chess Board with Wooden Pieces' },
-    { file: 'public/images/coach-maheswaran.webp', alt: 'Head Coach FIDE Master Maheswaran' },
+    { file: 'public/academy/1.webp', alt: 'Head Coach Ananchaperumal Pavanasam' },
   ]
 
   for (const m of mediaFiles) {
@@ -736,7 +736,7 @@ async function seedComprehensiveDemo() {
         durationMins: 60,
         sessionType: 'personalized_coaching',
         studentGoals: 'Master the Sicilian Najdorf critical lines and improve converting piece advantages into winning endgames.',
-        meetLink: 'https://meet.google.com/xyz-madurai-chess',
+        meetLink: 'https://meet.google.com/xyz-demo-chess',
         status: 'confirmed',
         amount: 800,
       },
@@ -751,7 +751,7 @@ async function seedComprehensiveDemo() {
         durationMins: 60,
         sessionType: 'game_analysis',
         studentGoals: 'Analyze round 5 game from State Championship and identify opening inaccuracy.',
-        meetLink: 'https://meet.google.com/xyz-madurai-chess',
+        meetLink: 'https://meet.google.com/xyz-demo-chess',
         status: 'completed',
         coachNotes: 'Priya demonstrated sound calculation. Advised to be more watchful of opponent knight outposts.',
         amount: 800,
@@ -793,7 +793,7 @@ async function seedComprehensiveDemo() {
       {
         user: arjunUser.id,
         type: 'game-review',
-        message: 'Coach FM Maheswaran completed your game review for "Arjun vs Rahul"! Check analysis.',
+        message: 'Chanakkya Demo Coach completed your game review for "Arjun vs Rahul"! Check analysis.',
         link: '/coach/reviews',
         isRead: false,
       },
@@ -825,13 +825,6 @@ async function seedComprehensiveDemo() {
   console.log('\n==================================================')
   console.log('🎉 COMPREHENSIVE REALISTIC DEMO DATA POPULATED!')
   console.log('==================================================')
-  console.log('Demo Credentials for Testing:')
-  console.log('  • Admin:   admin@maduraichess.com      / ChessAdmin@2026')
-  console.log('  • Coach:   coach.maheswaran@chess.com  / CoachFide@2026')
-  console.log('  • Student: arjun.kumar@gmail.com       / Student@2026 (Advanced Plan)')
-  console.log('  • Student: priya.sharma@gmail.com      / Student@2026 (Intermediate Plan)')
-  console.log('  • Free:    rohit.verma@gmail.com       / Student@2026 (Free Tier)')
-  console.log('==================================================\n')
   process.exit(0)
 }
 

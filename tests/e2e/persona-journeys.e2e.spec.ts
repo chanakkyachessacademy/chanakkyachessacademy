@@ -108,7 +108,7 @@ test.describe('TEST_GUIDE.md - Interactive Persona & Edge Case Testing', () => {
   test('Flow 3: Authenticated Coach RBAC Journey (Automatic routing to /coach & portal access)', async ({ page }) => {
     // 1. Log in as Coach
     await page.goto('http://localhost:3000/login')
-    await page.fill('input[type="email"]', 'coach.maheswaran@chess.com')
+    await page.fill('input[type="email"]', 'coach@chanakkya.example')
     await page.fill('input[type="password"]', 'CoachFide@2026')
     await page.click('button[type="submit"]')
 
@@ -141,7 +141,7 @@ test.describe('TEST_GUIDE.md - Interactive Persona & Edge Case Testing', () => {
   test('Flow 3: Authenticated Admin RBAC Journey (Automatic routing to /admin)', async ({ page }) => {
     // 1. Log in as Admin
     await page.goto('http://localhost:3000/login')
-    await page.fill('input[type="email"]', 'admin@maduraichess.com')
+    await page.fill('input[type="email"]', 'admin@chanakkya.example')
     await page.fill('input[type="password"]', 'ChessAdmin@2026')
     await page.click('button[type="submit"]')
 

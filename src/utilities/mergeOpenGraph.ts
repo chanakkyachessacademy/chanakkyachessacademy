@@ -7,9 +7,9 @@ const defaultOpenGraph: Metadata['openGraph'] = {
   description: academyConfig.tagline,
   images: [
     {
-      url: `${getServerSideURL()}/website-template-OG.webp`,
-      width: 1200,
-      height: 630,
+      url: `${getServerSideURL()}/chanakkya-hero.webp`,
+      width: 960,
+      height: 960,
       alt: academyConfig.name,
     },
   ],

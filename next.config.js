@@ -62,6 +62,13 @@ const nextConfig = {
     optimizePackageImports: ['lucide-react', 'framer-motion', 'date-fns'],
   },
   headers: async () => [
+    ...(process.env.VERCEL_ENV === 'preview' || process.env.QA_CLIENT_DEMO === '1'
+      ? ['/:path*']
+      : ['admin', 'api', 'dashboard', 'coach', 'management', 'login', 'register',
+          'forgot-password', 'reset-password', 'test-guide', 'leaderboard', 'attendance', 'branch-management',
+          'classrooms', 'games', 'play', 'tournaments', 'search', 'no-access']
+          .map(route => '/' + route + '/:path*')
+    ).map(source => ({ source, headers: [{ key: 'X-Robots-Tag', value: 'noindex, nofollow' }] })),
     {
       // Stable filenames require periodic revalidation.
       source: '/stockfish/:path*',

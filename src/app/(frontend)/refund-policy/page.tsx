@@ -6,7 +6,8 @@ import { Card, CardContent } from '@/components/ui/card'
 import { academyConfig } from '@/config/academy.config'
 
 export const metadata = {
-  title: `Refund & Cancellation Policy | ${academyConfig.name}`,
+  alternates: { canonical: '/refund-policy' },
+  title: 'Refund & Cancellation Policy',
   description: `Refund and session cancellation policies for memberships and 1-on-1 coaching at ${academyConfig.name}.`,
 }
 

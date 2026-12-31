@@ -1,8 +1,8 @@
-# Maheswaran Chess School – Project Documentation
+# Chanakkya Chess Academy – Project Documentation
 
 ## Overview
 
-**Maheswaran Chess School** is a **Next.js 15 + Payload CMS 3** based web platform designed to manage and deliver **chess-related educational content**. The system supports daily puzzles, video lessons, blog posts, achievements, premium content gating, and a modern CMS-driven frontend.
+**Chanakkya Chess Academy** is a **Next.js 16 + Payload CMS 3** based web platform designed to manage and deliver **chess-related educational content**. The system supports daily puzzles, video lessons, blog posts, achievements, premium content gating, and a modern CMS-driven frontend.
 
 This project is built with **type safety, scalability, and performance** as first-class goals.
 
@@ -114,7 +114,7 @@ If no script exists, run the endpoint locally or call the seeding script directl
 
 ## Contacts & Maintainers
 
-- Primary: Maheswaran Project Maintainers (check CONTRIBUTORS file or repo owners).
+- Primary: Chanakkya Chess Academy maintainers (check CONTRIBUTORS file or repo owners).
 - For urgent infra issues: contact the team responsible for the deployment platform (Vercel/hosting).
 
 ---
@@ -164,7 +164,7 @@ If no script exists, run the endpoint locally or call the seeding script directl
 ## Project Structure
 
 ```
-maheswaran-chess-school/
+chanakkya-chess-academy/
 ├─ src/
 │  ├─ app/                # Next.js App Router
 │  ├─ collections/        # Payload collections

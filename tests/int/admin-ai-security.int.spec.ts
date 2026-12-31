@@ -27,7 +27,7 @@ describe('Admin AI Security & Access Control Suite', () => {
     authenticate.mockResolvedValue({
       id: 'admin_123',
       name: 'Director Nagarajan',
-      email: 'admin@maduraichess.com',
+      email: 'admin@chanakkya.example',
       roles: ['admin'],
     } as any)
 
@@ -39,7 +39,7 @@ describe('Admin AI Security & Access Control Suite', () => {
   it('authorizes certified coaches (roles: ["coach"])', async () => {
     authenticate.mockResolvedValue({
       id: 'coach_123',
-      name: 'FM Maheswaran',
+      name: 'Chanakkya Demo Coach',
       email: 'coach@chess.com',
       roles: ['coach'],
     } as any)

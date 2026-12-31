@@ -2,7 +2,7 @@ import type { CollectionConfig } from 'payload'
 import { isAdmin } from '@/access/user-access'
 
 /**
- * Immutable security audit trail for FM Maheswaran Chess Academy.
+ * Immutable security audit trail for Chanakkya Chess Academy.
  * Records all privilege updates, role changes, admin logins, and sensitive operations.
  */
 export const AuditLogs: CollectionConfig = {

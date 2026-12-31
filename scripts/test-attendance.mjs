@@ -25,7 +25,7 @@ async function testAttendanceFeatures() {
     data: {
       email: coachEmail,
       password,
-      name: 'Grandmaster Maheswaran (Coach)',
+      name: 'Chanakkya Demo Coach',
       roles: ['admin', 'coach'],
     },
   })

@@ -1,6 +1,6 @@
-# Maheswaran Chess School — Documentation Index
+# Chanakkya Chess Academy — Documentation Index
 
-This documentation set provides a comprehensive developer and maintainer guide for the Maheswaran Chess School project. Use the navigation below to open topic pages.
+This documentation set provides a comprehensive developer and maintainer guide for the Chanakkya Chess Academy project. Use the navigation below to open topic pages.
 
 - 01 - Overview: `01-overview.md`
 - 02 - Quick Start: `02-quick-start.md`

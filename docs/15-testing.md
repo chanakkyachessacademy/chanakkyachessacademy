@@ -1,6 +1,6 @@
 # 15 — Testing & Quality Assurance Strategy
 
-This document outlines the testing architecture, automated test suites, manual verification workflows, and deployment sign-off procedures for the FM Maheswaran Chess Academy platform.
+This document outlines the testing architecture, automated test suites, manual verification workflows, and deployment sign-off procedures for the Chanakkya Chess Academy platform.
 
 ---
 
@@ -160,7 +160,7 @@ For comprehensive manual testing and stakeholder demonstrations, an interactive 
 - [ ] Browser console verification (0 uncaught errors or hydration warnings).
 
 ### Module 13: Student AI Coaching Ecosystem
-- [ ] **Floating AI Coach Widget**: Opens drawer with Coach Maheswaran greeting and prompt suggestions.
+- [ ] **Floating AI Coach Widget**: Opens drawer with the academy coach greeting and prompt suggestions.
 - [ ] **Conversational Tactical Advice (`/api/ai/coach`)**: AI returns pedagogical explanations of chess openings and principles.
 - [ ] **Daily Puzzle AI Clue (`/api/ai/puzzle-hint`)**: Provides pedagogical hints highlighting tactical motifs without spoiling the solution.
 - [ ] **FEN Studio Position Explainer (`/api/ai/analyze-position`)**: AI explains pawn structure, imbalances, and plans for both sides.

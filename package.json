@@ -1,7 +1,7 @@
 {
-  "name": "fm-maheswaran-payload-chess",
+  "name": "chanakkya-chess-academy",
   "version": "1.0.0",
-  "description": "Website template for Payload",
+  "description": "Chanakkya Chess Academy website and learning portal",
   "license": "MIT",
   "type": "module",
   "scripts": {
@@ -25,9 +25,9 @@
     "test:quick": "vitest run --config ./vitest.config.mts",
     "test:all": "pnpm exec tsc --noEmit && pnpm run lint && pnpm run test:int && pnpm run test:e2e",
     "test:e2e": "cross-env NODE_OPTIONS=\"--no-deprecation --no-experimental-strip-types\" pnpm exec playwright test --config=playwright.config.ts",
-    "test:prod": "cross-env PROD_URL=https://www.maheswaranchessschool.in playwright test tests/e2e/production-vercel.e2e.spec.ts --reporter=list",
-    "test:visual": "cross-env PROD_URL=https://www.maheswaranchessschool.in playwright test tests/e2e/production-vercel.e2e.spec.ts --headed",
-    "test:ui": "cross-env PROD_URL=https://www.maheswaranchessschool.in playwright test tests/e2e/production-vercel.e2e.spec.ts --ui",
+    "test:prod": "cross-env PROD_URL=https://www.chanakkyachessacademy.in playwright test tests/e2e/academy-seo.e2e.spec.ts --reporter=list",
+    "test:visual": "cross-env PROD_URL=https://www.chanakkyachessacademy.in playwright test tests/e2e/academy-seo.e2e.spec.ts --headed",
+    "test:ui": "cross-env PROD_URL=https://www.chanakkyachessacademy.in playwright test tests/e2e/academy-seo.e2e.spec.ts --ui",
     "test:int": "cross-env NODE_OPTIONS=--no-deprecation vitest run --config ./vitest.config.mts",
     "docs:serve": "npx http-server docs -p 4000 --silent",
     "docs:build": "echo \"No build step for simple markdown docs. Use a docs generator for full site.\"",

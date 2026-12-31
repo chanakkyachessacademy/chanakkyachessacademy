@@ -65,22 +65,23 @@ const defaultMetadata: Metadata = {
       'max-snippet': -1,
     },
   },
-  alternates: {
-    canonical: getServerSideURL(),
-  },
+
   manifest: '/manifest.webmanifest',
   openGraph: mergeOpenGraph(),
   twitter: {
-    card: 'summary_large_image',
+    card: 'summary',
     title: academyConfig.name,
     description: academyConfig.tagline,
-    images: [`${getServerSideURL()}/website-template-OG.webp`],
+    images: [`${getServerSideURL()}/chanakkya-hero.webp`],
   },
 }
 
 export async function generateMetadata(): Promise<Metadata> {
   const { name, host } = await academyBranding()
   const origin = host ? `https://${host}` : getServerSideURL()
-  return { ...defaultMetadata, metadataBase: new URL(origin),
-    title: { default: name, template: `%s | ${name}` }, alternates: { canonical: origin } }
+  return {
+    ...defaultMetadata,
+    metadataBase: new URL(origin),
+    title: { default: name, template: `%s | ${name}` },
+  }
 }

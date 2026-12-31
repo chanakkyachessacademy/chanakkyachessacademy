@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /**
- * Maheswaran Chess Academy - Model Context Protocol (MCP) CLI Stdio Server
+ * Chanakkya Chess Academy - Model Context Protocol (MCP) CLI Stdio Server
  *
  * Runs over standard input/output (stdio) for native integration with:
  * - Claude Desktop
@@ -43,4 +43,4 @@ rl.on('line', async (line) => {
   }
 })
 
-process.stderr.write('[MCP Server] Maheswaran Chess Academy MCP Server is listening on stdio...\n')
+process.stderr.write('[MCP Server] Chanakkya Chess Academy MCP Server is listening on stdio...\n')

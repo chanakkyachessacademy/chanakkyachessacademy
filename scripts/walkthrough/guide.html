@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>FM Maheswaran Chess Academy — Manual QA & Test Execution Guide</title>
+  <title>Chanakkya Chess Academy — Manual QA & Test Execution Guide</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -1153,7 +1153,7 @@
           </div>
         </div>
       </div>
-      <h1>♟️ FM Maheswaran Chess Academy — Manual Testing Guide</h1>
+      <h1>♟️ Chanakkya Chess Academy — Manual Testing Guide</h1>
       <p class="subtitle">Structured test procedures, actionable steps, expected UI outputs, live testing sandboxes, and one-click role credentials.</p>
     </header>
 
@@ -1258,7 +1258,7 @@
       <div id="completion-banner" style="display: none; background: linear-gradient(135deg, rgba(16, 185, 129, 0.2) 0%, rgba(59, 130, 246, 0.15) 100%); border: 1px solid rgba(16, 185, 129, 0.5); border-radius: 14px; padding: 24px; text-align: center; margin-bottom: 24px;">
         <h3 style="font-size: 1.4rem; color: #34D399; margin-bottom: 6px;">🎉 All verification checks marked complete</h3>
         <p style="color: #D1D5DB; font-size: 14px; margin-top: 4px;">
-          The FM Maheswaran Chess Academy platform has been 100% verified across all user roles, chess utilities, video gating, attendance tracking, and CMS publishing.
+          Review the results and record any blocked checks before approving the Chanakkya Chess Academy release.
         </p>
         <button class="btn-primary-action" style="margin-top: 14px;" onclick="openReportModal()">
           📄 Generate & Download Final QA Report
@@ -1591,7 +1591,7 @@
                   <span class="checklist-title">2. Player & ECO Filtering</span>
                   <span class="checklist-tag">Filtering</span>
                 </div>
-                <div class="checklist-action"><strong>Action:</strong> Type player name (e.g. <code>Maheswaran</code> or <code>Kasparov</code>) or ECO code (e.g. <code>B07</code>) into search filter.</div>
+                <div class="checklist-action"><strong>Action:</strong> Type player name (e.g. <code>Anand</code> or <code>Kasparov</code>) or ECO code (e.g. <code>B07</code>) into search filter.</div>
                 <div class="checklist-expected"><strong>Expected Result:</strong> Table filters instantly without requiring page reload.</div>
               </div>
             </label>
@@ -2538,7 +2538,7 @@
                   <span class="checklist-tag">Discovery</span>
                 </div>
                 <div class="checklist-action"><strong>Action:</strong> Send a <code>GET</code> request to <code>/api/mcp</code> in browser or curl.</div>
-                <div class="checklist-expected"><strong>Expected Result:</strong> Returns HTTP 200 JSON with MCP server identification: <code>name: "maheswaran-chess-academy-mcp"</code>, <code>version: "1.0.0"</code>, and supported capabilities.</div>
+                <div class="checklist-expected"><strong>Expected Result:</strong> Returns HTTP 200 JSON with MCP server identification: <code>name: "chanakkya-chess-academy-mcp"</code>, <code>version: "1.0.0"</code>, and supported capabilities.</div>
               </div>
             </label>
             <label class="checklist-item" id="item-15-2">
@@ -20573,7 +20573,7 @@
             <thead>
               <tr>
                 <th>Feature / Collection</th>
-                <th>Admin (Coach Maheswaran)</th>
+                <th>Academy administrator</th>
                 <th>Coach (Faculty)</th>
                 <th>Premium Student (Paid)</th>
                 <th>Free Student (Registered)</th>
@@ -21257,7 +21257,7 @@
       const tester = document.getElementById('qa-tester-name')?.value || 'QA Auditor';
       const timestamp = new Date().toISOString();
 
-      let report = `# FM Maheswaran Chess Academy — Manual QA Audit Report\n\n`;
+      let report = `# Chanakkya Chess Academy — Manual QA Audit Report\n\n`;
       report += `**Auditor / Tester:** ${tester}\n`;
       report += `**Audit Timestamp:** ${timestamp}\n`;
       report += `**Overall Execution Status:** ${percent}% Complete (${count} / ${total} Checks Passed)\n`;
@@ -21272,7 +21272,7 @@
         report += `- ${status} ${title}\n`;
       });
 
-      report += `\n---\n*Report generated via FM Maheswaran Chess Academy QA Guide (public/test-guide)*\n`;
+      report += `\n---\n*Report generated via Chanakkya Chess Academy QA Guide (public/test-guide)*\n`;
 
       const textarea = document.getElementById('qa-report-text');
       if (textarea) textarea.value = report;

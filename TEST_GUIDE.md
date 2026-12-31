@@ -1810,9 +1810,9 @@ For a local walkthrough, open module 31 in `/test-guide` on the client demo, or 
 **[33-36](http://localhost:3000/test-guide/session?step=33-36) Course catalog opens Browse Video Classes Instead**
 
 - **Role and start.** Guest at `/courses`.
-- **Action.** Open /courses, open the Browse Video Classes Instead link in another tab and check the destination.
-- **Expected.** The link opens /video-classes on this site.
-- **Evidence.** Record the link label and browser destination.
+- **Action.** Activate Browse Video Classes Instead in the empty course library.
+- **Expected.** The academy video library opens with its filter controls.
+- **Evidence.** Record the resulting URL and the lesson heading.
 
 **[33-37](http://localhost:3000/test-guide/session?step=33-37) Public Free Chess Orientation is available to student**
 

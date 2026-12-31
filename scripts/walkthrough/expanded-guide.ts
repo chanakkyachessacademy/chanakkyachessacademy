@@ -352,7 +352,20 @@ add(publicLearning, { route: '/video-classes', title: 'Search and clear an unmat
   } })
 surface(publicLearning, '/tournaments', 'Public tournament calendar', [L('Riverside Junior Rapid')], 'student')
 surface(publicLearning, '/tournaments/riverside-junior-rapid', 'Public rapid event', [H('Riverside Junior Rapid')], 'student')
-navigate(publicLearning, '/courses', 'Course catalog', '/video-classes', 'Browse Video Classes Instead')
+add(publicLearning, { route: '/courses', title: 'Course catalog opens Browse Video Classes Instead',
+  action: 'Activate Browse Video Classes Instead in the empty course library.', expected: 'The academy video library opens with its filter controls.',
+  evidence: 'Record the resulting URL and the lesson heading.',
+  run: async run => {
+    const page = await run.visit('/courses')
+    const destination = new URL('/video-classes', page.url()).href
+    const browse = page.getByRole('link', { name: 'Browse Video Classes Instead', exact: true })
+    await expect(browse).toHaveAttribute('href', '/video-classes')
+    await browse.click()
+    await page.waitForURL(destination, { timeout: 45000, waitUntil: 'domcontentloaded' })
+    await visible(page, 'heading', 'Master Chess with Video Lessons')
+    await visible(page, 'button', 'All Categories')
+    return pass('The empty course catalog opened ' + destination + ' with lesson filters.')
+  } })
 publicAccess(publicLearning, '/courses/free-chess-orientation', 'Free Chess Orientation', ['student', 'coach', 'admin'])
 publicAccess(publicLearning, '/tournaments/riverside-junior-rapid', 'Riverside Junior Rapid', ['student', 'coach', 'admin'])
 publicAccess(publicLearning, '/posts', 'Articles & Chess Insights', ['student', 'coach', 'admin'])

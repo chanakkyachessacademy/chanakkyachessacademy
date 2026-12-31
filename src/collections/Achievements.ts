@@ -1,5 +1,11 @@
+import { revalidatePath } from 'next/cache'
 import type { CollectionConfig } from 'payload'
 import { isAdmin } from '../access/user-access'
+
+function refreshAchievements() {
+  revalidatePath('/')
+  revalidatePath('/achievements')
+}
 
 export const Achievements: CollectionConfig = {
   slug: 'achievements',
@@ -17,7 +23,20 @@ export const Achievements: CollectionConfig = {
     delete: isAdmin,
   },
 
+  hooks: {
+    afterChange: [
+      ({ context }) => {
+        if (!context.disableRevalidate) refreshAchievements()
+      },
+    ],
+    afterDelete: [
+      ({ context }) => {
+        if (!context.disableRevalidate) refreshAchievements()
+      },
+    ],
+  },
   fields: [
+    { name: 'academyPhoto', type: 'number', index: true, admin: { hidden: true } },
     {
       name: 'title',
       type: 'text',
@@ -59,7 +78,6 @@ export const Achievements: CollectionConfig = {
       name: 'date',
       type: 'date',
       label: 'Achievement Date',
-      required: true,
       defaultValue: () => new Date().toISOString(),
       admin: {
         date: {

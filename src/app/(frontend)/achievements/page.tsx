@@ -1,4 +1,4 @@
-import { AcademyGallery } from '@/components/academy-gallery'
+import { AcademyGallery } from '@/components/achievement-photos'
 import type { Metadata } from 'next'
 import React from 'react'
 import configPromise from '@payload-config'
@@ -60,12 +60,14 @@ export default async function AchievementsPage({
 
     const achievements = await payload.find({
         collection: 'achievements',
+        overrideAccess: false,
         depth: 1,
         limit: LIMIT,
         page: pageNum,
         sort: '-date',
         where: {
             isPublished: { equals: true },
+            academyPhoto: { exists: false },
         },
         select: {
             title: true,

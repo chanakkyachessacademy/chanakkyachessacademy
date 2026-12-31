@@ -15,20 +15,13 @@ import {
 import { academyConfig } from '@/config/academy.config'
 import styles from './academy.module.css'
 
-import { photos } from './academy-gallery'
-type Slide = { src: string; name: string; detail: string }
-const originals = photos
-  .filter(({ id }) => id >= 5 && (id < 72 || id > 77))
-  .map(({ id, caption }) => {
-    const [name, detail] = caption.split(' · ')
-    return { src: '/academy/' + id + '.webp', name, detail: detail || 'Student achievement' }
-  })
 
+type Slide = { src: string; name: string; detail: string }
 export function StudentSpotlight({ uploads }: { uploads: Slide[] }) {
-  const [slides, setSlides] = useState(originals)
+  const [slides, setSlides] = useState(uploads)
   useEffect(() => {
     const deck = Array.from(
-      new Map([...uploads, ...originals].map((row) => [row.src, row])).values(),
+      new Map(uploads.map((row) => [row.src, row])).values(),
     )
     for (let i = deck.length - 1; i > 0; i--) {
       const j = Math.floor(Math.random() * (i + 1))
@@ -47,10 +40,11 @@ export function StudentSpotlight({ uploads }: { uploads: Slide[] }) {
     return () => media.removeEventListener('change', update)
   }, [])
   useEffect(() => {
-    if (!playing || hover) return
+    if (!playing || hover || slides.length < 2) return
     const timer = setInterval(() => setIndex((i) => (i + 1) % slides.length), 8000)
     return () => clearInterval(timer)
   }, [playing, hover, slides.length])
+  if (!slides.length) return null
   const { src, name, detail } = slides[index] || slides[0]
   function move(step: number) {
     setPlaying(false)

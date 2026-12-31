@@ -1,3 +1,4 @@
+import { getAchievementPhotos } from './achievement-photos'
 import styles from './academy.module.css'
 import { StudentSpotlight, TrialRequest } from './academy-feature'
 import { MapPin, Globe2, CalendarDays } from 'lucide-react'
@@ -10,18 +11,6 @@ import { getPayload } from 'payload'
 import config from '@payload-config'
 
 const settings = () => getCachedGlobal('academy-branding', 1)().catch(() => null)
-const team = [
-  [1, academy.coach.name, 'Head coach', 'FIDE Master'],
-  [
-    75,
-    'R. Vinodh',
-    'Senior coach · Neyveli',
-    'FIDE-rated player and National Senior Arbiter with 21 years of experience.',
-  ],
-  [2, 'Ganesh Aranganathan', 'Trainer', 'FIDE-rated player and university chess player.'],
-  [4, 'Praveendar Sing C.', 'Trainer', 'FIDE-rated player and Senior State Arbiter'],
-] as const
-
 const branchNames = [
   'Neyveli Township · Ladies Club, Block 26',
   'Vadalur · Ragevenda City',
@@ -30,19 +19,7 @@ const branchNames = [
 ]
 
 export async function AcademyHero() {
-  const payload = await getPayload({ config })
-  const { docs } = await payload.find({
-    collection: 'achievements',
-    overrideAccess: false,
-    pagination: false,
-    depth: 1,
-    select: { image: true, title: true, studentName: true },
-  })
-  const uploads = docs.flatMap(({ image, title, studentName }) =>
-    image && typeof image === 'object' && image.url && image.mimeType?.startsWith('image/')
-      ? [{ src: image.url, name: studentName || title, detail: title }]
-      : [],
-  )
+  const uploads = (await getAchievementPhotos()).map(({src,name,detail}) => ({src,name,detail}))
   return (
     <section id="home" className={styles.hero}>
       <div className={'container ' + styles.layout}>
@@ -84,39 +61,35 @@ export async function AcademyHero() {
 }
 
 export async function AcademyTeam() {
-  const custom = (await settings())?.coaches
-  const roster = custom?.length
-    ? custom.map(
-        (row) =>
-          [
-            typeof row.portrait === 'object' ? row.portrait.url : null,
-            row.name,
-            row.position,
-            row.bio,
-          ] as const,
-      )
-    : team
+  const payload = await getPayload({ config })
+  const { docs: roster } = await payload.find({
+    collection: 'coaches',
+    overrideAccess: false,
+    where: { isPublished: { equals: true } },
+    sort: ['displayOrder', 'name'],
+    pagination: false,
+    depth: 1,
+  })
+  if (!roster.length) return null
   return (
     <section id="about" className="scroll-mt-20 bg-muted/30">
       <div id="coaches" className="container scroll-mt-20 py-16">
         <p className={styles.eyebrow}>Our coaches</p>
         <h2 className={styles.heading}>Meet the coaching team</h2>
         <div className="mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
-          {roster.map(([photo, name, title, bio]) => (
-            <article key={name} className="grid grid-cols-[30%_1fr] items-center gap-4 sm:block">
+          {roster.map(({ id, portrait, name, position, bio }) => (
+            <article key={id} className="grid grid-cols-[30%_1fr] items-center gap-4 sm:block">
               <div>
                 <div className="relative aspect-[4/5] overflow-hidden rounded-2xl border bg-muted">
-                  <Image
-                    unoptimized
-                    fill
-                    src={typeof photo === 'string' ? photo : '/academy/' + (photo || 1) + '.webp'}
-                    alt={name}
-                    className="object-cover object-top"
-                  />
+                  {typeof portrait === 'object' && portrait?.url ? (
+                    <Image unoptimized fill src={portrait.url} alt={name} className="object-cover object-top" />
+                  ) : (
+                    <span className="grid h-full place-items-center text-4xl">{name.charAt(0)}</span>
+                  )}
                 </div>
               </div>
               <div>
-                <p className="sm:mt-4 text-sm font-semibold text-primary">{title}</p>
+                <p className="sm:mt-4 text-sm font-semibold text-primary">{position}</p>
                 <h3 className="my-1 text-lg font-bold">{name}</h3>
                 <p className="text-sm leading-relaxed text-muted-foreground">{bio}</p>
               </div>

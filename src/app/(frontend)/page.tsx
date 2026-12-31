@@ -1,4 +1,4 @@
-import { AcademyGallery } from '@/components/academy-gallery'
+import { AcademyGallery } from '@/components/achievement-photos'
 import { AcademyHero, AcademyTeam, CoachingFees, Branches } from '@/components/academy-details'
 import { academyConfig } from '@/config/academy.config'
 import { getServerSideURL } from '@/utilities/getURL'

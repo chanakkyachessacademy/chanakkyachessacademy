@@ -101,6 +101,7 @@ export interface Config {
     posts: Post;
     categories: Category;
     achievements: Achievement;
+    coaches: Coach;
     worksheets: Worksheet;
     'starter-solves': StarterSolve;
     certificates: Certificate;
@@ -165,6 +166,7 @@ export interface Config {
     posts: PostsSelect<false> | PostsSelect<true>;
     categories: CategoriesSelect<false> | CategoriesSelect<true>;
     achievements: AchievementsSelect<false> | AchievementsSelect<true>;
+    coaches: CoachesSelect<false> | CoachesSelect<true>;
     worksheets: WorksheetsSelect<false> | WorksheetsSelect<true>;
     'starter-solves': StarterSolvesSelect<false> | StarterSolvesSelect<true>;
     certificates: CertificatesSelect<false> | CertificatesSelect<true>;
@@ -1768,13 +1770,32 @@ export interface Form {
  */
 export interface Achievement {
   id: string;
+  academyPhoto?: number | null;
   title: string;
   studentName: string;
   milestone?: string | null;
   category?: (string | null) | Category;
   description: string;
   image: string | Media;
-  date: string;
+  date?: string | null;
+  isPublished?: boolean | null;
+  updatedAt: string;
+  createdAt: string;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "coaches".
+ */
+export interface Coach {
+  id: string;
+  name: string;
+  position: string;
+  bio: string;
+  /**
+   * Choose or upload a coach photo. A 4:5 portrait works best.
+   */
+  portrait: string | Media;
+  displayOrder: number;
   isPublished?: boolean | null;
   updatedAt: string;
   createdAt: string;
@@ -2343,6 +2364,10 @@ export interface PayloadLockedDocument {
     | ({
         relationTo: 'achievements';
         value: string | Achievement;
+      } | null)
+    | ({
+        relationTo: 'coaches';
+        value: string | Coach;
       } | null)
     | ({
         relationTo: 'worksheets';
@@ -3264,6 +3289,7 @@ export interface CategoriesSelect<T extends boolean = true> {
  * via the `definition` "achievements_select".
  */
 export interface AchievementsSelect<T extends boolean = true> {
+  academyPhoto?: T;
   title?: T;
   studentName?: T;
   milestone?: T;
@@ -3271,6 +3297,20 @@ export interface AchievementsSelect<T extends boolean = true> {
   description?: T;
   image?: T;
   date?: T;
+  isPublished?: T;
+  updatedAt?: T;
+  createdAt?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "coaches_select".
+ */
+export interface CoachesSelect<T extends boolean = true> {
+  name?: T;
+  position?: T;
+  bio?: T;
+  portrait?: T;
+  displayOrder?: T;
   isPublished?: T;
   updatedAt?: T;
   createdAt?: T;
@@ -3997,9 +4037,6 @@ export interface AcademyBranding {
   id: string;
   offlineMonthly?: number | null;
   onlineMonthly?: string | null;
-  /**
-   * Leave empty for the original coaching team. Adding rows replaces the entire list.
-   */
   coaches?:
     | {
         name: string;

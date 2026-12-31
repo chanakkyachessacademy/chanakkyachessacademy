@@ -18,7 +18,7 @@ export const AcademyBranding: GlobalConfig = {
   fields: [
     {name:'offlineMonthly',type:'number',min:1,defaultValue:700,label:'In-person monthly fee (INR)'},
     {name:'onlineMonthly',type:'text',defaultValue:'₹2,000–₹7,000',label:'Online monthly range (INR)',maxLength:32},
-    {name:'coaches',type:'array',admin:{description:'Leave empty for the original coaching team. Adding rows replaces the entire list.'},fields:[
+    {name:'coaches',type:'array',admin:{hidden:true},fields:[
       {name:'name',type:'text',required:true},{name:'position',type:'text',required:true},
       {name:'bio',type:'textarea',required:true},{name:'portrait',type:'upload',relationTo:'media',required:true},
     ]},

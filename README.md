@@ -1,5 +1,13 @@
 # Maheswaran Chess School – Project Documentation
 
+## Chanakkya academy seed
+
+Set `DATABASE_URL` and `PAYLOAD_SECRET` for the intended database. Configure persistent media storage before running on a hosted environment. From the repository root, run `npm run seed:academy` before starting the site.
+
+The command fills empty collections independently. It imports four coach profiles and 74 achievement photos from `public/academy` into Payload Media. Existing Academy Branding coach profiles take precedence over the four defaults. Event dates are left blank when unknown.
+
+Populated collections are skipped, including unpublished entries. Startup never automatically restores deleted records. To resume an interrupted import, use `npm run seed:coaches` or `npm run seed:achievements`. These commands match by coach name or original photo number and can restore missing entries.
+
 ## Overview
 
 **Maheswaran Chess School** is a **Next.js 15 + Payload CMS 3** based web platform designed to manage and deliver **chess-related educational content**. The system supports daily puzzles, video lessons, blog posts, achievements, premium content gating, and a modern CMS-driven frontend.

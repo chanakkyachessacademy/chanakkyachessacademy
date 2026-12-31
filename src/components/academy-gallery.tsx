@@ -6,41 +6,9 @@ import Image from 'next/image'
 import { useRef, useState } from 'react'
 import { ChevronLeft, ChevronRight, X } from 'lucide-react'
 
-const albums: [number, number, string][] = [
-  [5, 5, 'Advith · USA'],
-  [6, 17, 'Jananisree Lokeshkumar · Under-7 state and national player'],
-  [18, 28, 'Ghazal Susan Shalu · Tournament highlights'],
-  [29, 33, 'Ruthvik · Belgium'],
-  [34, 39, 'Our players in Canada'],
-  [40, 41, 'Chess community'],
-  [42, 46, 'Suren · Chennai'],
-  [47, 54, 'Sivadarhani · Tournament highlights'],
-  [55, 63, 'Shubana · Qatar'],
-  [64, 65, 'Tournament awards · Oman'],
-  [66, 66, 'Sivakarthik · Qatar'],
-  [67, 67, 'Avinash · Qatar'],
-  [68, 68, 'Sivakarthik · Qatar'],
-  [69, 69, 'Avinash · Qatar'],
-  [70, 70, 'Viswabala · Kuwait'],
-  [71, 71, 'Dharun · Canada'],
-  [78, 83, 'Ruthvik · Belgium'],
-  [84, 84, 'Adrena · USA'],
-  [1, 1, 'Ananchaperumal Pavanasam · Head coach'],
-  [72, 77, 'R. Vinodh · Senior coach'],
-  [2, 3, 'Ganesh Aranganathan · Trainer'],
-  [4, 4, 'Praveendar Sing C. · Trainer'],
-]
-export const photos = albums.flatMap(([start, end, caption]) =>
-  Array.from({ length: end - start + 1 }, (_, i) => ({ id: start + i, caption })),
-)
-const featured = [17, 71, 25, 44, 84, 36, 61, 30]
-photos.sort(
-  (a, b) =>
-    (featured.includes(a.id) ? featured.indexOf(a.id) : 99) -
-    (featured.includes(b.id) ? featured.indexOf(b.id) : 99),
-)
+type Photo = { id: string; src: string; thumbnail: string; caption: string }
 
-export function AcademyGallery({ preview = false }: { preview?: boolean }) {
+export function GalleryView({ preview = false, photos }: { preview?: boolean; photos: Photo[] }) {
   const rail = useRef<HTMLDivElement>(null)
   function scroll(direction: number) {
     const el = rail.current
@@ -49,7 +17,8 @@ export function AcademyGallery({ preview = false }: { preview?: boolean }) {
   const [expanded, setExpanded] = useState(false)
   const [index, setIndex] = useState(0)
   const dialog = useRef<HTMLDialogElement>(null)
-  const current = photos[index]!
+  const current = photos[index] || photos[0]
+  if (!current) return null
   const move = (step: number) => setIndex((i) => (i + step + photos.length) % photos.length)
   return (
     <section id="achievements" className="container scroll-mt-20 py-16">
@@ -91,7 +60,7 @@ export function AcademyGallery({ preview = false }: { preview?: boolean }) {
         )}
       </div>
       <div ref={rail} className={preview ? styles.rail : 'grid grid-cols-2 gap-4 md:grid-cols-4'}>
-        {photos.slice(0, expanded ? photos.length : 8).map(({ id, caption }, i) => (
+        {photos.slice(0, expanded ? photos.length : 8).map(({ id, caption, thumbnail }, i) => (
           <button
             className="group flex flex-col text-left"
             key={id}
@@ -105,7 +74,7 @@ export function AcademyGallery({ preview = false }: { preview?: boolean }) {
                 unoptimized
                 fill
                 className="object-cover object-[center_24%] motion-safe:transition-transform motion-safe:group-hover:scale-105"
-                src={'/academy/' + id + '-small.webp'}
+                src={thumbnail}
                 alt={'Open photo ' + (i + 1)}
               />
             </span>
@@ -136,7 +105,7 @@ export function AcademyGallery({ preview = false }: { preview?: boolean }) {
           <Image
             unoptimized
             fill
-            src={'/academy/' + current.id + '.webp'}
+            src={current.src}
             alt={current.caption}
             className="object-contain"
           />

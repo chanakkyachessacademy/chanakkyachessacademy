@@ -223,15 +223,15 @@ export const releaseBrowserChecks: Record<string, Check> = {
   '22-1': async (run) => {
     const page = await run.visit('/')
     for (const [href, destination] of [
-      ['/courses', '/courses'], ['/dashboard/book-session', '/login'],
+      ['/courses', '/courses'], ['/plans', '/plans'],
     ]) {
       await open(page, '/')
       const action = page.locator(`main a[href="${href}"]`).filter({ visible: true }).first()
       await action.click()
-      await expect(page).toHaveURL(url => url.pathname === destination)
+      await expect.poll(() => new URL(page.url()).pathname, { timeout: 30000 }).toBe(destination)
       if (destination === '/login') verify(new URL(page.url()).searchParams.get('redirect') === href, 'Booking sign-in lost its return link.')
     }
-    return pass('The homepage course CTA opened the public catalog and private booking preserved its return path through Student sign-in.')
+    return pass('The homepage course CTA opened the public catalog and the fee link opened monthly coaching prices.')
   },
   '22-3': async (run) => {
     requireDisposable(run)
@@ -960,16 +960,19 @@ export const releaseBrowserChecks: Record<string, Check> = {
     const entries = (xml: string) => [...xml.matchAll(/<loc>([^<]+)<\/loc>/g)].map(([, location]) => new URL(location))
     const indexed = entries(text)
     verify(indexed.length > 0, 'The sitemap contains no locations.')
-    if (!indexed.some(url => url.origin === base)) {
+    const origin = new URL(index.url()).origin
+    if (!indexed.every(url => url.origin === origin)) {
       throw new MissingFixture('Generate the sitemap for the active browser target. The current sitemap index belongs to another origin.')
     }
     const pages = indexed.filter(url => !url.pathname.endsWith('.xml'))
     for (const url of indexed.filter(url => url.pathname.endsWith('.xml'))) {
       const child = await page.request.get(url.pathname)
-      if (child.ok()) pages.push(...entries(await child.text()))
+      verify(child.ok(), 'Sitemap failed at ' + url.pathname)
+      pages.push(...entries(await child.text()))
     }
+    verify(pages.every(url => url.origin === origin), 'Child sitemap uses a different domain.')
     verify(pages.some(url => url.pathname === '/puzzles'), 'The published puzzles page was missing.')
-    verify(!pages.some(url => /^\/(admin|dashboard|coach|test-guide|quizzes|classrooms|book-session|fees|guardian|attendance)(\/|$)/.test(url.pathname)),
+    verify(!pages.some(url => /^\/(admin|dashboard|coach|test-guide|quizzes|classrooms|book-session|fees|guardian|attendance|play|games|tournaments)(\/|$)/.test(url.pathname)),
       'A private portal or retired private alias was listed in the public sitemap.')
     return pass('The indexed sitemap included public puzzles and excluded portals, private aliases and the test guide.')
   },

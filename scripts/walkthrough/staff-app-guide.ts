@@ -119,7 +119,7 @@ add('guest', '/', 'Public browsing retains the public app identity',
     const link = page.locator('head link[rel="manifest"]')
     await expect(link).toHaveCount(1)
     await expect(link).toHaveAttribute('href', '/manifest.webmanifest')
-    const response = await page.request.get(new URL('/manifest.webmanifest', base).href)
+    const response = await page.request.get(new URL('/manifest.webmanifest', page.url()).href)
     verify(response.ok(), 'The public manifest could not be loaded.')
     const manifest = await response.json()
     expect(manifest.start_url).toBe('/')

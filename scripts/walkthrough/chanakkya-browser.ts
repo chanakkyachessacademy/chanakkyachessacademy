@@ -4,10 +4,10 @@ import { academyModules, probes } from './chanakkya-guide'
 import { expandedModules } from './expanded-guide'
 import type { Run } from './context'
 
-const origin = 'https://chanakkyachessacademy.vercel.app'
+const origin = 'https://www.chanakkyachessacademy.in'
 const legacyOnly = process.argv.includes('--legacy-only')
 const academyOnly = process.argv.includes('--academy-only')
-const dir = 'test-results/chanakkya'
+const dir = 'test-results/custom-domain'
 const started = new Date().toISOString()
 const results: {
   id: string
@@ -21,7 +21,16 @@ const browser = await chromium.launch({ channel: 'chrome' })
 await mkdir(dir, { recursive: true })
 const save = () =>
   writeFile(
-    dir + (legacyOnly ? '/legacy.json' : academyOnly ? '/academy.json' : '/results.json'),
+    dir +
+      (process.env.QA_PUBLIC_MODULES && /^\d+(,\d+)*$/.test(process.env.QA_PUBLIC_MODULES)
+        ? '/modules-' + process.env.QA_PUBLIC_MODULES + '.json'
+        : legacyOnly
+          ? process.env.QA_PUBLIC_IDS
+            ? '/rechecks.json'
+            : '/public.json'
+          : academyOnly
+            ? '/academy.json'
+            : '/results.json'),
     JSON.stringify(
       { origin, started, updated: new Date().toISOString(), browser: browser.version(), results },
       null,
@@ -30,6 +39,7 @@ const save = () =>
   )
 async function suite(legacy: boolean) {
   const context = await browser.newContext({
+    baseURL: origin,
     reducedMotion: 'reduce',
     serviceWorkers: 'block',
     viewport: { width: 1440, height: 920 },
@@ -45,11 +55,31 @@ async function suite(legacy: boolean) {
     const url = new URL(path, origin)
     if (url.origin !== origin) throw Error('Unexpected origin')
     if (!page || page.url() !== url.href) {
-      page.setDefaultTimeout(6500)
+      page.setDefaultTimeout(20000)
       const response = await page.goto(url.href, { waitUntil: 'commit', timeout: 60000 })
       if (!response?.ok()) throw Error('HTTP ' + response?.status())
       await page.waitForLoadState('domcontentloaded', { timeout: 90000 })
       await page.evaluate(() => document.fonts.ready)
+      await page.waitForLoadState('load', { timeout: 15000 }).catch(() => {})
+      await page.bringToFront()
+      if (
+        legacy &&
+        [
+          '/',
+          '/contact',
+          '/login',
+          '/register',
+          '/fen-converter',
+          '/puzzles',
+          '/video-classes',
+        ].includes(path)
+      ) {
+        await page
+          .locator('header[data-interactive="true"]')
+          .waitFor({ state: 'attached', timeout: 45000 })
+        if (path === '/login' || path === '/register')
+          await page.locator('#email:enabled').waitFor({ timeout: 30000 })
+      }
       if (path === '/plans')
         await page.waitForLoadState('networkidle', { timeout: 6500 }).catch(() => {})
     }
@@ -58,44 +88,32 @@ async function suite(legacy: boolean) {
   const run: Run = {
     name: 'production-read-only',
     fixtures: new Set(),
-    page: async () => page,
+    page: async (role = 'guest') => {
+      if (role !== 'guest') throw Error('Guest scope only')
+      return page
+    },
     visit,
     contexts: new Map([['guest', context]]),
     id: '',
   }
   const groups = legacy
-    ? expandedModules.filter((g) => [32, 33, 34, 44].includes(g.number))
+    ? expandedModules.filter((g) =>
+        [32, 33, 34, 44, 46, 48, 50, 51, 55, 60, 61, 62, 63].includes(g.number),
+      )
     : academyModules
   for (const group of groups) {
+    if (
+      process.env.QA_PUBLIC_MODULES &&
+      !process.env.QA_PUBLIC_MODULES.split(',').includes(String(group.number))
+    )
+      continue
     if (!legacy && group.number >= 70 && page) {
       await page.close()
       page = await context.newPage()
     }
     for (const c of group.checks) {
-      if (
-        legacy &&
-        (c.role !== 'guest' ||
-          (group.number !== 32 &&
-            (!c.action.startsWith('Open ' + c.route + ' and locate ') ||
-              ![
-                '/courses',
-                '/video-classes',
-                '/posts',
-                '/search',
-                '/tournaments',
-                '/puzzles',
-                '/fen-converter',
-                '/games',
-                '/games/external',
-                '/play',
-                '/play/computer',
-                '/leaderboard',
-                '/privacy',
-                '/terms',
-                '/refund-policy',
-                '/achievements',
-              ].includes(c.route))))
-      )
+      if (legacy && c.role !== 'guest') continue
+      if (process.env.QA_PUBLIC_IDS && !process.env.QA_PUBLIC_IDS.split(',').includes(c.id))
         continue
       const start = Date.now()
       let outcome = 'Pass',
@@ -103,6 +121,10 @@ async function suite(legacy: boolean) {
       try {
         if (c.role !== 'guest') throw Error('Expected guest')
         if (legacy) {
+          if ((group.number === 46 && Number(c.id.split('-')[1]) >= 37) || group.number === 50) {
+            await page.close()
+            page = await context.newPage()
+          }
           const r = await c.run({ ...run, id: c.id })
           outcome = r.outcome
           detail = r.evidence
@@ -138,7 +160,10 @@ try {
   if (legacyOnly) await suite(true)
   else if (academyOnly) await suite(false)
   else await Promise.all([suite(false), suite(true)])
-  if (!legacyOnly && new Set(results.filter((x) => probes.has(x.id)).map((x) => x.id)).size !== 500)
+  if (
+    !legacyOnly &&
+    new Set(results.filter((x) => probes.has(x.id)).map((x) => x.id)).size !== probes.size
+  )
     throw Error('Incomplete run')
   console.log('Total', results.length, 'Passed', results.filter((x) => x.outcome === 'Pass').length)
   if (results.some((x) => x.outcome !== 'Pass')) process.exitCode = 1

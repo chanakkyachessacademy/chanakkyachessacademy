@@ -112,7 +112,7 @@ function navigate(group: GuideModule, route: string, feature: string, target: st
       await expect(link).toBeVisible({ timeout: 12000 })
       let destination: Page | undefined
       try {
-        const expected = new URL(target, base)
+        const expected = new URL(target, page.url())
         const context = page.context()
         const [opened, response] = await Promise.all([
           context.waitForEvent('page', { timeout: 30000 }).then(tab => { destination = tab; return tab }),
@@ -297,31 +297,62 @@ for (const [target, label] of [
 ] as const) navigate(adminNavigation, '/admin', 'Admin Dashboard', target, label)
 
 const publicSite = module(32, 'Public academy, enrollment and site information', 'content', 'guest')
-surface(publicSite, '/', 'Academy homepage', [H('A Complete Chess Ecosystem'), H('The Road to Chess Mastery'), H('Beginner Foundations'), H('Intermediate Tactician'), H('Advanced Strategist'), H('Master / Tournament Elite'), H('Student Analytics & Attendance'), H('On-Demand Video Masterclasses'), H('Transparent Parent Progress'), H('Learn from a Master'), H('Upcoming Tournaments & Events'), B('View Solution & Walkthrough'), B('What is the recommended age for a child to start chess?')])
+surface(publicSite, '/tools', 'Chess tools', [H('A Complete Chess Ecosystem')])
+surface(publicSite, '/roadmap', 'Learning roadmap', [H('The Road to Chess Mastery'), H('Beginner Foundations'), H('Intermediate Tactician'), H('Advanced Strategist'), H('Master / Tournament Elite')])
+surface(publicSite, '/', 'Academy homepage', [H('Meet the coaching team'), H('Student achievements'), H('Our four branches'), B('Request a trial')])
+surface(publicSite, '/events', 'Events calendar', [H('Upcoming Tournaments & Events')])
+surface(publicSite, '/puzzles', 'Puzzle archive', [H('Puzzle Archive')])
+surface(publicSite, '/faq', 'Frequently asked questions', [B('Who can join online classes?')])
 surface(publicSite, '/login', 'Sign-in form', [H('Welcome Back'), A('Email Address'), A('Password'), B('Sign In to Account')])
 surface(publicSite, '/register', 'Application account form', [A('Full Name'), A('Email'), A('Password')])
 surface(publicSite, '/register', 'New learner registration', [H('Create an Account'), A('Confirm Password'), B('Join Academy Now')])
 surface(publicSite, '/contact', 'Admissions inquiry form', [H('Contact & Admissions'), H('Academy Campus'), H('Direct Phone & WhatsApp'), H('Official Admissions Email'), H('Send us an Inquiry'), B('Book Free Assessment'), B('Beginner Foundation Course'), B('1-on-1 Masterclass'), B('Tournament Prep'), B('General Inquiry'), A('Your Name'), A('Email Address'), A('Phone / WhatsApp'), A('Subject'), A('Detailed Message'), B('Send Message')])
-surface(publicSite, '/plans', 'Pricing and membership', [H('Invest in Your Chess Excellence'), B('Monthly Billing'), B('Yearly Billing'), B('Pay-Per-Class Sessions'), B('Enroll in Beginner'), B('Enroll in Intermediate'), B('Enroll in Advanced')])
-mobile(publicSite, '/', 'Public homepage', 'A Complete Chess Ecosystem')
-mobile(publicSite, '/plans', 'Pricing page', 'Invest in Your Chess Excellence')
+surface(publicSite, '/plans', 'Monthly coaching fees', [H('Coaching fees'),H('In person'),H('Online worldwide'),T('₹700'),T('₹2,000–₹7,000'),L('Arrange payment on WhatsApp'),L('Ask about private coaching rates')])
+mobile(publicSite, '/', 'Public homepage', 'Chanakkya Chess Academy')
+mobile(publicSite, '/plans', 'Pricing page', 'Coaching fees')
 publicAccess(publicSite, '/plans', 'Invest in Your Chess Excellence', ['student', 'coach', 'admin'])
 mobile(publicSite, '/contact', 'Admissions on a phone', 'Send us an Inquiry')
 mobile(publicSite, '/register', 'New learner registration', 'Create an Account')
-interact(publicSite, '/plans', 'Class packs switch away from memberships', 'Click Pay-Per-Class Sessions and inspect the single-session offer.', H('Single 1-on-1 Class'), press('Pay-Per-Class Sessions'))
+surface(publicSite, '/plans', 'Contact the coach', [L('Call +91 96292 23331')])
 
 const publicLearning = module(33, 'Public curriculum, competitions and school news', 'content', 'guest')
-surface(publicLearning, '/courses', 'Curriculum catalog', [T('Free Chess Orientation'), T('Beginner Training Sampler'), T('Intermediate Training Sampler'), T('Advanced Training Sampler')])
-surface(publicLearning, '/courses', 'Course library', [H('Chess Courses'), H('Foundations of Chess'), H('Complete Tactical Mastery'), H('Dynamic Opening Repertoire'), H('Grandmaster Endgames')])
-surface(publicLearning, '/courses/free-chess-orientation', 'Free orientation course', [H('Free Chess Orientation'), T('Sample lessons'), T('Board setup')])
-surface(publicLearning, '/video-classes', 'Recorded lesson library', [L('Board setup · Playback demo'), L('Rook endings · Member playback demo'), L('Active rook technique · Intermediate demo'), L('Rapid endgame decisions · Advanced demo')])
+surface(publicLearning, '/courses', 'Curriculum catalog', [T('Structured learning paths from Chanakkya Chess Academy'), H('Courses Coming Soon'), T('Our structured course library is being prepared'), L('Browse Video Classes Instead')])
+surface(publicLearning, '/courses', 'Course library', [H('Chess Courses')])
+surface(publicLearning, '/video-classes', 'Video learning options', [L('Login to Access'), L('Browse Lessons'), L('View Plans'), T('Comprehensive video library')])
+surface(publicLearning, '/video-classes', 'Unpublished lessons', [H('No lessons found'), T('Try using broader terms'), B('Clear all filters')])
+for (const level of ['all', 'beginner', 'intermediate', 'advanced']) {
+  add(publicLearning, { route: '/video-classes', title: 'Video difficulty filter selects ' + level,
+    action: 'Choose ' + level + ' in the difficulty list.', expected: 'The selected level persists and the lesson results resolve.',
+    evidence: 'Record the selected difficulty and the empty library message.',
+    run: async run => {
+      const page = await stay(run, '/video-classes', 'guest')
+      const select = page.locator('select').filter({ has: page.locator('option[value="all"]') }).first()
+      await select.selectOption(level)
+      await expect(select).toHaveValue(level)
+      await expect.poll(() => new URL(page.url()).searchParams.get('difficulty')).toBe(level === 'all' ? null : level)
+      await visible(page, 'heading', 'No lessons found')
+      return pass('Selected ' + level + ' and saw the empty library state.')
+    } })
+}
 surface(publicLearning, '/video-classes', 'Video browsing controls', [H('Master Chess with Video Lessons'), B('All Categories'), B('Opening'), B('Middlegame'), B('Endgame'), B('Tactics'), B('Strategy'), B('Analysis'), P('What would you like to learn today?')])
-surface(publicLearning, '/posts', 'Public school articles', [H('Articles & Chess Insights'), H('5 Tactical Patterns Every Junior Chess Player Must Master'), H('Preparing Your Child for Their First Rated Tournament'), H('Why Endgame Mastery Wins More Games Than Opening Tricks'), H('Tournament Clock Management & Composure Under Pressure')])
+surface(publicLearning, '/posts', 'Public school articles', [H('Articles & Chess Insights'), H('Articles Coming Soon'), T('Our coaches are preparing new strategy guides'), L('Explore Courses'), L('Solve Daily Puzzle')])
 surface(publicLearning, '/search', 'Public site search', [H('Search'), P('Search')])
-interact(publicLearning, '/video-classes', 'Video search finds the Intermediate demo lesson', 'Enter the first words of Active rook technique in the video search field.', L('Active rook technique · Intermediate demo'), fill('What would you like to learn today?', 'Active rook technique'))
-surface(publicLearning, '/tournaments', 'Public tournament calendar', [L('Riverside Junior Rapid')])
-surface(publicLearning, '/tournaments/riverside-junior-rapid', 'Public rapid event', [H('Riverside Junior Rapid')])
-navigate(publicLearning, '/courses', 'Course catalog', '/courses/free-chess-orientation', 'Free Chess Orientation')
+add(publicLearning, { route: '/video-classes', title: 'Search and clear an unmatched video query',
+  action: 'Search for an unpublished lesson, then clear all filters.', expected: 'The empty response appears and clearing resets the search.',
+  evidence: 'Record the search text before and after reset.',
+  run: async run => {
+    const page = await run.visit('/video-classes')
+    const input = page.getByPlaceholder('What would you like to learn today?')
+    await input.fill('Unpublished QA lesson')
+    await expect(input).toHaveValue('Unpublished QA lesson')
+    await visible(page, 'heading', 'No lessons found')
+    await page.getByRole('button', { name: 'Clear all filters' }).click()
+    await expect(input).toHaveValue('')
+    return pass('Video search accepted the query and Clear all filters reset it.')
+  } })
+surface(publicLearning, '/tournaments', 'Public tournament calendar', [L('Riverside Junior Rapid')], 'student')
+surface(publicLearning, '/tournaments/riverside-junior-rapid', 'Public rapid event', [H('Riverside Junior Rapid')], 'student')
+navigate(publicLearning, '/courses', 'Course catalog', '/video-classes', 'Browse Video Classes Instead')
 publicAccess(publicLearning, '/courses/free-chess-orientation', 'Free Chess Orientation', ['student', 'coach', 'admin'])
 publicAccess(publicLearning, '/tournaments/riverside-junior-rapid', 'Riverside Junior Rapid', ['student', 'coach', 'admin'])
 publicAccess(publicLearning, '/posts', 'Articles & Chess Insights', ['student', 'coach', 'admin'])
@@ -331,19 +362,19 @@ mobile(publicLearning, '/video-classes', 'Recorded video catalog', 'Master Chess
 const chessTools = module(34, 'Public board tools, games and practice', 'chess', 'guest')
 surface(chessTools, '/puzzles', 'Daily puzzle practice', [B('Reset'), B('Hint'), B('View Solution & Walkthrough'), B('Mute board sound effects')])
 surface(chessTools, '/fen-converter', 'FEN and PGN studio', [A('Game notation (PGN)'), B('Load PGN'), B('Mute board sound effects')])
-surface(chessTools, '/games', 'Tournament game explorer', [H('Tournament & Student Games'), B('Popular Tournaments'), B('Student Games'), B('Masterclasses'), B('Saved'), P('Search player, opening, event'), B('1-0'), B('0-1'), L('Review Chess.com or Lichess games')])
-surface(chessTools, '/games/external', 'External game review entry point', [H('Review external games'), L('Games archive'), L('Sign in to review games')])
+surface(chessTools, '/games', 'Tournament game explorer', [H('Tournament & Student Games'), B('Popular Tournaments'), B('Student Games'), B('Masterclasses'), B('Saved'), P('Search player, opening, event'), B('1-0'), B('0-1'), L('Review Chess.com or Lichess games')], 'student')
+surface(chessTools, '/games/external', 'External game review entry point', [H('Review external games'), L('Games archive'), T('Practice today')], 'student')
 surface(chessTools, '/fen-converter', 'Position editor controls', [H('Board Editor & Position Analysis'), H('AI Grandmaster Breakdown'), H('Import PGN'), B('Undo'), B('Redo'), B('Initial Board'), B('Clear Board'), B('Copy FEN'), T('Free Edit Mode'), P('Paste or type FEN string here'), L('Lichess Analysis'), L('Lichess Editor')])
-surface(chessTools, '/play', 'Friend game lobby', [H('Play Chess with a Friend'), H('Choose Time Control'), H('Select Your Color'), H('Your Player Name'), B('Standard rapid match'), B('5 min + 3 sec increment'), B('Pure analysis'), P('Enter your name or handle'), L('Play against Stockfish')])
-surface(chessTools, '/play/computer', 'Computer game lobby', [H('Play against Stockfish'), A('Opponent'), A('Play as'), A('Stockfish level'), B('Start game'), L('Play with a friend')])
+surface(chessTools, '/play', 'Friend game lobby', [H('Play Chess with a Friend'), H('Choose Time Control'), H('Select Your Color'), H('Your Player Name'), B('Standard rapid match'), B('5 min + 3 sec increment'), B('Pure analysis'), P('Enter your name or handle'), L('Play against Stockfish')], 'student')
+surface(chessTools, '/play/computer', 'Computer game lobby', [H('Play against Stockfish'), A('Opponent'), A('Play as'), A('Stockfish level'), B('Start game'), L('Play with a friend')], 'student')
 surface(chessTools, '/leaderboard', 'Academy standings', [H('Academy Leaderboard'), H('Puzzle Champions'), H('Attendance Stars')])
-interact(chessTools, '/games', 'Game explorer finds the seeded Catalan opening', 'Search the tournament and student game archive for Catalan Opening.', L('Catalan Opening'), fill('Search player, opening, event', 'Catalan Opening'))
+interact(chessTools, '/games', 'Game explorer finds the seeded Catalan opening', 'Search the tournament and student game archive for Catalan Opening.', L('Catalan Opening'), fill('Search player, opening, event', 'Catalan Opening'), 'student')
 interact(chessTools, '/fen-converter', 'Board flip changes the orientation label', 'Click Flip (White) in the position editor.', B('Flip (Black)'), press('Flip (White)'))
 interact(chessTools, '/puzzles', 'Puzzle sound toggle announces the new preference', 'Mute puzzle board sound and observe the inverse control.', B('Enable board sound effects'), press('Mute board sound effects'), chessTools.role, press('Enable board sound effects'))
-navigate(chessTools, '/play', 'Friend lobby', '/play/computer', 'Play against Stockfish')
-navigate(chessTools, '/play/computer', 'Computer lobby', '/play', 'Play with a friend')
-navigate(chessTools, '/games', 'Game archive', '/games/external', 'Review external games')
-mobile(chessTools, '/play', 'Friend game lobby', 'Play Chess with a Friend')
+navigate(chessTools, '/play', 'Friend lobby', '/play/computer', 'Play against Stockfish', 'student')
+navigate(chessTools, '/play/computer', 'Computer lobby', '/play', 'Play with a friend', 'student')
+navigate(chessTools, '/games', 'Game archive', '/games/external', 'Review external games', 'student')
+mobile(chessTools, '/play', 'Friend game lobby', 'Play Chess with a Friend', 'student')
 
 const learner = module(35, 'Student portal overview, navigation and personal learning', 'academy', 'student')
 surface(learner, '/dashboard', 'Student learning overview', [H('Student Dashboard'), H('My Batches'), H('Homework'), H('Game Reviews'), H('Practice & Play'), H('Daily Puzzle'), H('Play a Friend'), H('Video Classes'), H('Games Explorer'), H('Payment settings'), H('Upcoming 1-on-1 Classes'), H('Advanced Training Sampler'), T('Riverside Foundations'), T('Westside Endgame Workshop'), T('Online Rapid Preparation'), B('Active'), B('Reviewed'), B('All (6)'), A('Preferred payment region'), L('Live Attendance')])
@@ -400,7 +431,7 @@ const access = module(44, 'Public policies, private-route handoffs and responsiv
 surface(access, '/privacy', 'Privacy policy disclosures', [H('Privacy Policy'), H('Information We Collect'), H('Payment Processing Security'), H('Cookies and Local Storage'), H('Data Retention & Student Rights'), L('Back to Home')])
 surface(access, '/terms', 'Academy terms', [H('Terms of Service'), H('Eligibility and Minor Registration'), H('Subscription Plans, Billing & Payment Options'), H('Fair Play & Anti-Cheating Regulations')])
 surface(access, '/refund-policy', 'Refund terms', [H('Refund & Cancellation Policy'), H('Coaching Sessions Rescheduling & Cancellations'), H('Processing of Approved Refunds'), H('Support Inquiries')])
-surface(access, '/achievements', 'Public achievement showcase', [H('Student Achievements'), H('International Youth Online Blitz Winner'), H('State Under-14 Open Champion'), H('FIDE 1700 Rating Milestone Achieved')])
+surface(access, '/achievements', 'Public achievement showcase', [H('Student Achievements'), T('Jananisree Lokeshkumar'), T('Under-7 state and national player'), T('Our players in Canada')])
 for (const [route, role, destination] of [
   ['/dashboard/quizzes', 'guest', '/login'], ['/dashboard/fees', 'guest', '/login'],
   ['/dashboard/book-session', 'coach', '/coach'], ['/dashboard/attendance', 'admin', '/management'],

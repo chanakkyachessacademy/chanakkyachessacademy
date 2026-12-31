@@ -207,8 +207,10 @@ function navigate(control: string, destination: RegExp): Interaction {
     action: `Activate ${control} on the current page.`,
     expected: `Chromium opens the local destination matching ${destination.source}.`,
     run: async (page, target) => {
+      const before = new URL(page.url()).origin
       await target.click()
-      await expect(page).toHaveURL(url => url.origin === base && destination.test(url.pathname), { timeout: 20000 })
+      await expect.poll(() => new URL(page.url()).pathname, { timeout: 30000 }).toMatch(destination)
+      verify(new URL(page.url()).origin === before, 'Navigation left the academy domain.')
     },
   }
 }
@@ -255,13 +257,13 @@ function choice(control: string, option: string | number): Interaction {
 }
 
 const publicUX = group(51, 'Public discovery and enrollment UX', 'content', 'guest', [
-  { route: '/', area: 'Academy home', control: 'Explore Courses', target: link('Explore Courses'), interaction: navigate('Explore Courses', /^\/courses$/) },
+  { route: '/', area: 'Academy home', control: 'Classes & fees', target: link('Classes & fees'), interaction: navigate('Classes & fees', /^\/plans$/) },
   { route: '/contact', area: 'Admissions inquiry', control: 'detailed message', target: label('Detailed Message'), interaction: enterText('Detailed message', 'Can my child try the weekend class?') },
-  { route: '/courses', area: 'Course library', control: 'Free Chess Orientation', target: link(/Free Chess Orientation/i), interaction: navigate('Free Chess Orientation', /^\/courses\/[^/]+$/), demo: true },
+  { route: '/courses', area: 'Course library', control: 'Browse Video Classes Instead', target: link(/Browse Video Classes Instead/i), interaction: navigate('Browse Video Classes Instead', /^\/video-classes$/) },
   { route: '/video-classes', area: 'Video catalog', control: 'lesson search', target: byRole('textbox', /search|what would/i), interaction: enterText('Lesson search', 'Endgame') },
-  { route: '/plans', area: 'Pricing', control: 'Yearly Billing', target: button('Yearly Billing'), interaction: reveal('Yearly Billing', 'The annual payment qualifier appears in the pricing cards.', page => firstVisible(page.getByText('Billed annually', { exact: false }))) },
-  { route: '/tournaments', area: 'Tournament hub', control: 'Riverside Junior Rapid', target: link(/Riverside Junior Rapid/i), interaction: navigate('Riverside Junior Rapid', /^\/tournaments\/[^/]+$/), demo: true },
-  { route: '/games', area: 'Game explorer', control: 'Review Chess.com or Lichess games', target: link('Review Chess.com or Lichess games'), interaction: navigate('Review Chess.com or Lichess games', /^\/games\/external$/) },
+  { route: '/branches', area: 'Branch footer', control: 'Daily Puzzle & Tactics', target: link(/Daily Puzzle & Tactics/i), interaction: navigate('Daily Puzzle & Tactics', /^\/puzzles$/) },
+  { route: '/', area: 'Public achievements', control: 'View all achievements', target: link(/View all achievements/i), interaction: navigate('View all achievements', /^\/achievements$/) },
+  { route: '/', area: 'Guest sign-in', control: 'Play chess', target: link(/Play chess/i), interaction: navigate('Play chess', /^\/login$/) },
 ])
 
 const studentUX = group(52, 'Student and guardian daily task UX', 'academy', 'student', [
@@ -340,8 +342,8 @@ const sharedUX = group(55, 'Sign-in, reference and chess tool UX', 'auth', 'gues
   { route: '/register', area: 'Registration', control: 'Full Name', target: label('Full Name'), interaction: enterText('Full Name', 'Sample learner') },
   { route: '/privacy', area: 'Privacy policy', control: 'Back to Home', target: link('Back to Home'), interaction: navigate('Back to Home', /^\/$/) },
   { route: '/posts', area: 'Article archive', control: 'Search Archive', target: link('Search Archive'), interaction: navigate('Search Archive', /^\/search$/) },
-  { route: '/play', area: 'Chess lobby', control: 'Play against Stockfish', target: link('Play against Stockfish'), interaction: navigate('Play against Stockfish', /^\/play\/computer$/) },
-  { route: '/play/computer', area: 'Computer game setup', control: 'Play as', target: label('Play as'), interaction: choice('Play as', 'Black') },
+  { route: '/', area: 'Academy shortcuts', control: 'Meet the team', target: link(/Meet the team/i), interaction: navigate('Meet the team', /^\/coaches$/) },
+  { route: '/', area: 'Academy training', control: 'Courses', target: link(/Courses/i), interaction: navigate('Courses', /^\/courses$/) },
   { route: '/dashboard', area: 'Free learner home', control: 'Tactical Puzzles', target: link(/Tactical Puzzles/i), interaction: navigate('Tactical Puzzles', /^\/puzzles$/), role: 'free', demo: true },
 ])
 

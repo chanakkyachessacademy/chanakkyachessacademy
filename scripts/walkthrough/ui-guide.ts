@@ -138,12 +138,12 @@ const fieldID = (id: string): Target => page => page.locator(`#${id}`)
 
 const publicUI = module(46, 'Public website responsive and keyboard UI', 'content', 'guest')
 responsive(publicUI, [
-  ['/', 'Academy homepage', heading('Forge Your Mind')], ['/login', 'Public sign-in', heading('Welcome Back')],
+  ['/', 'Academy homepage', heading('Chanakkya Chess Academy')], ['/login', 'Public sign-in', heading('Welcome Back')],
   ['/register', 'Learner registration', heading('Create an Account')], ['/contact', 'Admission inquiry', heading('Send us an Inquiry')],
-  ['/plans', 'Pricing selection', heading('Invest in Your Chess Excellence')], ['/courses', 'Course library', heading('Chess Courses')],
-  ['/video-classes', 'Video catalog', heading('Master Chess with Video Lessons')], ['/tournaments', 'Tournament catalog', heading('Chess Tournaments Hub')],
-  ['/puzzles', 'Puzzle archive', heading('Puzzle Archive')], ['/games', 'Chess game explorer', heading('Tournament & Student Games')],
-  ['/fen-converter', 'FEN position editor', heading('Board Editor & Position Analysis')], ['/play', 'Friend game lobby', heading('Play Chess with a Friend')],
+  ['/plans', 'Pricing selection', heading('Coaching fees')], ['/courses', 'Course library', heading('Chess Courses')],
+  ['/video-classes', 'Video catalog', heading('Master Chess with Video Lessons')], ['/events', 'Events calendar', heading('Upcoming Tournaments & Events')],
+  ['/puzzles', 'Puzzle archive', heading('Puzzle Archive')], ['/resources', 'Worksheets', heading('Practice worksheets')],
+  ['/fen-converter', 'FEN position editor', heading('Board Editor & Position Analysis')], ['/coaches', 'Coaches', heading('Meet the coaching team')],
 ])
 tabOrder(publicUI, '/login', 'email', fieldID('email'), 'password', fieldID('password'))
 tabOrder(publicUI, '/login', 'password', fieldID('password'), 'email', fieldID('email'), { backward: true })
@@ -169,21 +169,28 @@ scenario(publicUI, '/contact', 'Malformed email raises inline feedback before se
     await page.keyboard.press('Tab')
     await shown(page.getByText(/valid email address/i).first())
   })
-showAfter(publicUI, '/plans', 'The five-class pack is available after keyboard switching', 'Pay-Per-Class Sessions', button('Pay-Per-Class Sessions'), text('5-Class Coaching Pack'), { keyboard: true })
-showAfter(publicUI, '/plans', 'The ten-class pack is available after keyboard switching', 'Pay-Per-Class Sessions', button('Pay-Per-Class Sessions'), text('10-Class Master Pack'), { keyboard: true })
-scenario(publicUI, '/plans', 'Monthly billing removes the annual payment qualifier', 'Switch to Monthly Billing with the keyboard and inspect the plan prices.', 'Monthly plan cards appear and the Billed annually qualifier is hidden.', async (page, run) => {
-  await enter(button('Monthly Billing'))(page, run)
-  await shown(button('Enroll in Beginner')(page))
-  await expect(text('Billed annually')(page)).toBeHidden()
+for(const [label,href] of [['Arrange payment on WhatsApp','https://wa.me/919629223331'],['Call +91 96292 23331','tel:+919629223331']]){
+ scenario(publicUI,'/plans',label+' keyboard access','Focus '+label+' and check its address.', 'The link receives focus and targets '+href,async page=>{
+ const target=page.locator('main').getByRole('link',{name:label,exact:true})
+ await target.focus()
+ await expect(target).toBeFocused()
+ await expect(target).toHaveAttribute('href',href)
+ })
+}
+scenario(publicUI,'/plans','Monthly coaching only','Inspect the coaching fees section.','Two monthly choices with no class packs or prepaid tiers.',async page=>{
+ await expect(page.locator('#pricing h3')).toHaveCount(2)
+ await expect(page.locator('#pricing')).not.toContainText(/annual|membership|class pack/i)
 })
 fillResult(publicUI, '/video-classes', 'Unmatched video search shows the empty-state message', hint('What would you like to learn today'), 'qa-no-such-chess-lesson', heading('No lessons found'))
-scenario(publicUI, '/video-classes', 'Clearing a video search restores the sample lesson cards', 'Search for an unmatched phrase, then clear the input.', 'The empty state gives way to the beginner playback demo card.', async page => {
+scenario(publicUI, '/video-classes', 'Clearing the lesson search removes the query from the address bar', 'Search for an unmatched phrase, then clear the input.', 'The search field and the q URL parameter are both cleared.', async page => {
   const input = hint('What would you like to learn today')(page)
   await input.fill('qa-no-such-chess-lesson')
   await shown(heading('No lessons found')(page))
+  await expect.poll(() => new URL(page.url()).searchParams.get('q')).toBe('qa-no-such-chess-lesson')
   await input.clear()
-  await shown(link('Board setup · Playback demo')(page))
-}, { demo: true })
+  await expect(input).toHaveValue('')
+  await expect.poll(() => new URL(page.url()).searchParams.has('q')).toBe(false)
+})
 showAfter(publicUI, '/fen-converter', 'Keyboard board flip announces the Black orientation', 'Flip (White)', button('Flip (White)'), button('Flip (Black)'), { keyboard: true })
 showAfter(publicUI, '/puzzles', 'Keyboard sound toggle offers to restore sound', 'Mute board sound effects', button('Mute board sound effects'), button('Enable board sound effects'), { keyboard: true })
 
@@ -597,7 +604,8 @@ for (const [route, area, role] of [
       const selected = original === 'dark' ? 'light' : 'dark'
       await enter(theme)(page, run)
       await expect(html).toHaveAttribute('data-theme', selected)
-      await page.reload()
+      await page.reload({ waitUntil: 'domcontentloaded', timeout: 60000 })
+      if (role === 'guest') await page.locator('header[data-interactive="true"]').waitFor({ timeout: 45000 })
       await expect(html).toHaveAttribute('data-theme', selected)
       await enter(theme)(page, run)
       await expect(html).toHaveAttribute('data-theme', original!)

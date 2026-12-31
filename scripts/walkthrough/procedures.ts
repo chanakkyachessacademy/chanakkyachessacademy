@@ -409,14 +409,14 @@ const guideChecks: Record<string, Check | Supervised> = {
     return pass('Student returned to the Student Dashboard with a role notice and no Admin controls.')
   },
   '11-1': async (r) => {
-    const p = await r.visit('/#contact')
+    const p = await r.visit('/contact')
     const form = p.locator('#contact form')
     for (const id of ['name', 'email', 'phone', 'subject', 'message'])
       await expect(form.locator('#' + id)).toBeVisible()
-    return pass('Homepage inquiry form displayed all five labeled controls.')
+    return pass('Contact page inquiry form displayed all five labeled controls.')
   },
   '11-2': async (r) => {
-    const p = await r.visit('/#contact')
+    const p = await r.visit('/contact')
     const f = p.locator('#contact form')
     await f.locator('#email').fill('invalid-email')
     await f.locator('[type=submit]').click()
@@ -496,13 +496,21 @@ const guideChecks: Record<string, Check | Supervised> = {
         /<(?:sitemapindex|urlset)[\s>]/.test(await map.text()),
       'Missing robots directives or XML sitemap.',
     )
+    const origin = new URL(map.url()).origin
+    if (r.name === 'public-browser') {
+      const page = await r.visit('/')
+      const canonical = await page.locator('link[rel="canonical"]').getAttribute('href')
+      verify(canonical && new URL(canonical).href === origin + '/', 'Incorrect home canonical: ' + canonical)
+      const sitemaps = [...(await robots.text()).matchAll(/^Sitemap:\s*(\S+)/gim)].map(m => new URL(m[1]))
+      verify(sitemaps.some(url => url.pathname === '/sitemap.xml') && sitemaps.every(url => url.origin === origin), 'Incorrect sitemap domain in robots.txt')
+    }
     const paths = new Set<string>()
     const collect = (xml:string) => [...xml.matchAll(/<loc>([^<]+)<\/loc>/g)].map(match => new URL(match[1]))
     const main = await map.text()
     const links = collect(main)
     if (main.includes('<sitemapindex')) {
       for (const child of links) {
-        if (child.origin !== new URL(base).origin) {
+        if (child.origin !== new URL(map.url()).origin) {
           return { outcome: 'Blocked', evidence: 'Robots and sitemap XML were available. A sitemap generated for this local origin is required to verify child URLs.' }
         }
         const response = await api.get(child.pathname)
@@ -510,7 +518,7 @@ const guideChecks: Record<string, Check | Supervised> = {
         for (const url of collect(await response.text())) paths.add(url.pathname.replace(/\/$/, '') || '/')
       }
     } else for (const url of links) paths.add(url.pathname.replace(/\/$/, '') || '/')
-    const required = ['/', '/puzzles', '/fen-converter', '/games', '/plans', '/tournaments', '/video-classes', '/achievements']
+    const required = ['/', '/puzzles', '/fen-converter', '/branches', '/plans', '/events', '/video-classes', '/achievements']
     const missing = required.filter(route => !paths.has(route))
     verify(!missing.length, 'Sitemap omitted public routes: ' + missing.join(', '))
     for (const route of required) verify((await api.get(route)).status() === 200, 'Public sitemap route failed: ' + route)

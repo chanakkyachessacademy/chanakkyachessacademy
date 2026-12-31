@@ -399,3 +399,44 @@ function expectedPhotos() {
 
   return photos
 }
+
+const launch = group('Chanakkya custom domain and admissions')
+for (const [route, copy] of [
+  ['/coaches', 'Senior State Arbiter'],
+  ['/branches', 'Mullai School'],
+  ['/plans', 'Arrange payment on WhatsApp'],
+  ['/resources', 'Practice worksheets'],
+  ['/events', 'Upcoming Tournaments & Events'],
+  ['/faq', 'Frequently Asked Questions'],
+  ['/tools', 'Complete Chess Ecosystem'],
+  ['/roadmap', 'Road to Chess Mastery'],
+  ['/puzzles', 'Lichess Puzzle Racer'],
+  ['/register', 'Grandmaster Student'],
+  ['/login', 'Password'],
+]) {
+  add(
+    launch,
+    route,
+    'Check the academy page for ' + copy,
+    'Visible content includes ' + copy,
+    async (p) => {
+      const target =
+        route === '/register'
+          ? p.getByPlaceholder(copy)
+          : p.getByText(copy, { exact: false }).first()
+      await expect(target).toBeVisible({ timeout: 15000 })
+    },
+  )
+}
+for (const route of ['/play', '/games', '/games/external', '/tournaments', '/resources']) {
+  add(
+    launch,
+    route,
+    'Check guest access to ' + route,
+    'Guest sees the sign-in path without protected content',
+    async (p) => {
+      if (route === '/resources') await expect(p.locator('main a[href*="/login"]')).toBeVisible()
+      else await expect(p).toHaveURL(/\/login\?redirect=/)
+    },
+  )
+}

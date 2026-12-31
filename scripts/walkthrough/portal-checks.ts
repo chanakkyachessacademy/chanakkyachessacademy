@@ -10,7 +10,7 @@ const expect = playwrightExpect.configure({ timeout: 20_000 })
 const home = { student: '/dashboard', coach: '/coach', admin: '/management' } as const
 const entry = { student: '/dashboard/fees', coach: '/coach/schedule', admin: '/admin/branch-schedules' } as const
 const wrongRole = 'This page is available to a different account role.'
-const publicPages = ['/', '/courses', '/video-classes', '/games', '/puzzles', '/tournaments', '/plans', '/contact', '/privacy', '/terms']
+const publicPages = ['/', '/courses', '/video-classes', '/branches', '/puzzles', '/events', '/plans', '/contact', '/privacy', '/terms']
 const requestHeaders = { Origin: base }
 
 async function onPath(page: Page, path: string) {
@@ -18,10 +18,10 @@ async function onPath(page: Page, path: string) {
 }
 
 async function publicPage(page: Page, route: string) {
-  const response = await page.goto(route, { waitUntil: 'domcontentloaded' }).catch(() => null)
+  const response = await page.goto(route, { waitUntil: 'domcontentloaded', timeout: 60000 })
   verify(response?.ok(), 'Public page ' + route + ' did not return a successful response.')
-  await onPath(page, route)
-  await expect(page.getByRole('heading', { level: 1 }).first(), 'Public page heading at ' + route).toBeVisible()
+  verify(new URL(page.url()).pathname === route, 'Expected ' + route + ', got ' + page.url())
+  await expect(page.getByRole('heading', { level: ['/branches','/plans'].includes(route) ? 2 : 1 }).first(), 'Public page heading at ' + route).toBeVisible()
 }
 
 async function navigate(page: Page, route: string) {

@@ -59,9 +59,9 @@ async function matchingPuzzle(p: Page, reference: Page) {
   const fen = await p.getByTestId('chessboard').getAttribute('data-position')
   if (!fen) return
   const position = new Chess(fen).fen().split(' ').slice(0, 2).join(' ')
-  const response = await reference.request.get('/api/daily-puzzles?limit=100&depth=0', {headers:{Origin:base}})
+  const response = await reference.request.get('/api/daily-puzzles?limit=100&depth=0')
   const data = await response.json()
-  for (const row of [...(data.docs ?? []), ...DUMMY_PUZZLES]) {
+  for (const row of [...(data.docs ?? []).filter((row: {solutionPgn?:string})=>row.solutionPgn), ...DUMMY_PUZZLES]) {
     const game = new Chess(row.fen)
     if (game.fen().split(' ').slice(0, 2).join(' ') === position)
       return {
@@ -76,7 +76,7 @@ async function matchingPuzzle(p: Page, reference: Page) {
 }
 async function puzzleMove(run: Run, mode: 'illegal' | 'correct' | 'wrong' | 'solve') {
   let p = await puzzle(run)
-  if (mode === 'solve') {
+  if (mode === 'solve' && run.name !== 'public-browser') {
     const data = await (await (await run.page('admin')).request.get('/api/daily-puzzles?limit=100&depth=0', {headers:{Origin:base}})).json()
     const mate = data.docs?.find(
       (row: { solutionPgn: string; puzzleDate: string }) =>
@@ -86,7 +86,7 @@ async function puzzleMove(run: Run, mode: 'illegal' | 'correct' | 'wrong' | 'sol
     p = await run.visit('/puzzles?date=' + mate.puzzleDate.slice(0, 10))
     await expect(p.getByTestId('chessboard')).toHaveAttribute('data-position', new Chess(mate.fen).fen(), { timeout: 20000 })
   }
-  const fixture = await matchingPuzzle(p, await run.page('admin'))
+  const fixture = await matchingPuzzle(p, run.name === 'public-browser' ? p : await run.page('admin'))
   if (!fixture) return blocked('Displayed board has no matching dated puzzle fixture.')
   const { game, line } = fixture
   const expectedPieces = game.board().flat().flatMap(piece => piece
@@ -141,7 +141,7 @@ async function puzzleMove(run: Run, mode: 'illegal' | 'correct' | 'wrong' | 'sol
 export const chessChecks: Record<string, Check> = {
   '2-1': async (r) => {
     const p = await puzzle(r)
-    const f = await matchingPuzzle(p, await r.page('admin'))
+    const f = await matchingPuzzle(p, r.name === 'public-browser' ? p : await r.page('admin'))
     if (!f) return partial('64 squares rendered; fixture orientation unverified.')
     const color = f.game.turn() === 'w' ? 'white' : 'black'
     await expect(p.getByTestId('chessboard')).toHaveAttribute('data-orientation', color)

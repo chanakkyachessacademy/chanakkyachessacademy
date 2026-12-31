@@ -2,11 +2,13 @@
 
 ## Chanakkya browser checks
 
-The guide includes 1,409 inherited workflows and 500 Chanakkya checks. Use the local guide at http://localhost:3000/test-guide for the full checklist. Production does not expose the guide.
+The guide includes 1,409 inherited workflows and 516 Chanakkya checks (1,925 total). Use the local guide at http://localhost:3000/test-guide for the full checklist. Production does not expose the guide.
 
 - Modules 66 to 69 check the 84 gallery items for preview loading, caption association, full image loading and navigation. The expected order and captions come from the approved gallery snapshot.
 - Modules 70 to 73 repeat 41 homepage and admissions checks at 360, 390, 768 and 1440 pixels. Trial responses are simulated in the browser. No enquiry is saved and no WhatsApp message is sent.
-- Run `pnpm test:chanakkya --academy-only` for the 500 checks and `pnpm test:chanakkya --legacy-only` for the inherited guest subset. Both use installed Chrome and the academy production URL. Outputs are `test-results/chanakkya/academy.json` and `legacy.json`. Run `pnpm test:chanakkya` for a combined run in `results.json`. A failed expectation gives a nonzero exit code. Older checks include local fixture titles that can be absent in production.
+- Module 74 checks public pages, admissions entry points, private route redirects and worksheet access at https://www.chanakkyachessacademy.in. For a real submission, use a fresh synthetic student and verify the trial receipt, account creation, login and dashboard separately. Do not send WhatsApp messages.
+- Run `pnpm test:chanakkya --academy-only` for the 516 checks and `pnpm test:chanakkya --legacy-only` for the inherited guest subset. Both use installed Chrome and the academy production URL. Outputs are `test-results/custom-domain/academy.json` and `public.json`. Run `pnpm test:chanakkya` for a combined run in `results.json`. A failed expectation gives a nonzero exit code. Modules 33 and 44 cover the current empty course, video and article libraries and the approved achievement gallery. Update the empty-state checks when the academy publishes lessons or articles.
+- Run `pnpm exec tsx scripts/walkthrough/chanakkya-core.ts` for selected public workflows including canonical, robots and sitemap verification. Use QA_CORE_IDS with space-separated IDs for focused checks. Set QA_PUBLIC_IDS to comma-separated IDs with --legacy-only for a guest rerun. Staff, payment and destructive cases belong in the isolated local suite.
 - Keep role-based, payment, messaging and database checks on disposable local fixtures. Run `pnpm test:walkthrough --coverage` for mapping validation only.
 
 ### Daily game activity demo (module 65)
@@ -235,7 +237,7 @@ Open each linked check to record its outcome and evidence. Use `pnpm test:walkth
 **[19-1](http://localhost:3000/test-guide/session?step=19-1) Can a guest browse without signing in?**
 
 - **Role and start.** Guest at `/`.
-- **Action.** Open Home, Courses, Video Classes, Games, Puzzles, Tournaments, Plans, Contact, Privacy, and Terms in a signed-out browser.
+- **Action.** Open Home, Courses, Video Classes, Branches, Puzzles, Events, Plans, Contact, Privacy, and Terms in a signed-out browser.
 - **Expected.** Each page displays a public heading at its original URL.
 - **Evidence.** Record the URLs checked and any sign-in prompt.
 
@@ -1179,96 +1181,96 @@ For a local walkthrough, open module 31 in `/test-guide` on the client demo, or 
 
 ### Module 32 — Public academy, enrollment and site information
 
-**[32-1](http://localhost:3000/test-guide/session?step=32-1) Academy homepage shows A Complete Chess Ecosystem**
+**[32-1](http://localhost:3000/test-guide/session?step=32-1) Chess tools shows A Complete Chess Ecosystem**
 
-- **Role and start.** Guest at `/`.
-- **Action.** Open / and locate the A Complete Chess Ecosystem heading.
+- **Role and start.** Guest at `/tools`.
+- **Action.** Open /tools and locate the A Complete Chess Ecosystem heading.
 - **Expected.** The A Complete Chess Ecosystem heading is visible on the page for this role.
 - **Evidence.** Record the visible A Complete Chess Ecosystem heading.
 
-**[32-2](http://localhost:3000/test-guide/session?step=32-2) Academy homepage shows The Road to Chess Mastery**
+**[32-2](http://localhost:3000/test-guide/session?step=32-2) Learning roadmap shows The Road to Chess Mastery**
 
-- **Role and start.** Guest at `/`.
-- **Action.** Open / and locate the The Road to Chess Mastery heading.
+- **Role and start.** Guest at `/roadmap`.
+- **Action.** Open /roadmap and locate the The Road to Chess Mastery heading.
 - **Expected.** The The Road to Chess Mastery heading is visible on the page for this role.
 - **Evidence.** Record the visible The Road to Chess Mastery heading.
 
-**[32-3](http://localhost:3000/test-guide/session?step=32-3) Academy homepage shows Beginner Foundations**
+**[32-3](http://localhost:3000/test-guide/session?step=32-3) Learning roadmap shows Beginner Foundations**
 
-- **Role and start.** Guest at `/`.
-- **Action.** Open / and locate the Beginner Foundations heading.
+- **Role and start.** Guest at `/roadmap`.
+- **Action.** Open /roadmap and locate the Beginner Foundations heading.
 - **Expected.** The Beginner Foundations heading is visible on the page for this role.
 - **Evidence.** Record the visible Beginner Foundations heading.
 
-**[32-4](http://localhost:3000/test-guide/session?step=32-4) Academy homepage shows Intermediate Tactician**
+**[32-4](http://localhost:3000/test-guide/session?step=32-4) Learning roadmap shows Intermediate Tactician**
 
-- **Role and start.** Guest at `/`.
-- **Action.** Open / and locate the Intermediate Tactician heading.
+- **Role and start.** Guest at `/roadmap`.
+- **Action.** Open /roadmap and locate the Intermediate Tactician heading.
 - **Expected.** The Intermediate Tactician heading is visible on the page for this role.
 - **Evidence.** Record the visible Intermediate Tactician heading.
 
-**[32-5](http://localhost:3000/test-guide/session?step=32-5) Academy homepage shows Advanced Strategist**
+**[32-5](http://localhost:3000/test-guide/session?step=32-5) Learning roadmap shows Advanced Strategist**
 
-- **Role and start.** Guest at `/`.
-- **Action.** Open / and locate the Advanced Strategist heading.
+- **Role and start.** Guest at `/roadmap`.
+- **Action.** Open /roadmap and locate the Advanced Strategist heading.
 - **Expected.** The Advanced Strategist heading is visible on the page for this role.
 - **Evidence.** Record the visible Advanced Strategist heading.
 
-**[32-6](http://localhost:3000/test-guide/session?step=32-6) Academy homepage shows Master / Tournament Elite**
+**[32-6](http://localhost:3000/test-guide/session?step=32-6) Learning roadmap shows Master / Tournament Elite**
 
-- **Role and start.** Guest at `/`.
-- **Action.** Open / and locate the Master / Tournament Elite heading.
+- **Role and start.** Guest at `/roadmap`.
+- **Action.** Open /roadmap and locate the Master / Tournament Elite heading.
 - **Expected.** The Master / Tournament Elite heading is visible on the page for this role.
 - **Evidence.** Record the visible Master / Tournament Elite heading.
 
-**[32-7](http://localhost:3000/test-guide/session?step=32-7) Academy homepage shows Student Analytics & Attendance**
+**[32-7](http://localhost:3000/test-guide/session?step=32-7) Academy homepage shows Meet the coaching team**
 
 - **Role and start.** Guest at `/`.
-- **Action.** Open / and locate the Student Analytics & Attendance heading.
-- **Expected.** The Student Analytics & Attendance heading is visible on the page for this role.
-- **Evidence.** Record the visible Student Analytics & Attendance heading.
+- **Action.** Open / and locate the Meet the coaching team heading.
+- **Expected.** The Meet the coaching team heading is visible on the page for this role.
+- **Evidence.** Record the visible Meet the coaching team heading.
 
-**[32-8](http://localhost:3000/test-guide/session?step=32-8) Academy homepage shows On-Demand Video Masterclasses**
-
-- **Role and start.** Guest at `/`.
-- **Action.** Open / and locate the On-Demand Video Masterclasses heading.
-- **Expected.** The On-Demand Video Masterclasses heading is visible on the page for this role.
-- **Evidence.** Record the visible On-Demand Video Masterclasses heading.
-
-**[32-9](http://localhost:3000/test-guide/session?step=32-9) Academy homepage shows Transparent Parent Progress**
+**[32-8](http://localhost:3000/test-guide/session?step=32-8) Academy homepage shows Student achievements**
 
 - **Role and start.** Guest at `/`.
-- **Action.** Open / and locate the Transparent Parent Progress heading.
-- **Expected.** The Transparent Parent Progress heading is visible on the page for this role.
-- **Evidence.** Record the visible Transparent Parent Progress heading.
+- **Action.** Open / and locate the Student achievements heading.
+- **Expected.** The Student achievements heading is visible on the page for this role.
+- **Evidence.** Record the visible Student achievements heading.
 
-**[32-10](http://localhost:3000/test-guide/session?step=32-10) Academy homepage shows Learn from a Master**
-
-- **Role and start.** Guest at `/`.
-- **Action.** Open / and locate the Learn from a Master heading.
-- **Expected.** The Learn from a Master heading is visible on the page for this role.
-- **Evidence.** Record the visible Learn from a Master heading.
-
-**[32-11](http://localhost:3000/test-guide/session?step=32-11) Academy homepage shows Upcoming Tournaments & Events**
+**[32-9](http://localhost:3000/test-guide/session?step=32-9) Academy homepage shows Our four branches**
 
 - **Role and start.** Guest at `/`.
-- **Action.** Open / and locate the Upcoming Tournaments & Events heading.
+- **Action.** Open / and locate the Our four branches heading.
+- **Expected.** The Our four branches heading is visible on the page for this role.
+- **Evidence.** Record the visible Our four branches heading.
+
+**[32-10](http://localhost:3000/test-guide/session?step=32-10) Academy homepage shows Request a trial**
+
+- **Role and start.** Guest at `/`.
+- **Action.** Open / and locate the Request a trial button.
+- **Expected.** The Request a trial button is visible on the page for this role.
+- **Evidence.** Record the visible Request a trial button.
+
+**[32-11](http://localhost:3000/test-guide/session?step=32-11) Events calendar shows Upcoming Tournaments & Events**
+
+- **Role and start.** Guest at `/events`.
+- **Action.** Open /events and locate the Upcoming Tournaments & Events heading.
 - **Expected.** The Upcoming Tournaments & Events heading is visible on the page for this role.
 - **Evidence.** Record the visible Upcoming Tournaments & Events heading.
 
-**[32-12](http://localhost:3000/test-guide/session?step=32-12) Academy homepage shows View Solution & Walkthrough**
+**[32-12](http://localhost:3000/test-guide/session?step=32-12) Puzzle archive shows Puzzle Archive**
 
-- **Role and start.** Guest at `/`.
-- **Action.** Open / and locate the View Solution & Walkthrough button.
-- **Expected.** The View Solution & Walkthrough button is visible on the page for this role.
-- **Evidence.** Record the visible View Solution & Walkthrough button.
+- **Role and start.** Guest at `/puzzles`.
+- **Action.** Open /puzzles and locate the Puzzle Archive heading.
+- **Expected.** The Puzzle Archive heading is visible on the page for this role.
+- **Evidence.** Record the visible Puzzle Archive heading.
 
-**[32-13](http://localhost:3000/test-guide/session?step=32-13) Academy homepage shows What is the recommended age for a child to start chess?**
+**[32-13](http://localhost:3000/test-guide/session?step=32-13) Frequently asked questions shows Who can join online classes?**
 
-- **Role and start.** Guest at `/`.
-- **Action.** Open / and locate the What is the recommended age for a child to start chess? button.
-- **Expected.** The What is the recommended age for a child to start chess? button is visible on the page for this role.
-- **Evidence.** Record the visible What is the recommended age for a child to start chess? button.
+- **Role and start.** Guest at `/faq`.
+- **Action.** Open /faq and locate the Who can join online classes? button.
+- **Expected.** The Who can join online classes? button is visible on the page for this role.
+- **Evidence.** Record the visible Who can join online classes? button.
 
 **[32-14](http://localhost:3000/test-guide/session?step=32-14) Sign-in form shows Welcome Back**
 
@@ -1452,67 +1454,67 @@ For a local walkthrough, open module 31 in `/test-guide` on the client demo, or 
 - **Expected.** The Send Message button is visible on the page for this role.
 - **Evidence.** Record the visible Send Message button.
 
-**[32-40](http://localhost:3000/test-guide/session?step=32-40) Pricing and membership shows Invest in Your Chess Excellence**
+**[32-40](http://localhost:3000/test-guide/session?step=32-40) Monthly coaching fees shows Coaching fees**
 
 - **Role and start.** Guest at `/plans`.
-- **Action.** Open /plans and locate the Invest in Your Chess Excellence heading.
-- **Expected.** The Invest in Your Chess Excellence heading is visible on the page for this role.
-- **Evidence.** Record the visible Invest in Your Chess Excellence heading.
+- **Action.** Open /plans and locate the Coaching fees heading.
+- **Expected.** The Coaching fees heading is visible on the page for this role.
+- **Evidence.** Record the visible Coaching fees heading.
 
-**[32-41](http://localhost:3000/test-guide/session?step=32-41) Pricing and membership shows Monthly Billing**
-
-- **Role and start.** Guest at `/plans`.
-- **Action.** Open /plans and locate the Monthly Billing button.
-- **Expected.** The Monthly Billing button is visible on the page for this role.
-- **Evidence.** Record the visible Monthly Billing button.
-
-**[32-42](http://localhost:3000/test-guide/session?step=32-42) Pricing and membership shows Yearly Billing**
+**[32-41](http://localhost:3000/test-guide/session?step=32-41) Monthly coaching fees shows In person**
 
 - **Role and start.** Guest at `/plans`.
-- **Action.** Open /plans and locate the Yearly Billing button.
-- **Expected.** The Yearly Billing button is visible on the page for this role.
-- **Evidence.** Record the visible Yearly Billing button.
+- **Action.** Open /plans and locate the In person heading.
+- **Expected.** The In person heading is visible on the page for this role.
+- **Evidence.** Record the visible In person heading.
 
-**[32-43](http://localhost:3000/test-guide/session?step=32-43) Pricing and membership shows Pay-Per-Class Sessions**
-
-- **Role and start.** Guest at `/plans`.
-- **Action.** Open /plans and locate the Pay-Per-Class Sessions button.
-- **Expected.** The Pay-Per-Class Sessions button is visible on the page for this role.
-- **Evidence.** Record the visible Pay-Per-Class Sessions button.
-
-**[32-44](http://localhost:3000/test-guide/session?step=32-44) Pricing and membership shows Enroll in Beginner**
+**[32-42](http://localhost:3000/test-guide/session?step=32-42) Monthly coaching fees shows Online worldwide**
 
 - **Role and start.** Guest at `/plans`.
-- **Action.** Open /plans and locate the Enroll in Beginner button.
-- **Expected.** The Enroll in Beginner button is visible on the page for this role.
-- **Evidence.** Record the visible Enroll in Beginner button.
+- **Action.** Open /plans and locate the Online worldwide heading.
+- **Expected.** The Online worldwide heading is visible on the page for this role.
+- **Evidence.** Record the visible Online worldwide heading.
 
-**[32-45](http://localhost:3000/test-guide/session?step=32-45) Pricing and membership shows Enroll in Intermediate**
-
-- **Role and start.** Guest at `/plans`.
-- **Action.** Open /plans and locate the Enroll in Intermediate button.
-- **Expected.** The Enroll in Intermediate button is visible on the page for this role.
-- **Evidence.** Record the visible Enroll in Intermediate button.
-
-**[32-46](http://localhost:3000/test-guide/session?step=32-46) Pricing and membership shows Enroll in Advanced**
+**[32-43](http://localhost:3000/test-guide/session?step=32-43) Monthly coaching fees shows ₹700**
 
 - **Role and start.** Guest at `/plans`.
-- **Action.** Open /plans and locate the Enroll in Advanced button.
-- **Expected.** The Enroll in Advanced button is visible on the page for this role.
-- **Evidence.** Record the visible Enroll in Advanced button.
+- **Action.** Open /plans and locate the ₹700 content.
+- **Expected.** The ₹700 content is visible on the page for this role.
+- **Evidence.** Record the visible ₹700 text.
+
+**[32-44](http://localhost:3000/test-guide/session?step=32-44) Monthly coaching fees shows ₹2,000–₹7,000**
+
+- **Role and start.** Guest at `/plans`.
+- **Action.** Open /plans and locate the ₹2,000–₹7,000 content.
+- **Expected.** The ₹2,000–₹7,000 content is visible on the page for this role.
+- **Evidence.** Record the visible ₹2,000–₹7,000 text.
+
+**[32-45](http://localhost:3000/test-guide/session?step=32-45) Monthly coaching fees shows Arrange payment on WhatsApp**
+
+- **Role and start.** Guest at `/plans`.
+- **Action.** Open /plans and locate the Arrange payment on WhatsApp link.
+- **Expected.** The Arrange payment on WhatsApp link is visible on the page for this role.
+- **Evidence.** Record the visible Arrange payment on WhatsApp link.
+
+**[32-46](http://localhost:3000/test-guide/session?step=32-46) Monthly coaching fees shows Ask about private coaching rates**
+
+- **Role and start.** Guest at `/plans`.
+- **Action.** Open /plans and locate the Ask about private coaching rates link.
+- **Expected.** The Ask about private coaching rates link is visible on the page for this role.
+- **Evidence.** Record the visible Ask about private coaching rates link.
 
 **[32-47](http://localhost:3000/test-guide/session?step=32-47) Public homepage fits a 390-pixel mobile viewport**
 
 - **Role and start.** Guest at `/`.
-- **Action.** Open / at 390 by 844 pixels and check the A Complete Chess Ecosystem heading and horizontal scrolling.
-- **Expected.** The A Complete Chess Ecosystem heading is visible and the page fits the viewport.
+- **Action.** Open / at 390 by 844 pixels and check the Chanakkya Chess Academy heading and horizontal scrolling.
+- **Expected.** The Chanakkya Chess Academy heading is visible and the page fits the viewport.
 - **Evidence.** Record viewport and document widths and the visible heading.
 
 **[32-48](http://localhost:3000/test-guide/session?step=32-48) Pricing page fits a 390-pixel mobile viewport**
 
 - **Role and start.** Guest at `/plans`.
-- **Action.** Open /plans at 390 by 844 pixels and check the Invest in Your Chess Excellence heading and horizontal scrolling.
-- **Expected.** The Invest in Your Chess Excellence heading is visible and the page fits the viewport.
+- **Action.** Open /plans at 390 by 844 pixels and check the Coaching fees heading and horizontal scrolling.
+- **Expected.** The Coaching fees heading is visible and the page fits the viewport.
 - **Evidence.** Record viewport and document widths and the visible heading.
 
 **[32-49](http://localhost:3000/test-guide/session?step=32-49) Public Invest in Your Chess Excellence is available to student**
@@ -1550,43 +1552,43 @@ For a local walkthrough, open module 31 in `/test-guide` on the client demo, or 
 - **Expected.** The Create an Account heading is visible and the page fits the viewport.
 - **Evidence.** Record viewport and document widths and the visible heading.
 
-**[32-54](http://localhost:3000/test-guide/session?step=32-54) Class packs switch away from memberships**
+**[32-54](http://localhost:3000/test-guide/session?step=32-54) Contact the coach shows Call +91 96292 23331**
 
 - **Role and start.** Guest at `/plans`.
-- **Action.** Click Pay-Per-Class Sessions and inspect the single-session offer.
-- **Expected.** Single 1-on-1 Class is visible after the interaction.
-- **Evidence.** Record the heading after completing the browser action.
+- **Action.** Open /plans and locate the Call +91 96292 23331 link.
+- **Expected.** The Call +91 96292 23331 link is visible on the page for this role.
+- **Evidence.** Record the visible Call +91 96292 23331 link.
 
 
 ### Module 33 — Public curriculum, competitions and school news
 
-**[33-1](http://localhost:3000/test-guide/session?step=33-1) Curriculum catalog shows Free Chess Orientation**
+**[33-1](http://localhost:3000/test-guide/session?step=33-1) Curriculum catalog shows Structured learning paths from Chanakkya Chess Academy**
 
 - **Role and start.** Guest at `/courses`.
-- **Action.** Open /courses and locate the Free Chess Orientation content.
-- **Expected.** The Free Chess Orientation content is visible on the page for this role.
-- **Evidence.** Record the visible Free Chess Orientation text.
+- **Action.** Open /courses and locate the Structured learning paths from Chanakkya Chess Academy content.
+- **Expected.** The Structured learning paths from Chanakkya Chess Academy content is visible on the page for this role.
+- **Evidence.** Record the visible Structured learning paths from Chanakkya Chess Academy text.
 
-**[33-2](http://localhost:3000/test-guide/session?step=33-2) Curriculum catalog shows Beginner Training Sampler**
-
-- **Role and start.** Guest at `/courses`.
-- **Action.** Open /courses and locate the Beginner Training Sampler content.
-- **Expected.** The Beginner Training Sampler content is visible on the page for this role.
-- **Evidence.** Record the visible Beginner Training Sampler text.
-
-**[33-3](http://localhost:3000/test-guide/session?step=33-3) Curriculum catalog shows Intermediate Training Sampler**
+**[33-2](http://localhost:3000/test-guide/session?step=33-2) Curriculum catalog shows Courses Coming Soon**
 
 - **Role and start.** Guest at `/courses`.
-- **Action.** Open /courses and locate the Intermediate Training Sampler content.
-- **Expected.** The Intermediate Training Sampler content is visible on the page for this role.
-- **Evidence.** Record the visible Intermediate Training Sampler text.
+- **Action.** Open /courses and locate the Courses Coming Soon heading.
+- **Expected.** The Courses Coming Soon heading is visible on the page for this role.
+- **Evidence.** Record the visible Courses Coming Soon heading.
 
-**[33-4](http://localhost:3000/test-guide/session?step=33-4) Curriculum catalog shows Advanced Training Sampler**
+**[33-3](http://localhost:3000/test-guide/session?step=33-3) Curriculum catalog shows Our structured course library is being prepared**
 
 - **Role and start.** Guest at `/courses`.
-- **Action.** Open /courses and locate the Advanced Training Sampler content.
-- **Expected.** The Advanced Training Sampler content is visible on the page for this role.
-- **Evidence.** Record the visible Advanced Training Sampler text.
+- **Action.** Open /courses and locate the Our structured course library is being prepared content.
+- **Expected.** The Our structured course library is being prepared content is visible on the page for this role.
+- **Evidence.** Record the visible Our structured course library is being prepared text.
+
+**[33-4](http://localhost:3000/test-guide/session?step=33-4) Curriculum catalog shows Browse Video Classes Instead**
+
+- **Role and start.** Guest at `/courses`.
+- **Action.** Open /courses and locate the Browse Video Classes Instead link.
+- **Expected.** The Browse Video Classes Instead link is visible on the page for this role.
+- **Evidence.** Record the visible Browse Video Classes Instead link.
 
 **[33-5](http://localhost:3000/test-guide/session?step=33-5) Course library shows Chess Courses**
 
@@ -1595,82 +1597,82 @@ For a local walkthrough, open module 31 in `/test-guide` on the client demo, or 
 - **Expected.** The Chess Courses heading is visible on the page for this role.
 - **Evidence.** Record the visible Chess Courses heading.
 
-**[33-6](http://localhost:3000/test-guide/session?step=33-6) Course library shows Foundations of Chess**
-
-- **Role and start.** Guest at `/courses`.
-- **Action.** Open /courses and locate the Foundations of Chess heading.
-- **Expected.** The Foundations of Chess heading is visible on the page for this role.
-- **Evidence.** Record the visible Foundations of Chess heading.
-
-**[33-7](http://localhost:3000/test-guide/session?step=33-7) Course library shows Complete Tactical Mastery**
-
-- **Role and start.** Guest at `/courses`.
-- **Action.** Open /courses and locate the Complete Tactical Mastery heading.
-- **Expected.** The Complete Tactical Mastery heading is visible on the page for this role.
-- **Evidence.** Record the visible Complete Tactical Mastery heading.
-
-**[33-8](http://localhost:3000/test-guide/session?step=33-8) Course library shows Dynamic Opening Repertoire**
-
-- **Role and start.** Guest at `/courses`.
-- **Action.** Open /courses and locate the Dynamic Opening Repertoire heading.
-- **Expected.** The Dynamic Opening Repertoire heading is visible on the page for this role.
-- **Evidence.** Record the visible Dynamic Opening Repertoire heading.
-
-**[33-9](http://localhost:3000/test-guide/session?step=33-9) Course library shows Grandmaster Endgames**
-
-- **Role and start.** Guest at `/courses`.
-- **Action.** Open /courses and locate the Grandmaster Endgames heading.
-- **Expected.** The Grandmaster Endgames heading is visible on the page for this role.
-- **Evidence.** Record the visible Grandmaster Endgames heading.
-
-**[33-10](http://localhost:3000/test-guide/session?step=33-10) Free orientation course shows Free Chess Orientation**
-
-- **Role and start.** Guest at `/courses/free-chess-orientation`.
-- **Action.** Open /courses/free-chess-orientation and locate the Free Chess Orientation heading.
-- **Expected.** The Free Chess Orientation heading is visible on the page for this role.
-- **Evidence.** Record the visible Free Chess Orientation heading.
-
-**[33-11](http://localhost:3000/test-guide/session?step=33-11) Free orientation course shows Sample lessons**
-
-- **Role and start.** Guest at `/courses/free-chess-orientation`.
-- **Action.** Open /courses/free-chess-orientation and locate the Sample lessons content.
-- **Expected.** The Sample lessons content is visible on the page for this role.
-- **Evidence.** Record the visible Sample lessons text.
-
-**[33-12](http://localhost:3000/test-guide/session?step=33-12) Free orientation course shows Board setup**
-
-- **Role and start.** Guest at `/courses/free-chess-orientation`.
-- **Action.** Open /courses/free-chess-orientation and locate the Board setup content.
-- **Expected.** The Board setup content is visible on the page for this role.
-- **Evidence.** Record the visible Board setup text.
-
-**[33-13](http://localhost:3000/test-guide/session?step=33-13) Recorded lesson library shows Board setup · Playback demo**
+**[33-6](http://localhost:3000/test-guide/session?step=33-6) Video learning options shows Login to Access**
 
 - **Role and start.** Guest at `/video-classes`.
-- **Action.** Open /video-classes and locate the Board setup · Playback demo link.
-- **Expected.** The Board setup · Playback demo link is visible on the page for this role.
-- **Evidence.** Record the visible Board setup · Playback demo link.
+- **Action.** Open /video-classes and locate the Login to Access link.
+- **Expected.** The Login to Access link is visible on the page for this role.
+- **Evidence.** Record the visible Login to Access link.
 
-**[33-14](http://localhost:3000/test-guide/session?step=33-14) Recorded lesson library shows Rook endings · Member playback demo**
-
-- **Role and start.** Guest at `/video-classes`.
-- **Action.** Open /video-classes and locate the Rook endings · Member playback demo link.
-- **Expected.** The Rook endings · Member playback demo link is visible on the page for this role.
-- **Evidence.** Record the visible Rook endings · Member playback demo link.
-
-**[33-15](http://localhost:3000/test-guide/session?step=33-15) Recorded lesson library shows Active rook technique · Intermediate demo**
+**[33-7](http://localhost:3000/test-guide/session?step=33-7) Video learning options shows Browse Lessons**
 
 - **Role and start.** Guest at `/video-classes`.
-- **Action.** Open /video-classes and locate the Active rook technique · Intermediate demo link.
-- **Expected.** The Active rook technique · Intermediate demo link is visible on the page for this role.
-- **Evidence.** Record the visible Active rook technique · Intermediate demo link.
+- **Action.** Open /video-classes and locate the Browse Lessons link.
+- **Expected.** The Browse Lessons link is visible on the page for this role.
+- **Evidence.** Record the visible Browse Lessons link.
 
-**[33-16](http://localhost:3000/test-guide/session?step=33-16) Recorded lesson library shows Rapid endgame decisions · Advanced demo**
+**[33-8](http://localhost:3000/test-guide/session?step=33-8) Video learning options shows View Plans**
 
 - **Role and start.** Guest at `/video-classes`.
-- **Action.** Open /video-classes and locate the Rapid endgame decisions · Advanced demo link.
-- **Expected.** The Rapid endgame decisions · Advanced demo link is visible on the page for this role.
-- **Evidence.** Record the visible Rapid endgame decisions · Advanced demo link.
+- **Action.** Open /video-classes and locate the View Plans link.
+- **Expected.** The View Plans link is visible on the page for this role.
+- **Evidence.** Record the visible View Plans link.
+
+**[33-9](http://localhost:3000/test-guide/session?step=33-9) Video learning options shows Comprehensive video library**
+
+- **Role and start.** Guest at `/video-classes`.
+- **Action.** Open /video-classes and locate the Comprehensive video library content.
+- **Expected.** The Comprehensive video library content is visible on the page for this role.
+- **Evidence.** Record the visible Comprehensive video library text.
+
+**[33-10](http://localhost:3000/test-guide/session?step=33-10) Unpublished lessons shows No lessons found**
+
+- **Role and start.** Guest at `/video-classes`.
+- **Action.** Open /video-classes and locate the No lessons found heading.
+- **Expected.** The No lessons found heading is visible on the page for this role.
+- **Evidence.** Record the visible No lessons found heading.
+
+**[33-11](http://localhost:3000/test-guide/session?step=33-11) Unpublished lessons shows Try using broader terms**
+
+- **Role and start.** Guest at `/video-classes`.
+- **Action.** Open /video-classes and locate the Try using broader terms content.
+- **Expected.** The Try using broader terms content is visible on the page for this role.
+- **Evidence.** Record the visible Try using broader terms text.
+
+**[33-12](http://localhost:3000/test-guide/session?step=33-12) Unpublished lessons shows Clear all filters**
+
+- **Role and start.** Guest at `/video-classes`.
+- **Action.** Open /video-classes and locate the Clear all filters button.
+- **Expected.** The Clear all filters button is visible on the page for this role.
+- **Evidence.** Record the visible Clear all filters button.
+
+**[33-13](http://localhost:3000/test-guide/session?step=33-13) Video difficulty filter selects all**
+
+- **Role and start.** Guest at `/video-classes`.
+- **Action.** Choose all in the difficulty list.
+- **Expected.** The selected level persists and the lesson results resolve.
+- **Evidence.** Record the selected difficulty and the empty library message.
+
+**[33-14](http://localhost:3000/test-guide/session?step=33-14) Video difficulty filter selects beginner**
+
+- **Role and start.** Guest at `/video-classes`.
+- **Action.** Choose beginner in the difficulty list.
+- **Expected.** The selected level persists and the lesson results resolve.
+- **Evidence.** Record the selected difficulty and the empty library message.
+
+**[33-15](http://localhost:3000/test-guide/session?step=33-15) Video difficulty filter selects intermediate**
+
+- **Role and start.** Guest at `/video-classes`.
+- **Action.** Choose intermediate in the difficulty list.
+- **Expected.** The selected level persists and the lesson results resolve.
+- **Evidence.** Record the selected difficulty and the empty library message.
+
+**[33-16](http://localhost:3000/test-guide/session?step=33-16) Video difficulty filter selects advanced**
+
+- **Role and start.** Guest at `/video-classes`.
+- **Action.** Choose advanced in the difficulty list.
+- **Expected.** The selected level persists and the lesson results resolve.
+- **Evidence.** Record the selected difficulty and the empty library message.
 
 **[33-17](http://localhost:3000/test-guide/session?step=33-17) Video browsing controls shows Master Chess with Video Lessons**
 
@@ -1742,33 +1744,33 @@ For a local walkthrough, open module 31 in `/test-guide` on the client demo, or 
 - **Expected.** The Articles & Chess Insights heading is visible on the page for this role.
 - **Evidence.** Record the visible Articles & Chess Insights heading.
 
-**[33-27](http://localhost:3000/test-guide/session?step=33-27) Public school articles shows 5 Tactical Patterns Every Junior Chess Player Must Master**
+**[33-27](http://localhost:3000/test-guide/session?step=33-27) Public school articles shows Articles Coming Soon**
 
 - **Role and start.** Guest at `/posts`.
-- **Action.** Open /posts and locate the 5 Tactical Patterns Every Junior Chess Player Must Master heading.
-- **Expected.** The 5 Tactical Patterns Every Junior Chess Player Must Master heading is visible on the page for this role.
-- **Evidence.** Record the visible 5 Tactical Patterns Every Junior Chess Player Must Master heading.
+- **Action.** Open /posts and locate the Articles Coming Soon heading.
+- **Expected.** The Articles Coming Soon heading is visible on the page for this role.
+- **Evidence.** Record the visible Articles Coming Soon heading.
 
-**[33-28](http://localhost:3000/test-guide/session?step=33-28) Public school articles shows Preparing Your Child for Their First Rated Tournament**
-
-- **Role and start.** Guest at `/posts`.
-- **Action.** Open /posts and locate the Preparing Your Child for Their First Rated Tournament heading.
-- **Expected.** The Preparing Your Child for Their First Rated Tournament heading is visible on the page for this role.
-- **Evidence.** Record the visible Preparing Your Child for Their First Rated Tournament heading.
-
-**[33-29](http://localhost:3000/test-guide/session?step=33-29) Public school articles shows Why Endgame Mastery Wins More Games Than Opening Tricks**
+**[33-28](http://localhost:3000/test-guide/session?step=33-28) Public school articles shows Our coaches are preparing new strategy guides**
 
 - **Role and start.** Guest at `/posts`.
-- **Action.** Open /posts and locate the Why Endgame Mastery Wins More Games Than Opening Tricks heading.
-- **Expected.** The Why Endgame Mastery Wins More Games Than Opening Tricks heading is visible on the page for this role.
-- **Evidence.** Record the visible Why Endgame Mastery Wins More Games Than Opening Tricks heading.
+- **Action.** Open /posts and locate the Our coaches are preparing new strategy guides content.
+- **Expected.** The Our coaches are preparing new strategy guides content is visible on the page for this role.
+- **Evidence.** Record the visible Our coaches are preparing new strategy guides text.
 
-**[33-30](http://localhost:3000/test-guide/session?step=33-30) Public school articles shows Tournament Clock Management & Composure Under Pressure**
+**[33-29](http://localhost:3000/test-guide/session?step=33-29) Public school articles shows Explore Courses**
 
 - **Role and start.** Guest at `/posts`.
-- **Action.** Open /posts and locate the Tournament Clock Management & Composure Under Pressure heading.
-- **Expected.** The Tournament Clock Management & Composure Under Pressure heading is visible on the page for this role.
-- **Evidence.** Record the visible Tournament Clock Management & Composure Under Pressure heading.
+- **Action.** Open /posts and locate the Explore Courses link.
+- **Expected.** The Explore Courses link is visible on the page for this role.
+- **Evidence.** Record the visible Explore Courses link.
+
+**[33-30](http://localhost:3000/test-guide/session?step=33-30) Public school articles shows Solve Daily Puzzle**
+
+- **Role and start.** Guest at `/posts`.
+- **Action.** Open /posts and locate the Solve Daily Puzzle link.
+- **Expected.** The Solve Daily Puzzle link is visible on the page for this role.
+- **Evidence.** Record the visible Solve Daily Puzzle link.
 
 **[33-31](http://localhost:3000/test-guide/session?step=33-31) Public site search shows Search**
 
@@ -1784,32 +1786,32 @@ For a local walkthrough, open module 31 in `/test-guide` on the client demo, or 
 - **Expected.** The Search placeholder is visible on the page for this role.
 - **Evidence.** Record the visible Search placeholder.
 
-**[33-33](http://localhost:3000/test-guide/session?step=33-33) Video search finds the Intermediate demo lesson**
+**[33-33](http://localhost:3000/test-guide/session?step=33-33) Search and clear an unmatched video query**
 
 - **Role and start.** Guest at `/video-classes`.
-- **Action.** Enter the first words of Active rook technique in the video search field.
-- **Expected.** Active rook technique · Intermediate demo is visible after the interaction.
-- **Evidence.** Record the link after completing the browser action.
+- **Action.** Search for an unpublished lesson, then clear all filters.
+- **Expected.** The empty response appears and clearing resets the search.
+- **Evidence.** Record the search text before and after reset.
 
 **[33-34](http://localhost:3000/test-guide/session?step=33-34) Public tournament calendar shows Riverside Junior Rapid**
 
-- **Role and start.** Guest at `/tournaments`.
+- **Role and start.** Student at `/tournaments`.
 - **Action.** Open /tournaments and locate the Riverside Junior Rapid link.
 - **Expected.** The Riverside Junior Rapid link is visible on the page for this role.
 - **Evidence.** Record the visible Riverside Junior Rapid link.
 
 **[33-35](http://localhost:3000/test-guide/session?step=33-35) Public rapid event shows Riverside Junior Rapid**
 
-- **Role and start.** Guest at `/tournaments/riverside-junior-rapid`.
+- **Role and start.** Student at `/tournaments/riverside-junior-rapid`.
 - **Action.** Open /tournaments/riverside-junior-rapid and locate the Riverside Junior Rapid heading.
 - **Expected.** The Riverside Junior Rapid heading is visible on the page for this role.
 - **Evidence.** Record the visible Riverside Junior Rapid heading.
 
-**[33-36](http://localhost:3000/test-guide/session?step=33-36) Course catalog opens Free Chess Orientation**
+**[33-36](http://localhost:3000/test-guide/session?step=33-36) Course catalog opens Browse Video Classes Instead**
 
 - **Role and start.** Guest at `/courses`.
-- **Action.** Open /courses, open the Free Chess Orientation link in another tab and check the destination.
-- **Expected.** The link opens /courses/free-chess-orientation on this site.
+- **Action.** Open /courses, open the Browse Video Classes Instead link in another tab and check the destination.
+- **Expected.** The link opens /video-classes on this site.
 - **Evidence.** Record the link label and browser destination.
 
 **[33-37](http://localhost:3000/test-guide/session?step=33-37) Public Free Chess Orientation is available to student**
@@ -1943,87 +1945,87 @@ For a local walkthrough, open module 31 in `/test-guide` on the client demo, or 
 
 **[34-8](http://localhost:3000/test-guide/session?step=34-8) Tournament game explorer shows Tournament & Student Games**
 
-- **Role and start.** Guest at `/games`.
+- **Role and start.** Student at `/games`.
 - **Action.** Open /games and locate the Tournament & Student Games heading.
 - **Expected.** The Tournament & Student Games heading is visible on the page for this role.
 - **Evidence.** Record the visible Tournament & Student Games heading.
 
 **[34-9](http://localhost:3000/test-guide/session?step=34-9) Tournament game explorer shows Popular Tournaments**
 
-- **Role and start.** Guest at `/games`.
+- **Role and start.** Student at `/games`.
 - **Action.** Open /games and locate the Popular Tournaments button.
 - **Expected.** The Popular Tournaments button is visible on the page for this role.
 - **Evidence.** Record the visible Popular Tournaments button.
 
 **[34-10](http://localhost:3000/test-guide/session?step=34-10) Tournament game explorer shows Student Games**
 
-- **Role and start.** Guest at `/games`.
+- **Role and start.** Student at `/games`.
 - **Action.** Open /games and locate the Student Games button.
 - **Expected.** The Student Games button is visible on the page for this role.
 - **Evidence.** Record the visible Student Games button.
 
 **[34-11](http://localhost:3000/test-guide/session?step=34-11) Tournament game explorer shows Masterclasses**
 
-- **Role and start.** Guest at `/games`.
+- **Role and start.** Student at `/games`.
 - **Action.** Open /games and locate the Masterclasses button.
 - **Expected.** The Masterclasses button is visible on the page for this role.
 - **Evidence.** Record the visible Masterclasses button.
 
 **[34-12](http://localhost:3000/test-guide/session?step=34-12) Tournament game explorer shows Saved**
 
-- **Role and start.** Guest at `/games`.
+- **Role and start.** Student at `/games`.
 - **Action.** Open /games and locate the Saved button.
 - **Expected.** The Saved button is visible on the page for this role.
 - **Evidence.** Record the visible Saved button.
 
 **[34-13](http://localhost:3000/test-guide/session?step=34-13) Tournament game explorer shows Search player, opening, event**
 
-- **Role and start.** Guest at `/games`.
+- **Role and start.** Student at `/games`.
 - **Action.** Open /games and locate the Search player, opening, event placeholder.
 - **Expected.** The Search player, opening, event placeholder is visible on the page for this role.
 - **Evidence.** Record the visible Search player, opening, event placeholder.
 
 **[34-14](http://localhost:3000/test-guide/session?step=34-14) Tournament game explorer shows 1-0**
 
-- **Role and start.** Guest at `/games`.
+- **Role and start.** Student at `/games`.
 - **Action.** Open /games and locate the 1-0 button.
 - **Expected.** The 1-0 button is visible on the page for this role.
 - **Evidence.** Record the visible 1-0 button.
 
 **[34-15](http://localhost:3000/test-guide/session?step=34-15) Tournament game explorer shows 0-1**
 
-- **Role and start.** Guest at `/games`.
+- **Role and start.** Student at `/games`.
 - **Action.** Open /games and locate the 0-1 button.
 - **Expected.** The 0-1 button is visible on the page for this role.
 - **Evidence.** Record the visible 0-1 button.
 
 **[34-16](http://localhost:3000/test-guide/session?step=34-16) Tournament game explorer shows Review Chess.com or Lichess games**
 
-- **Role and start.** Guest at `/games`.
+- **Role and start.** Student at `/games`.
 - **Action.** Open /games and locate the Review Chess.com or Lichess games link.
 - **Expected.** The Review Chess.com or Lichess games link is visible on the page for this role.
 - **Evidence.** Record the visible Review Chess.com or Lichess games link.
 
 **[34-17](http://localhost:3000/test-guide/session?step=34-17) External game review entry point shows Review external games**
 
-- **Role and start.** Guest at `/games/external`.
+- **Role and start.** Student at `/games/external`.
 - **Action.** Open /games/external and locate the Review external games heading.
 - **Expected.** The Review external games heading is visible on the page for this role.
 - **Evidence.** Record the visible Review external games heading.
 
 **[34-18](http://localhost:3000/test-guide/session?step=34-18) External game review entry point shows Games archive**
 
-- **Role and start.** Guest at `/games/external`.
+- **Role and start.** Student at `/games/external`.
 - **Action.** Open /games/external and locate the Games archive link.
 - **Expected.** The Games archive link is visible on the page for this role.
 - **Evidence.** Record the visible Games archive link.
 
-**[34-19](http://localhost:3000/test-guide/session?step=34-19) External game review entry point shows Sign in to review games**
+**[34-19](http://localhost:3000/test-guide/session?step=34-19) External game review entry point shows Practice today**
 
-- **Role and start.** Guest at `/games/external`.
-- **Action.** Open /games/external and locate the Sign in to review games link.
-- **Expected.** The Sign in to review games link is visible on the page for this role.
-- **Evidence.** Record the visible Sign in to review games link.
+- **Role and start.** Student at `/games/external`.
+- **Action.** Open /games/external and locate the Practice today content.
+- **Expected.** The Practice today content is visible on the page for this role.
+- **Evidence.** Record the visible Practice today text.
 
 **[34-20](http://localhost:3000/test-guide/session?step=34-20) Position editor controls shows Board Editor & Position Analysis**
 
@@ -2111,105 +2113,105 @@ For a local walkthrough, open module 31 in `/test-guide` on the client demo, or 
 
 **[34-32](http://localhost:3000/test-guide/session?step=34-32) Friend game lobby shows Play Chess with a Friend**
 
-- **Role and start.** Guest at `/play`.
+- **Role and start.** Student at `/play`.
 - **Action.** Open /play and locate the Play Chess with a Friend heading.
 - **Expected.** The Play Chess with a Friend heading is visible on the page for this role.
 - **Evidence.** Record the visible Play Chess with a Friend heading.
 
 **[34-33](http://localhost:3000/test-guide/session?step=34-33) Friend game lobby shows Choose Time Control**
 
-- **Role and start.** Guest at `/play`.
+- **Role and start.** Student at `/play`.
 - **Action.** Open /play and locate the Choose Time Control heading.
 - **Expected.** The Choose Time Control heading is visible on the page for this role.
 - **Evidence.** Record the visible Choose Time Control heading.
 
 **[34-34](http://localhost:3000/test-guide/session?step=34-34) Friend game lobby shows Select Your Color**
 
-- **Role and start.** Guest at `/play`.
+- **Role and start.** Student at `/play`.
 - **Action.** Open /play and locate the Select Your Color heading.
 - **Expected.** The Select Your Color heading is visible on the page for this role.
 - **Evidence.** Record the visible Select Your Color heading.
 
 **[34-35](http://localhost:3000/test-guide/session?step=34-35) Friend game lobby shows Your Player Name**
 
-- **Role and start.** Guest at `/play`.
+- **Role and start.** Student at `/play`.
 - **Action.** Open /play and locate the Your Player Name heading.
 - **Expected.** The Your Player Name heading is visible on the page for this role.
 - **Evidence.** Record the visible Your Player Name heading.
 
 **[34-36](http://localhost:3000/test-guide/session?step=34-36) Friend game lobby shows Standard rapid match**
 
-- **Role and start.** Guest at `/play`.
+- **Role and start.** Student at `/play`.
 - **Action.** Open /play and locate the Standard rapid match button.
 - **Expected.** The Standard rapid match button is visible on the page for this role.
 - **Evidence.** Record the visible Standard rapid match button.
 
 **[34-37](http://localhost:3000/test-guide/session?step=34-37) Friend game lobby shows 5 min + 3 sec increment**
 
-- **Role and start.** Guest at `/play`.
+- **Role and start.** Student at `/play`.
 - **Action.** Open /play and locate the 5 min + 3 sec increment button.
 - **Expected.** The 5 min + 3 sec increment button is visible on the page for this role.
 - **Evidence.** Record the visible 5 min + 3 sec increment button.
 
 **[34-38](http://localhost:3000/test-guide/session?step=34-38) Friend game lobby shows Pure analysis**
 
-- **Role and start.** Guest at `/play`.
+- **Role and start.** Student at `/play`.
 - **Action.** Open /play and locate the Pure analysis button.
 - **Expected.** The Pure analysis button is visible on the page for this role.
 - **Evidence.** Record the visible Pure analysis button.
 
 **[34-39](http://localhost:3000/test-guide/session?step=34-39) Friend game lobby shows Enter your name or handle**
 
-- **Role and start.** Guest at `/play`.
+- **Role and start.** Student at `/play`.
 - **Action.** Open /play and locate the Enter your name or handle placeholder.
 - **Expected.** The Enter your name or handle placeholder is visible on the page for this role.
 - **Evidence.** Record the visible Enter your name or handle placeholder.
 
 **[34-40](http://localhost:3000/test-guide/session?step=34-40) Friend game lobby shows Play against Stockfish**
 
-- **Role and start.** Guest at `/play`.
+- **Role and start.** Student at `/play`.
 - **Action.** Open /play and locate the Play against Stockfish link.
 - **Expected.** The Play against Stockfish link is visible on the page for this role.
 - **Evidence.** Record the visible Play against Stockfish link.
 
 **[34-41](http://localhost:3000/test-guide/session?step=34-41) Computer game lobby shows Play against Stockfish**
 
-- **Role and start.** Guest at `/play/computer`.
+- **Role and start.** Student at `/play/computer`.
 - **Action.** Open /play/computer and locate the Play against Stockfish heading.
 - **Expected.** The Play against Stockfish heading is visible on the page for this role.
 - **Evidence.** Record the visible Play against Stockfish heading.
 
 **[34-42](http://localhost:3000/test-guide/session?step=34-42) Computer game lobby shows Opponent**
 
-- **Role and start.** Guest at `/play/computer`.
+- **Role and start.** Student at `/play/computer`.
 - **Action.** Open /play/computer and locate the Opponent label.
 - **Expected.** The Opponent label is visible on the page for this role.
 - **Evidence.** Record the visible Opponent label.
 
 **[34-43](http://localhost:3000/test-guide/session?step=34-43) Computer game lobby shows Play as**
 
-- **Role and start.** Guest at `/play/computer`.
+- **Role and start.** Student at `/play/computer`.
 - **Action.** Open /play/computer and locate the Play as label.
 - **Expected.** The Play as label is visible on the page for this role.
 - **Evidence.** Record the visible Play as label.
 
 **[34-44](http://localhost:3000/test-guide/session?step=34-44) Computer game lobby shows Stockfish level**
 
-- **Role and start.** Guest at `/play/computer`.
+- **Role and start.** Student at `/play/computer`.
 - **Action.** Open /play/computer and locate the Stockfish level label.
 - **Expected.** The Stockfish level label is visible on the page for this role.
 - **Evidence.** Record the visible Stockfish level label.
 
 **[34-45](http://localhost:3000/test-guide/session?step=34-45) Computer game lobby shows Start game**
 
-- **Role and start.** Guest at `/play/computer`.
+- **Role and start.** Student at `/play/computer`.
 - **Action.** Open /play/computer and locate the Start game button.
 - **Expected.** The Start game button is visible on the page for this role.
 - **Evidence.** Record the visible Start game button.
 
 **[34-46](http://localhost:3000/test-guide/session?step=34-46) Computer game lobby shows Play with a friend**
 
-- **Role and start.** Guest at `/play/computer`.
+- **Role and start.** Student at `/play/computer`.
 - **Action.** Open /play/computer and locate the Play with a friend link.
 - **Expected.** The Play with a friend link is visible on the page for this role.
 - **Evidence.** Record the visible Play with a friend link.
@@ -2237,7 +2239,7 @@ For a local walkthrough, open module 31 in `/test-guide` on the client demo, or 
 
 **[34-50](http://localhost:3000/test-guide/session?step=34-50) Game explorer finds the seeded Catalan opening**
 
-- **Role and start.** Guest at `/games`.
+- **Role and start.** Student at `/games`.
 - **Action.** Search the tournament and student game archive for Catalan Opening.
 - **Expected.** Catalan Opening is visible after the interaction.
 - **Evidence.** Record the link after completing the browser action.
@@ -2258,28 +2260,28 @@ For a local walkthrough, open module 31 in `/test-guide` on the client demo, or 
 
 **[34-53](http://localhost:3000/test-guide/session?step=34-53) Friend lobby opens Play against Stockfish**
 
-- **Role and start.** Guest at `/play`.
+- **Role and start.** Student at `/play`.
 - **Action.** Open /play, open the Play against Stockfish link in another tab and check the destination.
 - **Expected.** The link opens /play/computer on this site.
 - **Evidence.** Record the link label and browser destination.
 
 **[34-54](http://localhost:3000/test-guide/session?step=34-54) Computer lobby opens Play with a friend**
 
-- **Role and start.** Guest at `/play/computer`.
+- **Role and start.** Student at `/play/computer`.
 - **Action.** Open /play/computer, open the Play with a friend link in another tab and check the destination.
 - **Expected.** The link opens /play on this site.
 - **Evidence.** Record the link label and browser destination.
 
 **[34-55](http://localhost:3000/test-guide/session?step=34-55) Game archive opens Review external games**
 
-- **Role and start.** Guest at `/games`.
+- **Role and start.** Student at `/games`.
 - **Action.** Open /games, open the Review external games link in another tab and check the destination.
 - **Expected.** The link opens /games/external on this site.
 - **Evidence.** Record the link label and browser destination.
 
 **[34-56](http://localhost:3000/test-guide/session?step=34-56) Friend game lobby fits a 390-pixel mobile viewport**
 
-- **Role and start.** Guest at `/play`.
+- **Role and start.** Student at `/play`.
 - **Action.** Open /play at 390 by 844 pixels and check the Play Chess with a Friend heading and horizontal scrolling.
 - **Expected.** The Play Chess with a Friend heading is visible and the page fits the viewport.
 - **Evidence.** Record viewport and document widths and the visible heading.
@@ -5240,26 +5242,26 @@ For a local walkthrough, open module 31 in `/test-guide` on the client demo, or 
 - **Expected.** The Student Achievements heading is visible on the page for this role.
 - **Evidence.** Record the visible Student Achievements heading.
 
-**[44-16](http://localhost:3000/test-guide/session?step=44-16) Public achievement showcase shows International Youth Online Blitz Winner**
+**[44-16](http://localhost:3000/test-guide/session?step=44-16) Public achievement showcase shows Jananisree Lokeshkumar**
 
 - **Role and start.** Guest at `/achievements`.
-- **Action.** Open /achievements and locate the International Youth Online Blitz Winner heading.
-- **Expected.** The International Youth Online Blitz Winner heading is visible on the page for this role.
-- **Evidence.** Record the visible International Youth Online Blitz Winner heading.
+- **Action.** Open /achievements and locate the Jananisree Lokeshkumar content.
+- **Expected.** The Jananisree Lokeshkumar content is visible on the page for this role.
+- **Evidence.** Record the visible Jananisree Lokeshkumar text.
 
-**[44-17](http://localhost:3000/test-guide/session?step=44-17) Public achievement showcase shows State Under-14 Open Champion**
-
-- **Role and start.** Guest at `/achievements`.
-- **Action.** Open /achievements and locate the State Under-14 Open Champion heading.
-- **Expected.** The State Under-14 Open Champion heading is visible on the page for this role.
-- **Evidence.** Record the visible State Under-14 Open Champion heading.
-
-**[44-18](http://localhost:3000/test-guide/session?step=44-18) Public achievement showcase shows FIDE 1700 Rating Milestone Achieved**
+**[44-17](http://localhost:3000/test-guide/session?step=44-17) Public achievement showcase shows Under-7 state and national player**
 
 - **Role and start.** Guest at `/achievements`.
-- **Action.** Open /achievements and locate the FIDE 1700 Rating Milestone Achieved heading.
-- **Expected.** The FIDE 1700 Rating Milestone Achieved heading is visible on the page for this role.
-- **Evidence.** Record the visible FIDE 1700 Rating Milestone Achieved heading.
+- **Action.** Open /achievements and locate the Under-7 state and national player content.
+- **Expected.** The Under-7 state and national player content is visible on the page for this role.
+- **Evidence.** Record the visible Under-7 state and national player text.
+
+**[44-18](http://localhost:3000/test-guide/session?step=44-18) Public achievement showcase shows Our players in Canada**
+
+- **Role and start.** Guest at `/achievements`.
+- **Action.** Open /achievements and locate the Our players in Canada content.
+- **Expected.** The Our players in Canada content is visible on the page for this role.
+- **Evidence.** Record the visible Our players in Canada text.
 
 **[44-19](http://localhost:3000/test-guide/session?step=44-19) guest cannot open /dashboard/quizzes directly**
 
@@ -5729,24 +5731,24 @@ For a local walkthrough, open module 31 in `/test-guide` on the client demo, or 
 - **Expected.** The primary element fits horizontally at 1440px. The document fits the viewport, with any wide grid confined to its scroll area.
 - **Evidence.** Record viewport width, document width, and the primary element’s horizontal bounds.
 
-**[46-22](http://localhost:3105/test-guide/session?step=46-22) Tournament catalog keeps its primary content usable at 360px**
+**[46-22](http://localhost:3105/test-guide/session?step=46-22) Events calendar keeps its primary content usable at 360px**
 
-- **Role and start.** Guest at `/tournaments`.
-- **Action.** Open /tournaments at 360px. Bring the tournament catalog heading or primary control into view and check the page width.
+- **Role and start.** Guest at `/events`.
+- **Action.** Open /events at 360px. Bring the events calendar heading or primary control into view and check the page width.
 - **Expected.** The primary element fits horizontally at 360px. The document fits the viewport, with any wide grid confined to its scroll area.
 - **Evidence.** Record viewport width, document width, and the primary element’s horizontal bounds.
 
-**[46-23](http://localhost:3105/test-guide/session?step=46-23) Tournament catalog keeps its primary content usable at 768px**
+**[46-23](http://localhost:3105/test-guide/session?step=46-23) Events calendar keeps its primary content usable at 768px**
 
-- **Role and start.** Guest at `/tournaments`.
-- **Action.** Open /tournaments at 768px. Bring the tournament catalog heading or primary control into view and check the page width.
+- **Role and start.** Guest at `/events`.
+- **Action.** Open /events at 768px. Bring the events calendar heading or primary control into view and check the page width.
 - **Expected.** The primary element fits horizontally at 768px. The document fits the viewport, with any wide grid confined to its scroll area.
 - **Evidence.** Record viewport width, document width, and the primary element’s horizontal bounds.
 
-**[46-24](http://localhost:3105/test-guide/session?step=46-24) Tournament catalog keeps its primary content usable at 1440px**
+**[46-24](http://localhost:3105/test-guide/session?step=46-24) Events calendar keeps its primary content usable at 1440px**
 
-- **Role and start.** Guest at `/tournaments`.
-- **Action.** Open /tournaments at 1440px. Bring the tournament catalog heading or primary control into view and check the page width.
+- **Role and start.** Guest at `/events`.
+- **Action.** Open /events at 1440px. Bring the events calendar heading or primary control into view and check the page width.
 - **Expected.** The primary element fits horizontally at 1440px. The document fits the viewport, with any wide grid confined to its scroll area.
 - **Evidence.** Record viewport width, document width, and the primary element’s horizontal bounds.
 
@@ -5771,24 +5773,24 @@ For a local walkthrough, open module 31 in `/test-guide` on the client demo, or 
 - **Expected.** The primary element fits horizontally at 1440px. The document fits the viewport, with any wide grid confined to its scroll area.
 - **Evidence.** Record viewport width, document width, and the primary element’s horizontal bounds.
 
-**[46-28](http://localhost:3105/test-guide/session?step=46-28) Chess game explorer keeps its primary content usable at 360px**
+**[46-28](http://localhost:3105/test-guide/session?step=46-28) Worksheets keeps its primary content usable at 360px**
 
-- **Role and start.** Guest at `/games`.
-- **Action.** Open /games at 360px. Bring the chess game explorer heading or primary control into view and check the page width.
+- **Role and start.** Guest at `/resources`.
+- **Action.** Open /resources at 360px. Bring the worksheets heading or primary control into view and check the page width.
 - **Expected.** The primary element fits horizontally at 360px. The document fits the viewport, with any wide grid confined to its scroll area.
 - **Evidence.** Record viewport width, document width, and the primary element’s horizontal bounds.
 
-**[46-29](http://localhost:3105/test-guide/session?step=46-29) Chess game explorer keeps its primary content usable at 768px**
+**[46-29](http://localhost:3105/test-guide/session?step=46-29) Worksheets keeps its primary content usable at 768px**
 
-- **Role and start.** Guest at `/games`.
-- **Action.** Open /games at 768px. Bring the chess game explorer heading or primary control into view and check the page width.
+- **Role and start.** Guest at `/resources`.
+- **Action.** Open /resources at 768px. Bring the worksheets heading or primary control into view and check the page width.
 - **Expected.** The primary element fits horizontally at 768px. The document fits the viewport, with any wide grid confined to its scroll area.
 - **Evidence.** Record viewport width, document width, and the primary element’s horizontal bounds.
 
-**[46-30](http://localhost:3105/test-guide/session?step=46-30) Chess game explorer keeps its primary content usable at 1440px**
+**[46-30](http://localhost:3105/test-guide/session?step=46-30) Worksheets keeps its primary content usable at 1440px**
 
-- **Role and start.** Guest at `/games`.
-- **Action.** Open /games at 1440px. Bring the chess game explorer heading or primary control into view and check the page width.
+- **Role and start.** Guest at `/resources`.
+- **Action.** Open /resources at 1440px. Bring the worksheets heading or primary control into view and check the page width.
 - **Expected.** The primary element fits horizontally at 1440px. The document fits the viewport, with any wide grid confined to its scroll area.
 - **Evidence.** Record viewport width, document width, and the primary element’s horizontal bounds.
 
@@ -5813,24 +5815,24 @@ For a local walkthrough, open module 31 in `/test-guide` on the client demo, or 
 - **Expected.** The primary element fits horizontally at 1440px. The document fits the viewport, with any wide grid confined to its scroll area.
 - **Evidence.** Record viewport width, document width, and the primary element’s horizontal bounds.
 
-**[46-34](http://localhost:3105/test-guide/session?step=46-34) Friend game lobby keeps its primary content usable at 360px**
+**[46-34](http://localhost:3105/test-guide/session?step=46-34) Coaches keeps its primary content usable at 360px**
 
-- **Role and start.** Guest at `/play`.
-- **Action.** Open /play at 360px. Bring the friend game lobby heading or primary control into view and check the page width.
+- **Role and start.** Guest at `/coaches`.
+- **Action.** Open /coaches at 360px. Bring the coaches heading or primary control into view and check the page width.
 - **Expected.** The primary element fits horizontally at 360px. The document fits the viewport, with any wide grid confined to its scroll area.
 - **Evidence.** Record viewport width, document width, and the primary element’s horizontal bounds.
 
-**[46-35](http://localhost:3105/test-guide/session?step=46-35) Friend game lobby keeps its primary content usable at 768px**
+**[46-35](http://localhost:3105/test-guide/session?step=46-35) Coaches keeps its primary content usable at 768px**
 
-- **Role and start.** Guest at `/play`.
-- **Action.** Open /play at 768px. Bring the friend game lobby heading or primary control into view and check the page width.
+- **Role and start.** Guest at `/coaches`.
+- **Action.** Open /coaches at 768px. Bring the coaches heading or primary control into view and check the page width.
 - **Expected.** The primary element fits horizontally at 768px. The document fits the viewport, with any wide grid confined to its scroll area.
 - **Evidence.** Record viewport width, document width, and the primary element’s horizontal bounds.
 
-**[46-36](http://localhost:3105/test-guide/session?step=46-36) Friend game lobby keeps its primary content usable at 1440px**
+**[46-36](http://localhost:3105/test-guide/session?step=46-36) Coaches keeps its primary content usable at 1440px**
 
-- **Role and start.** Guest at `/play`.
-- **Action.** Open /play at 1440px. Bring the friend game lobby heading or primary control into view and check the page width.
+- **Role and start.** Guest at `/coaches`.
+- **Action.** Open /coaches at 1440px. Bring the coaches heading or primary control into view and check the page width.
 - **Expected.** The primary element fits horizontally at 1440px. The document fits the viewport, with any wide grid confined to its scroll area.
 - **Evidence.** Record viewport width, document width, and the primary element’s horizontal bounds.
 
@@ -5925,26 +5927,26 @@ For a local walkthrough, open module 31 in `/test-guide` on the client demo, or 
 - **Expected.** The email field displays a validation message without submitting the inquiry.
 - **Evidence.** Record the resulting focus, control state or visible feedback for malformed email raises inline feedback before sending.
 
-**[46-50](http://localhost:3105/test-guide/session?step=46-50) The five-class pack is available after keyboard switching**
+**[46-50](http://localhost:3105/test-guide/session?step=46-50) Arrange payment on WhatsApp keyboard access**
 
 - **Role and start.** Guest at `/plans`.
-- **Action.** Focus and press Enter on Pay-Per-Class Sessions.
-- **Expected.** The five-class pack is available after keyboard switching.
-- **Evidence.** Record the resulting focus, control state or visible feedback for the five-class pack is available after keyboard switching.
+- **Action.** Focus Arrange payment on WhatsApp and check its address.
+- **Expected.** The link receives focus and targets https://wa.me/919629223331
+- **Evidence.** Record the resulting focus, control state or visible feedback for arrange payment on whatsapp keyboard access.
 
-**[46-51](http://localhost:3105/test-guide/session?step=46-51) The ten-class pack is available after keyboard switching**
-
-- **Role and start.** Guest at `/plans`.
-- **Action.** Focus and press Enter on Pay-Per-Class Sessions.
-- **Expected.** The ten-class pack is available after keyboard switching.
-- **Evidence.** Record the resulting focus, control state or visible feedback for the ten-class pack is available after keyboard switching.
-
-**[46-52](http://localhost:3105/test-guide/session?step=46-52) Monthly billing removes the annual payment qualifier**
+**[46-51](http://localhost:3105/test-guide/session?step=46-51) Call +91 96292 23331 keyboard access**
 
 - **Role and start.** Guest at `/plans`.
-- **Action.** Switch to Monthly Billing with the keyboard and inspect the plan prices.
-- **Expected.** Monthly plan cards appear and the Billed annually qualifier is hidden.
-- **Evidence.** Record the resulting focus, control state or visible feedback for monthly billing removes the annual payment qualifier.
+- **Action.** Focus Call +91 96292 23331 and check its address.
+- **Expected.** The link receives focus and targets tel:+919629223331
+- **Evidence.** Record the resulting focus, control state or visible feedback for call +91 96292 23331 keyboard access.
+
+**[46-52](http://localhost:3105/test-guide/session?step=46-52) Monthly coaching only**
+
+- **Role and start.** Guest at `/plans`.
+- **Action.** Inspect the coaching fees section.
+- **Expected.** Two monthly choices with no class packs or prepaid tiers.
+- **Evidence.** Record the resulting focus, control state or visible feedback for monthly coaching only.
 
 **[46-53](http://localhost:3105/test-guide/session?step=46-53) Unmatched video search shows the empty-state message**
 
@@ -5953,12 +5955,12 @@ For a local walkthrough, open module 31 in `/test-guide` on the client demo, or 
 - **Expected.** Unmatched video search shows the empty-state message.
 - **Evidence.** Record the resulting focus, control state or visible feedback for unmatched video search shows the empty-state message.
 
-**[46-54](http://localhost:3105/test-guide/session?step=46-54) Clearing a video search restores the sample lesson cards**
+**[46-54](http://localhost:3105/test-guide/session?step=46-54) Clearing the lesson search removes the query from the address bar**
 
 - **Role and start.** Guest at `/video-classes`.
 - **Action.** Search for an unmatched phrase, then clear the input.
-- **Expected.** The empty state gives way to the beginner playback demo card.
-- **Evidence.** Record the resulting focus, control state or visible feedback for clearing a video search restores the sample lesson cards.
+- **Expected.** The search field and the q URL parameter are both cleared.
+- **Evidence.** Record the resulting focus, control state or visible feedback for clearing the lesson search removes the query from the address bar.
 
 **[46-55](http://localhost:3105/test-guide/session?step=46-55) Keyboard board flip announces the Black orientation**
 
@@ -7109,46 +7111,46 @@ For a local walkthrough, open module 31 in `/test-guide` on the client demo, or 
 
 ### Module 51 — Public discovery and enrollment UX
 
-**[51-1](http://localhost:3105/test-guide/session?step=51-1) Academy home: Explore Courses exposes a descriptive name in the accessibility tree**
+**[51-1](http://localhost:3105/test-guide/session?step=51-1) Academy home: Classes & fees exposes a descriptive name in the accessibility tree**
 
 - **Role and start.** Guest at `/`.
-- **Action.** On Academy home, locate Explore Courses. Inspect the control in Chromium’s accessibility tree.
+- **Action.** On Academy home, locate Classes & fees. Inspect the control in Chromium’s accessibility tree.
 - **Expected.** The control has an interactive role and a descriptive accessible name.
 - **Evidence.** Record the role and accessible name as shown by Chromium.
 
-**[51-2](http://localhost:3105/test-guide/session?step=51-2) Academy home: Explore Courses has a 24px touch target on a phone**
+**[51-2](http://localhost:3105/test-guide/session?step=51-2) Academy home: Classes & fees has a 24px touch target on a phone**
 
 - **Role and start.** Guest at `/`.
-- **Action.** On Academy home, locate Explore Courses. Open the page at 390px and measure the rendered control.
+- **Action.** On Academy home, locate Classes & fees. Open the page at 390px and measure the rendered control.
 - **Expected.** The rendered hit area is at least 24 by 24 CSS pixels.
 - **Evidence.** Record the control width and height in CSS pixels.
 
-**[51-3](http://localhost:3105/test-guide/session?step=51-3) Academy home: Explore Courses stays reachable past fixed bars on a short phone**
+**[51-3](http://localhost:3105/test-guide/session?step=51-3) Academy home: Classes & fees stays reachable past fixed bars on a short phone**
 
 - **Role and start.** Guest at `/`.
-- **Action.** On Academy home, locate Explore Courses. At 390 × 560px, scroll to the control and test the element at its center.
+- **Action.** On Academy home, locate Classes & fees. At 390 × 560px, scroll to the control and test the element at its center.
 - **Expected.** The control receives the hit at its center.
 - **Evidence.** Record the screen coordinates and element that receives the hit.
 
-**[51-4](http://localhost:3105/test-guide/session?step=51-4) Academy home: Explore Courses shows a visible focus treatment for keyboard users**
+**[51-4](http://localhost:3105/test-guide/session?step=51-4) Academy home: Classes & fees shows a visible focus treatment for keyboard users**
 
 - **Role and start.** Guest at `/`.
-- **Action.** On Academy home, locate Explore Courses. Use keyboard focus and compare the control’s displayed styles before and after focus.
+- **Action.** On Academy home, locate Classes & fees. Use keyboard focus and compare the control’s displayed styles before and after focus.
 - **Expected.** Keyboard focus produces a visible outline, ring, border, or background change.
 - **Evidence.** Record which displayed focus treatment changed.
 
-**[51-5](http://localhost:3105/test-guide/session?step=51-5) Academy home: Explore Courses remains operable with larger text on a phone**
+**[51-5](http://localhost:3105/test-guide/session?step=51-5) Academy home: Classes & fees remains operable with larger text on a phone**
 
 - **Role and start.** Guest at `/`.
-- **Action.** On Academy home, locate Explore Courses. At 390px, increase the document’s root text size to 125%, then scroll to the control.
+- **Action.** On Academy home, locate Classes & fees. At 390px, increase the document’s root text size to 125%, then scroll to the control.
 - **Expected.** The control fits within the viewport and its center can still be reached.
 - **Evidence.** Record the larger-text setting and horizontal control bounds.
 
-**[51-6](http://localhost:3105/test-guide/session?step=51-6) Academy home: Explore Courses gives the expected response**
+**[51-6](http://localhost:3105/test-guide/session?step=51-6) Academy home: Classes & fees gives the expected response**
 
 - **Role and start.** Guest at `/`.
-- **Action.** Activate Explore Courses on the current page.
-- **Expected.** Chromium opens the local destination matching ^\/courses$.
+- **Action.** Activate Classes & fees on the current page.
+- **Expected.** Chromium opens the local destination matching ^\/plans$.
 - **Evidence.** Record the resulting URL, visible UI state, or field value.
 
 **[51-7](http://localhost:3105/test-guide/session?step=51-7) Admissions inquiry: detailed message exposes a descriptive name in the accessibility tree**
@@ -7193,46 +7195,46 @@ For a local walkthrough, open module 31 in `/test-guide` on the client demo, or 
 - **Expected.** Detailed message retains “Can my child try the weekend class?” after leaving the field.
 - **Evidence.** Record the resulting URL, visible UI state, or field value.
 
-**[51-13](http://localhost:3105/test-guide/session?step=51-13) Course library: Free Chess Orientation exposes a descriptive name in the accessibility tree**
+**[51-13](http://localhost:3105/test-guide/session?step=51-13) Course library: Browse Video Classes Instead exposes a descriptive name in the accessibility tree**
 
 - **Role and start.** Guest at `/courses`.
-- **Action.** On Course library, locate Free Chess Orientation. Inspect the control in Chromium’s accessibility tree.
+- **Action.** On Course library, locate Browse Video Classes Instead. Inspect the control in Chromium’s accessibility tree.
 - **Expected.** The control has an interactive role and a descriptive accessible name.
 - **Evidence.** Record the role and accessible name as shown by Chromium.
 
-**[51-14](http://localhost:3105/test-guide/session?step=51-14) Course library: Free Chess Orientation has a 24px touch target on a phone**
+**[51-14](http://localhost:3105/test-guide/session?step=51-14) Course library: Browse Video Classes Instead has a 24px touch target on a phone**
 
 - **Role and start.** Guest at `/courses`.
-- **Action.** On Course library, locate Free Chess Orientation. Open the page at 390px and measure the rendered control.
+- **Action.** On Course library, locate Browse Video Classes Instead. Open the page at 390px and measure the rendered control.
 - **Expected.** The rendered hit area is at least 24 by 24 CSS pixels.
 - **Evidence.** Record the control width and height in CSS pixels.
 
-**[51-15](http://localhost:3105/test-guide/session?step=51-15) Course library: Free Chess Orientation stays reachable past fixed bars on a short phone**
+**[51-15](http://localhost:3105/test-guide/session?step=51-15) Course library: Browse Video Classes Instead stays reachable past fixed bars on a short phone**
 
 - **Role and start.** Guest at `/courses`.
-- **Action.** On Course library, locate Free Chess Orientation. At 390 × 560px, scroll to the control and test the element at its center.
+- **Action.** On Course library, locate Browse Video Classes Instead. At 390 × 560px, scroll to the control and test the element at its center.
 - **Expected.** The control receives the hit at its center.
 - **Evidence.** Record the screen coordinates and element that receives the hit.
 
-**[51-16](http://localhost:3105/test-guide/session?step=51-16) Course library: Free Chess Orientation shows a visible focus treatment for keyboard users**
+**[51-16](http://localhost:3105/test-guide/session?step=51-16) Course library: Browse Video Classes Instead shows a visible focus treatment for keyboard users**
 
 - **Role and start.** Guest at `/courses`.
-- **Action.** On Course library, locate Free Chess Orientation. Use keyboard focus and compare the control’s displayed styles before and after focus.
+- **Action.** On Course library, locate Browse Video Classes Instead. Use keyboard focus and compare the control’s displayed styles before and after focus.
 - **Expected.** Keyboard focus produces a visible outline, ring, border, or background change.
 - **Evidence.** Record which displayed focus treatment changed.
 
-**[51-17](http://localhost:3105/test-guide/session?step=51-17) Course library: Free Chess Orientation remains operable with larger text on a phone**
+**[51-17](http://localhost:3105/test-guide/session?step=51-17) Course library: Browse Video Classes Instead remains operable with larger text on a phone**
 
 - **Role and start.** Guest at `/courses`.
-- **Action.** On Course library, locate Free Chess Orientation. At 390px, increase the document’s root text size to 125%, then scroll to the control.
+- **Action.** On Course library, locate Browse Video Classes Instead. At 390px, increase the document’s root text size to 125%, then scroll to the control.
 - **Expected.** The control fits within the viewport and its center can still be reached.
 - **Evidence.** Record the larger-text setting and horizontal control bounds.
 
-**[51-18](http://localhost:3105/test-guide/session?step=51-18) Course library: Free Chess Orientation gives the expected response**
+**[51-18](http://localhost:3105/test-guide/session?step=51-18) Course library: Browse Video Classes Instead gives the expected response**
 
 - **Role and start.** Guest at `/courses`.
-- **Action.** Activate Free Chess Orientation on the current page.
-- **Expected.** Chromium opens the local destination matching ^\/courses\/[^/]+$.
+- **Action.** Activate Browse Video Classes Instead on the current page.
+- **Expected.** Chromium opens the local destination matching ^\/video-classes$.
 - **Evidence.** Record the resulting URL, visible UI state, or field value.
 
 **[51-19](http://localhost:3105/test-guide/session?step=51-19) Video catalog: lesson search exposes a descriptive name in the accessibility tree**
@@ -7277,130 +7279,130 @@ For a local walkthrough, open module 31 in `/test-guide` on the client demo, or 
 - **Expected.** Lesson search retains “Endgame” after leaving the field.
 - **Evidence.** Record the resulting URL, visible UI state, or field value.
 
-**[51-25](http://localhost:3105/test-guide/session?step=51-25) Pricing: Yearly Billing exposes a descriptive name in the accessibility tree**
+**[51-25](http://localhost:3105/test-guide/session?step=51-25) Branch footer: Daily Puzzle & Tactics exposes a descriptive name in the accessibility tree**
 
-- **Role and start.** Guest at `/plans`.
-- **Action.** On Pricing, locate Yearly Billing. Inspect the control in Chromium’s accessibility tree.
+- **Role and start.** Guest at `/branches`.
+- **Action.** On Branch footer, locate Daily Puzzle & Tactics. Inspect the control in Chromium’s accessibility tree.
 - **Expected.** The control has an interactive role and a descriptive accessible name.
 - **Evidence.** Record the role and accessible name as shown by Chromium.
 
-**[51-26](http://localhost:3105/test-guide/session?step=51-26) Pricing: Yearly Billing has a 24px touch target on a phone**
+**[51-26](http://localhost:3105/test-guide/session?step=51-26) Branch footer: Daily Puzzle & Tactics has a 24px touch target on a phone**
 
-- **Role and start.** Guest at `/plans`.
-- **Action.** On Pricing, locate Yearly Billing. Open the page at 390px and measure the rendered control.
+- **Role and start.** Guest at `/branches`.
+- **Action.** On Branch footer, locate Daily Puzzle & Tactics. Open the page at 390px and measure the rendered control.
 - **Expected.** The rendered hit area is at least 24 by 24 CSS pixels.
 - **Evidence.** Record the control width and height in CSS pixels.
 
-**[51-27](http://localhost:3105/test-guide/session?step=51-27) Pricing: Yearly Billing stays reachable past fixed bars on a short phone**
+**[51-27](http://localhost:3105/test-guide/session?step=51-27) Branch footer: Daily Puzzle & Tactics stays reachable past fixed bars on a short phone**
 
-- **Role and start.** Guest at `/plans`.
-- **Action.** On Pricing, locate Yearly Billing. At 390 × 560px, scroll to the control and test the element at its center.
+- **Role and start.** Guest at `/branches`.
+- **Action.** On Branch footer, locate Daily Puzzle & Tactics. At 390 × 560px, scroll to the control and test the element at its center.
 - **Expected.** The control receives the hit at its center.
 - **Evidence.** Record the screen coordinates and element that receives the hit.
 
-**[51-28](http://localhost:3105/test-guide/session?step=51-28) Pricing: Yearly Billing shows a visible focus treatment for keyboard users**
+**[51-28](http://localhost:3105/test-guide/session?step=51-28) Branch footer: Daily Puzzle & Tactics shows a visible focus treatment for keyboard users**
 
-- **Role and start.** Guest at `/plans`.
-- **Action.** On Pricing, locate Yearly Billing. Use keyboard focus and compare the control’s displayed styles before and after focus.
+- **Role and start.** Guest at `/branches`.
+- **Action.** On Branch footer, locate Daily Puzzle & Tactics. Use keyboard focus and compare the control’s displayed styles before and after focus.
 - **Expected.** Keyboard focus produces a visible outline, ring, border, or background change.
 - **Evidence.** Record which displayed focus treatment changed.
 
-**[51-29](http://localhost:3105/test-guide/session?step=51-29) Pricing: Yearly Billing remains operable with larger text on a phone**
+**[51-29](http://localhost:3105/test-guide/session?step=51-29) Branch footer: Daily Puzzle & Tactics remains operable with larger text on a phone**
 
-- **Role and start.** Guest at `/plans`.
-- **Action.** On Pricing, locate Yearly Billing. At 390px, increase the document’s root text size to 125%, then scroll to the control.
+- **Role and start.** Guest at `/branches`.
+- **Action.** On Branch footer, locate Daily Puzzle & Tactics. At 390px, increase the document’s root text size to 125%, then scroll to the control.
 - **Expected.** The control fits within the viewport and its center can still be reached.
 - **Evidence.** Record the larger-text setting and horizontal control bounds.
 
-**[51-30](http://localhost:3105/test-guide/session?step=51-30) Pricing: Yearly Billing gives the expected response**
+**[51-30](http://localhost:3105/test-guide/session?step=51-30) Branch footer: Daily Puzzle & Tactics gives the expected response**
 
-- **Role and start.** Guest at `/plans`.
-- **Action.** Activate Yearly Billing and inspect the resulting page state.
-- **Expected.** The annual payment qualifier appears in the pricing cards.
+- **Role and start.** Guest at `/branches`.
+- **Action.** Activate Daily Puzzle & Tactics on the current page.
+- **Expected.** Chromium opens the local destination matching ^\/puzzles$.
 - **Evidence.** Record the resulting URL, visible UI state, or field value.
 
-**[51-31](http://localhost:3105/test-guide/session?step=51-31) Tournament hub: Riverside Junior Rapid exposes a descriptive name in the accessibility tree**
+**[51-31](http://localhost:3105/test-guide/session?step=51-31) Public achievements: View all achievements exposes a descriptive name in the accessibility tree**
 
-- **Role and start.** Guest at `/tournaments`.
-- **Action.** On Tournament hub, locate Riverside Junior Rapid. Inspect the control in Chromium’s accessibility tree.
+- **Role and start.** Guest at `/`.
+- **Action.** On Public achievements, locate View all achievements. Inspect the control in Chromium’s accessibility tree.
 - **Expected.** The control has an interactive role and a descriptive accessible name.
 - **Evidence.** Record the role and accessible name as shown by Chromium.
 
-**[51-32](http://localhost:3105/test-guide/session?step=51-32) Tournament hub: Riverside Junior Rapid has a 24px touch target on a phone**
+**[51-32](http://localhost:3105/test-guide/session?step=51-32) Public achievements: View all achievements has a 24px touch target on a phone**
 
-- **Role and start.** Guest at `/tournaments`.
-- **Action.** On Tournament hub, locate Riverside Junior Rapid. Open the page at 390px and measure the rendered control.
+- **Role and start.** Guest at `/`.
+- **Action.** On Public achievements, locate View all achievements. Open the page at 390px and measure the rendered control.
 - **Expected.** The rendered hit area is at least 24 by 24 CSS pixels.
 - **Evidence.** Record the control width and height in CSS pixels.
 
-**[51-33](http://localhost:3105/test-guide/session?step=51-33) Tournament hub: Riverside Junior Rapid stays reachable past fixed bars on a short phone**
+**[51-33](http://localhost:3105/test-guide/session?step=51-33) Public achievements: View all achievements stays reachable past fixed bars on a short phone**
 
-- **Role and start.** Guest at `/tournaments`.
-- **Action.** On Tournament hub, locate Riverside Junior Rapid. At 390 × 560px, scroll to the control and test the element at its center.
+- **Role and start.** Guest at `/`.
+- **Action.** On Public achievements, locate View all achievements. At 390 × 560px, scroll to the control and test the element at its center.
 - **Expected.** The control receives the hit at its center.
 - **Evidence.** Record the screen coordinates and element that receives the hit.
 
-**[51-34](http://localhost:3105/test-guide/session?step=51-34) Tournament hub: Riverside Junior Rapid shows a visible focus treatment for keyboard users**
+**[51-34](http://localhost:3105/test-guide/session?step=51-34) Public achievements: View all achievements shows a visible focus treatment for keyboard users**
 
-- **Role and start.** Guest at `/tournaments`.
-- **Action.** On Tournament hub, locate Riverside Junior Rapid. Use keyboard focus and compare the control’s displayed styles before and after focus.
+- **Role and start.** Guest at `/`.
+- **Action.** On Public achievements, locate View all achievements. Use keyboard focus and compare the control’s displayed styles before and after focus.
 - **Expected.** Keyboard focus produces a visible outline, ring, border, or background change.
 - **Evidence.** Record which displayed focus treatment changed.
 
-**[51-35](http://localhost:3105/test-guide/session?step=51-35) Tournament hub: Riverside Junior Rapid remains operable with larger text on a phone**
+**[51-35](http://localhost:3105/test-guide/session?step=51-35) Public achievements: View all achievements remains operable with larger text on a phone**
 
-- **Role and start.** Guest at `/tournaments`.
-- **Action.** On Tournament hub, locate Riverside Junior Rapid. At 390px, increase the document’s root text size to 125%, then scroll to the control.
+- **Role and start.** Guest at `/`.
+- **Action.** On Public achievements, locate View all achievements. At 390px, increase the document’s root text size to 125%, then scroll to the control.
 - **Expected.** The control fits within the viewport and its center can still be reached.
 - **Evidence.** Record the larger-text setting and horizontal control bounds.
 
-**[51-36](http://localhost:3105/test-guide/session?step=51-36) Tournament hub: Riverside Junior Rapid gives the expected response**
+**[51-36](http://localhost:3105/test-guide/session?step=51-36) Public achievements: View all achievements gives the expected response**
 
-- **Role and start.** Guest at `/tournaments`.
-- **Action.** Activate Riverside Junior Rapid on the current page.
-- **Expected.** Chromium opens the local destination matching ^\/tournaments\/[^/]+$.
+- **Role and start.** Guest at `/`.
+- **Action.** Activate View all achievements on the current page.
+- **Expected.** Chromium opens the local destination matching ^\/achievements$.
 - **Evidence.** Record the resulting URL, visible UI state, or field value.
 
-**[51-37](http://localhost:3105/test-guide/session?step=51-37) Game explorer: Review Chess.com or Lichess games exposes a descriptive name in the accessibility tree**
+**[51-37](http://localhost:3105/test-guide/session?step=51-37) Guest sign-in: Play chess exposes a descriptive name in the accessibility tree**
 
-- **Role and start.** Guest at `/games`.
-- **Action.** On Game explorer, locate Review Chess.com or Lichess games. Inspect the control in Chromium’s accessibility tree.
+- **Role and start.** Guest at `/`.
+- **Action.** On Guest sign-in, locate Play chess. Inspect the control in Chromium’s accessibility tree.
 - **Expected.** The control has an interactive role and a descriptive accessible name.
 - **Evidence.** Record the role and accessible name as shown by Chromium.
 
-**[51-38](http://localhost:3105/test-guide/session?step=51-38) Game explorer: Review Chess.com or Lichess games has a 24px touch target on a phone**
+**[51-38](http://localhost:3105/test-guide/session?step=51-38) Guest sign-in: Play chess has a 24px touch target on a phone**
 
-- **Role and start.** Guest at `/games`.
-- **Action.** On Game explorer, locate Review Chess.com or Lichess games. Open the page at 390px and measure the rendered control.
+- **Role and start.** Guest at `/`.
+- **Action.** On Guest sign-in, locate Play chess. Open the page at 390px and measure the rendered control.
 - **Expected.** The rendered hit area is at least 24 by 24 CSS pixels.
 - **Evidence.** Record the control width and height in CSS pixels.
 
-**[51-39](http://localhost:3105/test-guide/session?step=51-39) Game explorer: Review Chess.com or Lichess games stays reachable past fixed bars on a short phone**
+**[51-39](http://localhost:3105/test-guide/session?step=51-39) Guest sign-in: Play chess stays reachable past fixed bars on a short phone**
 
-- **Role and start.** Guest at `/games`.
-- **Action.** On Game explorer, locate Review Chess.com or Lichess games. At 390 × 560px, scroll to the control and test the element at its center.
+- **Role and start.** Guest at `/`.
+- **Action.** On Guest sign-in, locate Play chess. At 390 × 560px, scroll to the control and test the element at its center.
 - **Expected.** The control receives the hit at its center.
 - **Evidence.** Record the screen coordinates and element that receives the hit.
 
-**[51-40](http://localhost:3105/test-guide/session?step=51-40) Game explorer: Review Chess.com or Lichess games shows a visible focus treatment for keyboard users**
+**[51-40](http://localhost:3105/test-guide/session?step=51-40) Guest sign-in: Play chess shows a visible focus treatment for keyboard users**
 
-- **Role and start.** Guest at `/games`.
-- **Action.** On Game explorer, locate Review Chess.com or Lichess games. Use keyboard focus and compare the control’s displayed styles before and after focus.
+- **Role and start.** Guest at `/`.
+- **Action.** On Guest sign-in, locate Play chess. Use keyboard focus and compare the control’s displayed styles before and after focus.
 - **Expected.** Keyboard focus produces a visible outline, ring, border, or background change.
 - **Evidence.** Record which displayed focus treatment changed.
 
-**[51-41](http://localhost:3105/test-guide/session?step=51-41) Game explorer: Review Chess.com or Lichess games remains operable with larger text on a phone**
+**[51-41](http://localhost:3105/test-guide/session?step=51-41) Guest sign-in: Play chess remains operable with larger text on a phone**
 
-- **Role and start.** Guest at `/games`.
-- **Action.** On Game explorer, locate Review Chess.com or Lichess games. At 390px, increase the document’s root text size to 125%, then scroll to the control.
+- **Role and start.** Guest at `/`.
+- **Action.** On Guest sign-in, locate Play chess. At 390px, increase the document’s root text size to 125%, then scroll to the control.
 - **Expected.** The control fits within the viewport and its center can still be reached.
 - **Evidence.** Record the larger-text setting and horizontal control bounds.
 
-**[51-42](http://localhost:3105/test-guide/session?step=51-42) Game explorer: Review Chess.com or Lichess games gives the expected response**
+**[51-42](http://localhost:3105/test-guide/session?step=51-42) Guest sign-in: Play chess gives the expected response**
 
-- **Role and start.** Guest at `/games`.
-- **Action.** Activate Review Chess.com or Lichess games on the current page.
-- **Expected.** Chromium opens the local destination matching ^\/games\/external$.
+- **Role and start.** Guest at `/`.
+- **Action.** Activate Play chess on the current page.
+- **Expected.** Chromium opens the local destination matching ^\/login$.
 - **Evidence.** Record the resulting URL, visible UI state, or field value.
 
 
@@ -8465,88 +8467,88 @@ For a local walkthrough, open module 31 in `/test-guide` on the client demo, or 
 - **Expected.** Chromium opens the local destination matching ^\/search$.
 - **Evidence.** Record the resulting URL, visible UI state, or field value.
 
-**[55-25](http://localhost:3105/test-guide/session?step=55-25) Chess lobby: Play against Stockfish exposes a descriptive name in the accessibility tree**
+**[55-25](http://localhost:3105/test-guide/session?step=55-25) Academy shortcuts: Meet the team exposes a descriptive name in the accessibility tree**
 
-- **Role and start.** Guest at `/play`.
-- **Action.** On Chess lobby, locate Play against Stockfish. Inspect the control in Chromium’s accessibility tree.
+- **Role and start.** Guest at `/`.
+- **Action.** On Academy shortcuts, locate Meet the team. Inspect the control in Chromium’s accessibility tree.
 - **Expected.** The control has an interactive role and a descriptive accessible name.
 - **Evidence.** Record the role and accessible name as shown by Chromium.
 
-**[55-26](http://localhost:3105/test-guide/session?step=55-26) Chess lobby: Play against Stockfish has a 24px touch target on a phone**
+**[55-26](http://localhost:3105/test-guide/session?step=55-26) Academy shortcuts: Meet the team has a 24px touch target on a phone**
 
-- **Role and start.** Guest at `/play`.
-- **Action.** On Chess lobby, locate Play against Stockfish. Open the page at 390px and measure the rendered control.
+- **Role and start.** Guest at `/`.
+- **Action.** On Academy shortcuts, locate Meet the team. Open the page at 390px and measure the rendered control.
 - **Expected.** The rendered hit area is at least 24 by 24 CSS pixels.
 - **Evidence.** Record the control width and height in CSS pixels.
 
-**[55-27](http://localhost:3105/test-guide/session?step=55-27) Chess lobby: Play against Stockfish stays reachable past fixed bars on a short phone**
+**[55-27](http://localhost:3105/test-guide/session?step=55-27) Academy shortcuts: Meet the team stays reachable past fixed bars on a short phone**
 
-- **Role and start.** Guest at `/play`.
-- **Action.** On Chess lobby, locate Play against Stockfish. At 390 × 560px, scroll to the control and test the element at its center.
+- **Role and start.** Guest at `/`.
+- **Action.** On Academy shortcuts, locate Meet the team. At 390 × 560px, scroll to the control and test the element at its center.
 - **Expected.** The control receives the hit at its center.
 - **Evidence.** Record the screen coordinates and element that receives the hit.
 
-**[55-28](http://localhost:3105/test-guide/session?step=55-28) Chess lobby: Play against Stockfish shows a visible focus treatment for keyboard users**
+**[55-28](http://localhost:3105/test-guide/session?step=55-28) Academy shortcuts: Meet the team shows a visible focus treatment for keyboard users**
 
-- **Role and start.** Guest at `/play`.
-- **Action.** On Chess lobby, locate Play against Stockfish. Use keyboard focus and compare the control’s displayed styles before and after focus.
+- **Role and start.** Guest at `/`.
+- **Action.** On Academy shortcuts, locate Meet the team. Use keyboard focus and compare the control’s displayed styles before and after focus.
 - **Expected.** Keyboard focus produces a visible outline, ring, border, or background change.
 - **Evidence.** Record which displayed focus treatment changed.
 
-**[55-29](http://localhost:3105/test-guide/session?step=55-29) Chess lobby: Play against Stockfish remains operable with larger text on a phone**
+**[55-29](http://localhost:3105/test-guide/session?step=55-29) Academy shortcuts: Meet the team remains operable with larger text on a phone**
 
-- **Role and start.** Guest at `/play`.
-- **Action.** On Chess lobby, locate Play against Stockfish. At 390px, increase the document’s root text size to 125%, then scroll to the control.
+- **Role and start.** Guest at `/`.
+- **Action.** On Academy shortcuts, locate Meet the team. At 390px, increase the document’s root text size to 125%, then scroll to the control.
 - **Expected.** The control fits within the viewport and its center can still be reached.
 - **Evidence.** Record the larger-text setting and horizontal control bounds.
 
-**[55-30](http://localhost:3105/test-guide/session?step=55-30) Chess lobby: Play against Stockfish gives the expected response**
+**[55-30](http://localhost:3105/test-guide/session?step=55-30) Academy shortcuts: Meet the team gives the expected response**
 
-- **Role and start.** Guest at `/play`.
-- **Action.** Activate Play against Stockfish on the current page.
-- **Expected.** Chromium opens the local destination matching ^\/play\/computer$.
+- **Role and start.** Guest at `/`.
+- **Action.** Activate Meet the team on the current page.
+- **Expected.** Chromium opens the local destination matching ^\/coaches$.
 - **Evidence.** Record the resulting URL, visible UI state, or field value.
 
-**[55-31](http://localhost:3105/test-guide/session?step=55-31) Computer game setup: Play as exposes a descriptive name in the accessibility tree**
+**[55-31](http://localhost:3105/test-guide/session?step=55-31) Academy training: Courses exposes a descriptive name in the accessibility tree**
 
-- **Role and start.** Guest at `/play/computer`.
-- **Action.** On Computer game setup, locate Play as. Inspect the control in Chromium’s accessibility tree.
+- **Role and start.** Guest at `/`.
+- **Action.** On Academy training, locate Courses. Inspect the control in Chromium’s accessibility tree.
 - **Expected.** The control has an interactive role and a descriptive accessible name.
 - **Evidence.** Record the role and accessible name as shown by Chromium.
 
-**[55-32](http://localhost:3105/test-guide/session?step=55-32) Computer game setup: Play as has a 24px touch target on a phone**
+**[55-32](http://localhost:3105/test-guide/session?step=55-32) Academy training: Courses has a 24px touch target on a phone**
 
-- **Role and start.** Guest at `/play/computer`.
-- **Action.** On Computer game setup, locate Play as. Open the page at 390px and measure the rendered control.
+- **Role and start.** Guest at `/`.
+- **Action.** On Academy training, locate Courses. Open the page at 390px and measure the rendered control.
 - **Expected.** The rendered hit area is at least 24 by 24 CSS pixels.
 - **Evidence.** Record the control width and height in CSS pixels.
 
-**[55-33](http://localhost:3105/test-guide/session?step=55-33) Computer game setup: Play as stays reachable past fixed bars on a short phone**
+**[55-33](http://localhost:3105/test-guide/session?step=55-33) Academy training: Courses stays reachable past fixed bars on a short phone**
 
-- **Role and start.** Guest at `/play/computer`.
-- **Action.** On Computer game setup, locate Play as. At 390 × 560px, scroll to the control and test the element at its center.
+- **Role and start.** Guest at `/`.
+- **Action.** On Academy training, locate Courses. At 390 × 560px, scroll to the control and test the element at its center.
 - **Expected.** The control receives the hit at its center.
 - **Evidence.** Record the screen coordinates and element that receives the hit.
 
-**[55-34](http://localhost:3105/test-guide/session?step=55-34) Computer game setup: Play as shows a visible focus treatment for keyboard users**
+**[55-34](http://localhost:3105/test-guide/session?step=55-34) Academy training: Courses shows a visible focus treatment for keyboard users**
 
-- **Role and start.** Guest at `/play/computer`.
-- **Action.** On Computer game setup, locate Play as. Use keyboard focus and compare the control’s displayed styles before and after focus.
+- **Role and start.** Guest at `/`.
+- **Action.** On Academy training, locate Courses. Use keyboard focus and compare the control’s displayed styles before and after focus.
 - **Expected.** Keyboard focus produces a visible outline, ring, border, or background change.
 - **Evidence.** Record which displayed focus treatment changed.
 
-**[55-35](http://localhost:3105/test-guide/session?step=55-35) Computer game setup: Play as remains operable with larger text on a phone**
+**[55-35](http://localhost:3105/test-guide/session?step=55-35) Academy training: Courses remains operable with larger text on a phone**
 
-- **Role and start.** Guest at `/play/computer`.
-- **Action.** On Computer game setup, locate Play as. At 390px, increase the document’s root text size to 125%, then scroll to the control.
+- **Role and start.** Guest at `/`.
+- **Action.** On Academy training, locate Courses. At 390px, increase the document’s root text size to 125%, then scroll to the control.
 - **Expected.** The control fits within the viewport and its center can still be reached.
 - **Evidence.** Record the larger-text setting and horizontal control bounds.
 
-**[55-36](http://localhost:3105/test-guide/session?step=55-36) Computer game setup: Play as gives the expected response**
+**[55-36](http://localhost:3105/test-guide/session?step=55-36) Academy training: Courses gives the expected response**
 
-- **Role and start.** Guest at `/play/computer`.
-- **Action.** Choose Black in Play as.
-- **Expected.** Play as reflects the selected option.
+- **Role and start.** Guest at `/`.
+- **Action.** Activate Courses on the current page.
+- **Expected.** Chromium opens the local destination matching ^\/courses$.
 - **Evidence.** Record the resulting URL, visible UI state, or field value.
 
 **[55-37](http://localhost:3105/test-guide/session?step=55-37) Free learner home: Tactical Puzzles exposes a descriptive name in the accessibility tree**
@@ -12997,6 +12999,121 @@ For a local walkthrough, open module 31 in `/test-guide` on the client demo, or 
 - **Role and start.** Guest at `/`.
 - **Action.** At /, 1440px — simulate a 201 response without sending an enquiry.
 - **Expected.** Receipt appears with a private WhatsApp handoff and no booking promise.
+- **Evidence.** Record the browser result and any assertion mismatch.
+
+
+### Module 74 — Chanakkya custom domain and admissions
+
+**[74-1](http://localhost:3000/test-guide/session?step=74-1) Check the academy page for Senior State Arbiter**
+
+- **Role and start.** Guest at `/coaches`.
+- **Action.** At /coaches, Check the academy page for Senior State Arbiter.
+- **Expected.** Visible content includes Senior State Arbiter
+- **Evidence.** Record the browser result and any assertion mismatch.
+
+**[74-2](http://localhost:3000/test-guide/session?step=74-2) Check the academy page for Mullai School**
+
+- **Role and start.** Guest at `/branches`.
+- **Action.** At /branches, Check the academy page for Mullai School.
+- **Expected.** Visible content includes Mullai School
+- **Evidence.** Record the browser result and any assertion mismatch.
+
+**[74-3](http://localhost:3000/test-guide/session?step=74-3) Check the academy page for Arrange payment on WhatsApp**
+
+- **Role and start.** Guest at `/plans`.
+- **Action.** At /plans, Check the academy page for Arrange payment on WhatsApp.
+- **Expected.** Visible content includes Arrange payment on WhatsApp
+- **Evidence.** Record the browser result and any assertion mismatch.
+
+**[74-4](http://localhost:3000/test-guide/session?step=74-4) Check the academy page for Practice worksheets**
+
+- **Role and start.** Guest at `/resources`.
+- **Action.** At /resources, Check the academy page for Practice worksheets.
+- **Expected.** Visible content includes Practice worksheets
+- **Evidence.** Record the browser result and any assertion mismatch.
+
+**[74-5](http://localhost:3000/test-guide/session?step=74-5) Check the academy page for Upcoming Tournaments & Events**
+
+- **Role and start.** Guest at `/events`.
+- **Action.** At /events, Check the academy page for Upcoming Tournaments & Events.
+- **Expected.** Visible content includes Upcoming Tournaments & Events
+- **Evidence.** Record the browser result and any assertion mismatch.
+
+**[74-6](http://localhost:3000/test-guide/session?step=74-6) Check the academy page for Frequently Asked Questions**
+
+- **Role and start.** Guest at `/faq`.
+- **Action.** At /faq, Check the academy page for Frequently Asked Questions.
+- **Expected.** Visible content includes Frequently Asked Questions
+- **Evidence.** Record the browser result and any assertion mismatch.
+
+**[74-7](http://localhost:3000/test-guide/session?step=74-7) Check the academy page for Complete Chess Ecosystem**
+
+- **Role and start.** Guest at `/tools`.
+- **Action.** At /tools, Check the academy page for Complete Chess Ecosystem.
+- **Expected.** Visible content includes Complete Chess Ecosystem
+- **Evidence.** Record the browser result and any assertion mismatch.
+
+**[74-8](http://localhost:3000/test-guide/session?step=74-8) Check the academy page for Road to Chess Mastery**
+
+- **Role and start.** Guest at `/roadmap`.
+- **Action.** At /roadmap, Check the academy page for Road to Chess Mastery.
+- **Expected.** Visible content includes Road to Chess Mastery
+- **Evidence.** Record the browser result and any assertion mismatch.
+
+**[74-9](http://localhost:3000/test-guide/session?step=74-9) Check the academy page for Lichess Puzzle Racer**
+
+- **Role and start.** Guest at `/puzzles`.
+- **Action.** At /puzzles, Check the academy page for Lichess Puzzle Racer.
+- **Expected.** Visible content includes Lichess Puzzle Racer
+- **Evidence.** Record the browser result and any assertion mismatch.
+
+**[74-10](http://localhost:3000/test-guide/session?step=74-10) Check the academy page for Grandmaster Student**
+
+- **Role and start.** Guest at `/register`.
+- **Action.** At /register, Check the academy page for Grandmaster Student.
+- **Expected.** Visible content includes Grandmaster Student
+- **Evidence.** Record the browser result and any assertion mismatch.
+
+**[74-11](http://localhost:3000/test-guide/session?step=74-11) Check the academy page for Password**
+
+- **Role and start.** Guest at `/login`.
+- **Action.** At /login, Check the academy page for Password.
+- **Expected.** Visible content includes Password
+- **Evidence.** Record the browser result and any assertion mismatch.
+
+**[74-12](http://localhost:3000/test-guide/session?step=74-12) Check guest access to /play**
+
+- **Role and start.** Guest at `/play`.
+- **Action.** At /play, Check guest access to /play.
+- **Expected.** Guest sees the sign-in path without protected content
+- **Evidence.** Record the browser result and any assertion mismatch.
+
+**[74-13](http://localhost:3000/test-guide/session?step=74-13) Check guest access to /games**
+
+- **Role and start.** Guest at `/games`.
+- **Action.** At /games, Check guest access to /games.
+- **Expected.** Guest sees the sign-in path without protected content
+- **Evidence.** Record the browser result and any assertion mismatch.
+
+**[74-14](http://localhost:3000/test-guide/session?step=74-14) Check guest access to /games/external**
+
+- **Role and start.** Guest at `/games/external`.
+- **Action.** At /games/external, Check guest access to /games/external.
+- **Expected.** Guest sees the sign-in path without protected content
+- **Evidence.** Record the browser result and any assertion mismatch.
+
+**[74-15](http://localhost:3000/test-guide/session?step=74-15) Check guest access to /tournaments**
+
+- **Role and start.** Guest at `/tournaments`.
+- **Action.** At /tournaments, Check guest access to /tournaments.
+- **Expected.** Guest sees the sign-in path without protected content
+- **Evidence.** Record the browser result and any assertion mismatch.
+
+**[74-16](http://localhost:3000/test-guide/session?step=74-16) Check guest access to /resources**
+
+- **Role and start.** Guest at `/resources`.
+- **Action.** At /resources, Check guest access to /resources.
+- **Expected.** Guest sees the sign-in path without protected content
 - **Evidence.** Record the browser result and any assertion mismatch.
 <!-- END expanded academy checks -->
 

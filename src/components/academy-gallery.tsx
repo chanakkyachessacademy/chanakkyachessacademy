@@ -3,8 +3,8 @@
 import styles from './academy.module.css'
 import Link from 'next/link'
 import Image from 'next/image'
-import { useRef, useState } from 'react'
-import { ChevronLeft, ChevronRight, X } from 'lucide-react'
+import { useEffect, useRef, useState } from 'react'
+import { Pause, Play, ChevronLeft, ChevronRight, X } from 'lucide-react'
 
 type Photo = { id: string; src: string; thumbnail: string; caption: string }
 
@@ -17,6 +17,19 @@ export function GalleryView({ preview = false, photos }: { preview?: boolean; ph
   const [expanded, setExpanded] = useState(false)
   const [index, setIndex] = useState(0)
   const dialog = useRef<HTMLDialogElement>(null)
+  const [paused, setPaused] = useState(false)
+  useEffect(() => {
+    const el = rail.current
+    if (!preview || paused || photos.length < 2 || !el) return
+    const reduced = window.matchMedia('(prefers-reduced-motion: reduce)')
+    const timer = window.setInterval(() => {
+      if (document.hidden || reduced.matches || dialog.current?.open ||
+          el.matches(':hover, :focus-within') || el.scrollWidth <= el.clientWidth) return
+      if (el.scrollLeft + el.clientWidth >= el.scrollWidth - 2) el.scrollTo({ left: 0 })
+      else scroll(1)
+    }, 4500)
+    return () => window.clearInterval(timer)
+  }, [preview, paused, photos.length])
   const current = photos[index] || photos[0]
   if (!current) return null
   const move = (step: number) => setIndex((i) => (i + step + photos.length) % photos.length)
@@ -30,10 +43,17 @@ export function GalleryView({ preview = false, photos }: { preview?: boolean; ph
           </h2>
         </div>
         {preview ? (
-          <div className="flex items-center gap-2">
+          <div className="flex flex-wrap items-center gap-2">
             <Link className="mr-3 inline-flex min-h-11 items-center text-sm font-semibold hover:underline" href="/achievements">
               View all achievements →
             </Link>
+            {photos.length > 1 && (
+              <button className="rounded-full border p-2 hover:bg-muted motion-reduce:hidden"
+                aria-label={paused ? 'Resume achievement slideshow' : 'Pause achievement slideshow'}
+                onClick={() => setPaused(!paused)}>
+                {paused ? <Play size={22} /> : <Pause size={22} />}
+              </button>
+            )}
             <button
               aria-label="Scroll highlights left"
               onClick={() => scroll(-1)}
@@ -60,7 +80,7 @@ export function GalleryView({ preview = false, photos }: { preview?: boolean; ph
         )}
       </div>
       <div ref={rail} className={preview ? styles.rail : 'grid grid-cols-2 gap-4 md:grid-cols-4'}>
-        {photos.slice(0, expanded ? photos.length : 8).map(({ id, caption, thumbnail }, i) => (
+        {photos.slice(0, preview || expanded ? photos.length : 8).map(({ id, caption, thumbnail }, i) => (
           <button
             className="group flex flex-col text-left"
             key={id}

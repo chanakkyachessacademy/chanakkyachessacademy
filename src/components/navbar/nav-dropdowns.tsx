@@ -10,7 +10,6 @@ import {
   Swords,
   Trophy,
   Medal,
-  Award,
   ChevronDown,
   Video,
 } from "lucide-react";
@@ -29,26 +28,17 @@ const academyItems: DropdownItem[] = [
 {title:'Coaching team',href:'/coaches',description:'',icon:GraduationCap},
 {title:'Branches',href:'/branches',description:'',icon:GraduationCap},
 {title:'Upcoming events',href:'/events',description:'',icon:GraduationCap},
-{title:'Chess tools',href:'/tools',description:'',icon:GraduationCap},
-{title:'Learning roadmap',href:'/roadmap',description:'',icon:GraduationCap},
-{title:'Worksheets',href:'/resources',description:'',icon:GraduationCap},
-{title:'FAQ',href:'/faq',description:'',icon:GraduationCap},
 {title:'Articles',href:'/posts',description:'',icon:GraduationCap},
 {title:'Contact',href:'/contact',description:'',icon:GraduationCap},
 ]
-const learnItems: DropdownItem[] = [
+export const learnItems: DropdownItem[] = [
+  {title:'Group Classes', href:'/plans#group-classes', description:'Compare online and in-person batches', icon:GraduationCap},
   {
     title: "1-on-1 Private Classes",
     description: `Book personalized coaching with ${academyConfig.coach.name}`,
-    href: "/plans",
+    href: "/plans#private-classes",
     icon: Video,
     badge: "1-on-1",
-  },
-  {
-    title: "Curriculum Courses",
-    description: "Structured progressive tracks from novice to advanced",
-    href: "/courses",
-    icon: GraduationCap,
   },
   {
     title: "Video Masterclasses",
@@ -56,22 +46,17 @@ const learnItems: DropdownItem[] = [
     href: "/video-classes",
     icon: PlaySquare,
   },
+  {title:'Learning Roadmap', href:'/roadmap', description:'Plan your next steps', icon:GraduationCap},
+  {title:'FAQ', href:'/faq', description:'Common questions about classes', icon:GraduationCap},
   {
-    title: "Daily Tactics",
-    description: "Daily calculation challenges with interactive engine",
-    href: "/puzzles",
-    icon: Puzzle,
-    badge: "Daily",
-  },
-  {
-    title: "Board Editor & Analysis",
-    description: "Setup custom positions, analyze with Stockfish & copy FEN",
-    href: "/fen-converter",
-    icon: LayoutGrid,
+    title: "Curriculum Courses",
+    description: "Structured progressive tracks from novice to advanced",
+    href: "/courses",
+    icon: GraduationCap,
   },
 ];
 
-const competeItems: DropdownItem[] = [
+export const competeItems: DropdownItem[] = [
   {
     title: "Play a Friend Online",
     description: "Instant real-time live chess match via shareable link",
@@ -98,11 +83,21 @@ const competeItems: DropdownItem[] = [
     icon: Medal,
   },
   {
-    title: "Student Achievements",
-    description: "Celebration of student state, national & club titles",
-    href: "/achievements",
-    icon: Award,
+    title: "Daily Tactics",
+    description: "Daily calculation challenges with interactive engine",
+    href: "/puzzles",
+    icon: Puzzle,
+    badge: "Daily",
   },
+  {
+    title: "Board Editor",
+    description: "Setup custom positions, analyze with Stockfish & copy FEN",
+    href: "/fen-converter",
+    icon: LayoutGrid,
+  },
+  {title:'AI Analyzer', href:'/fen-converter#ai-analyzer', description:'Get an explanation of your position', icon:LayoutGrid},
+  {title:'Chess Tools', href:'/tools', description:'Explore chess utilities', icon:LayoutGrid},
+  {title:'Worksheets', href:'/resources', description:'Open your assigned PDF materials', icon:GraduationCap},
 ];
 
 interface NavMenuProps {
@@ -225,17 +220,28 @@ export function DesktopNavigationDropdowns({ currentPath }: { currentPath: strin
     <div className="flex items-center gap-1">
       <NavMenu label="Academy" currentPath={currentPath} activePrefixes={academyItems.map(item=>item.href)} items={academyItems}/>
       <NavMenu
-        label="Learn"
+        label="Learning"
         items={learnItems}
-        activePrefixes={["/plans", "/courses", "/video-classes", "/puzzles", "/fen-converter"]}
+        activePrefixes={learnItems.map(item => item.href)}
         currentPath={currentPath}
       />
       <NavMenu
         label="Play"
         items={competeItems}
-        activePrefixes={["/play", "/games", "/tournaments", "/leaderboard", "/achievements"]}
+        activePrefixes={competeItems.map(item => item.href)}
         currentPath={currentPath}
       />
+      <Link
+        href="/achievements"
+        className={cn(
+          "px-2.5 xl:px-3 py-1.5 rounded-full text-xs xl:text-sm font-medium transition-colors whitespace-nowrap",
+          currentPath === "/achievements" || currentPath.startsWith("/achievements/")
+            ? "text-primary font-semibold bg-primary/10"
+            : "text-muted-foreground hover:text-foreground hover:bg-muted/50"
+        )}
+      >
+        Achievements
+      </Link>
       <Link
         href="/plans"
         className={cn(

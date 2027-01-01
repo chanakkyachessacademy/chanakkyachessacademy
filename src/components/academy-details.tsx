@@ -110,6 +110,7 @@ export async function CoachingFees() {
       <p className="mt-3 text-muted-foreground">
         Contact R. Vinodh for batch timings and availability.
       </p>
+      <h3 id="group-classes" className="mt-6 scroll-mt-28 text-xl font-semibold">Group classes</h3>
       <div className="my-6 grid gap-5 md:grid-cols-2">
         {[
           [
@@ -138,7 +139,7 @@ export async function CoachingFees() {
       <div className="flex flex-wrap gap-5 font-semibold underline underline-offset-4">
         <a href="tel:+919629223331">Call {academy.contact.phone}</a>
         <a href={'https://wa.me/' + academy.contact.whatsapp}>Arrange payment on WhatsApp</a>
-        <Link
+        <Link id="private-classes"
           href="https://wa.me/919629223331?text=Please%20share%20one-to-one%20coaching%20rates"
           className="inline-flex items-center gap-2"
         >

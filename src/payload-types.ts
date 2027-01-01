@@ -251,6 +251,10 @@ export interface UserAuthOperations {
  */
 export interface User {
   id: string;
+  /**
+   * Only assigned PDF materials can be opened. Clear to revoke access.
+   */
+  worksheetApproved?: boolean | null;
   trainingGroup?: string[] | null;
   chessProfile?: {
     birthDate?: string | null;
@@ -1805,6 +1809,9 @@ export interface Coach {
  * via the `definition` "worksheets".
  */
 export interface Worksheet {
+  /**
+   * Add individual students or remove names here. Only approved recipients can open this PDF.
+   */
   id: string;
   title: string;
   students: (string | User)[];
@@ -2486,6 +2493,7 @@ export interface PayloadMigration {
 /**
  * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "users_select".
+  worksheetApproved?: T;
  */
 export interface UsersSelect<T extends boolean = true> {
   trainingGroup?: T;

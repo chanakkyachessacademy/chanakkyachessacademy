@@ -171,7 +171,7 @@ export default async function DashboardPage({
         actions={
           <div className="flex flex-wrap items-center gap-2">
             <Link href="/games/external" className="p-2 text-sm underline">Practice history</Link>
-            <Link href="/resources" className="p-2 text-sm underline">Worksheets</Link>
+            <Link href="/resources" className="p-2 text-sm underline">PDF materials &amp; worksheets</Link>
             {plan === 'none' && (
               <Button
                 asChild

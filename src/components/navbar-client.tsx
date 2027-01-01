@@ -8,22 +8,15 @@ import {
   Loader2,
   LayoutDashboard,
   Search,
-  Video,
   GraduationCap,
-  BrainCircuit,
-  Users,
   Swords,
-  Scroll,
-  Trophy,
   Award,
-  Flame,
   Crown,
   Calendar,
   ShieldAlert,
   Settings,
   CreditCard,
   X,
-  LayoutGrid,
   BookOpen,
   Mail,
   Compass,
@@ -45,7 +38,7 @@ import { Logo } from "./Logo/Logo";
 import { localPrivateWork } from '@/lib/db/portal'
 import { signOutFromDevice } from '@/components/auth/portal-sign-out'
 import { NotificationBell } from "@/components/notifications/NotificationBell";
-import { DesktopNavigationDropdowns } from "./navbar/nav-dropdowns";
+import { DesktopNavigationDropdowns, learnItems, competeItems } from "./navbar/nav-dropdowns";
 import { dashboardFor } from '@/lib/portal';
 import { UserProfileMenu } from "./navbar/user-profile-menu";
 import { SoundToggle } from "@/components/sound-toggle";
@@ -146,7 +139,7 @@ const RESERVED_SIDEBAR_HREFS = new Set([
   "/tournaments",
   "/achievements",
   "/leaderboard",
-  "/plans",
+  "/resources", "/tools", "/faq", "/roadmap",
   "/posts",
   "/contact",
   "/contacts",
@@ -211,7 +204,7 @@ export function NavbarClient({
 
   // Merge CMS nav items with default Posts & Contact links (deduplicated by normalized href)
   const desktopExtraLinks = useMemo(() => {
-    const seen = new Set<string>(["/plans"]);
+    const seen = new Set<string>(RESERVED_SIDEBAR_HREFS);
     const merged: NavItem[] = [];
 
     for (const item of cmsNavItems) {
@@ -250,101 +243,19 @@ export function NavbarClient({
   const userPlan = user?.plan ? user.plan.toUpperCase() : "FREE EXPLORER";
   const isUserPremium = user?.isPremium;
 
-  const learnLinks: SidebarLinkItem[] = [
-    {
-      href: "/video-classes",
-      label: "Video Classes",
-      icon: Video,
-      iconClassName: "text-primary",
-      badge: "Protected",
-      badgeVariant: "outline",
-      badgeClassName: "border-primary/30 text-primary",
-    },
-    {
-      href: "/courses",
-      label: "Curriculum Courses",
-      icon: GraduationCap,
-      iconClassName: "text-emerald-500",
-    },
-    {
-      href: "/puzzles",
-      label: "Daily Tactical Puzzles",
-      icon: BrainCircuit,
-      iconClassName: "text-amber-500",
-      pulseDot: true,
-    },
-    {
-      href: "/plans",
-      label: "1-on-1 Private Coaching",
-      icon: Users,
-      iconClassName: "text-indigo-500",
-      badge: "1-on-1",
-      badgeVariant: "default",
-      badgeClassName: "bg-primary/20 text-primary border-0",
-    },
-    {
-      href: "/fen-converter",
-      label: "Board Editor & Analysis",
-      icon: LayoutGrid,
-      iconClassName: "text-sky-500",
-    },
-  ];
-
-  const arenaLinks: SidebarLinkItem[] = [
-    {
-      href: "/play",
-      label: "Play Chess Online (1v1)",
-      icon: Swords,
-      iconClassName: "text-emerald-500",
-      badge: "Live",
-      badgeVariant: "default",
-      badgeClassName: "bg-emerald-500/20 text-emerald-600 dark:text-emerald-400 border border-emerald-500/30",
-    },
-    {
-      href: "/games",
-      label: "Games Explorer (Stockfish 17)",
-      icon: Scroll,
-      iconClassName: "text-slate-400",
-    },
-    {
-      href: "/tournaments",
-      label: "Tournaments",
-      icon: Trophy,
-      iconClassName: "text-amber-500",
-    },
-    {
-      href: "/achievements",
-      label: "Hall of Fame & Trophies",
-      icon: Award,
-      iconClassName: "text-amber-400",
-    },
-    {
-      href: "/leaderboard",
-      label: "Leaderboard",
-      icon: Flame,
-      iconClassName: "text-orange-500",
-    },
-  ];
-
+  const sidebarItem = ({ title, href, icon }: typeof learnItems[number]): SidebarLinkItem => ({
+    label: title, href, icon, iconClassName: 'text-primary',
+  })
+  const learnLinks = learnItems.map(sidebarItem)
+  const arenaLinks = competeItems.map(sidebarItem)
+  const primaryLinks: SidebarLinkItem[] = [
+    {label:'Achievements',href:'/achievements',icon:Award,iconClassName:'text-primary'},
+    {label:'Fees',href:'/plans',icon:Crown,iconClassName:'text-primary'},
+  ]
   const exploreLinks: SidebarLinkItem[] = [
-{label:'Coaching team',href:'/coaches',icon:ExternalLink,iconClassName:'text-primary'},
-{label:'Branches',href:'/branches',icon:ExternalLink,iconClassName:'text-primary'},
-{label:'Upcoming events',href:'/events',icon:ExternalLink,iconClassName:'text-primary'},
-{label:'Chess tools',href:'/tools',icon:ExternalLink,iconClassName:'text-primary'},
-{label:'Learning roadmap',href:'/roadmap',icon:ExternalLink,iconClassName:'text-primary'},
-{label:'Worksheets',href:'/resources',icon:ExternalLink,iconClassName:'text-primary'},
-{label:'FAQ',href:'/faq',icon:ExternalLink,iconClassName:'text-primary'},
-
-    {
-      href: "/plans",
-      label: "Coaching fees",
-      icon: Crown,
-      iconClassName: "text-primary",
-      badge: "Monthly",
-      badgeVariant: "default",
-      badgeClassName: "bg-primary text-primary-foreground font-bold",
-      highlight: true,
-    },
+    {label:'Coaching team',href:'/coaches',icon:ExternalLink,iconClassName:'text-primary'},
+    {label:'Branches',href:'/branches',icon:ExternalLink,iconClassName:'text-primary'},
+    {label:'Upcoming events',href:'/events',icon:ExternalLink,iconClassName:'text-primary'},
     {
       href: "/posts",
       label: "Articles & Chess Insights",
@@ -629,7 +540,7 @@ export function NavbarClient({
                   <div className="space-y-1">
                     <p className="text-[10px] font-extrabold uppercase text-muted-foreground/80 tracking-wider px-2 mb-1.5 flex items-center gap-1.5">
                       <GraduationCap className="w-3 h-3 text-primary" />
-                      Learn &amp; Master
+                      Learning
                     </p>
                     {learnLinks.map((item) => (
                       <SidebarNavItem
@@ -645,7 +556,7 @@ export function NavbarClient({
                   <div className="space-y-1">
                     <p className="text-[10px] font-extrabold uppercase text-muted-foreground/80 tracking-wider px-2 mb-1.5 flex items-center gap-1.5">
                       <Swords className="w-3 h-3 text-amber-500" />
-                      Play &amp; Arena
+                      Play
                     </p>
                     {arenaLinks.map((item) => (
                       <SidebarNavItem
@@ -657,11 +568,14 @@ export function NavbarClient({
                     ))}
                   </div>
 
+                  {primaryLinks.map(item => (
+                    <SidebarNavItem key={item.href} item={item} active={isActive(item.href)} onNavigate={() => setOpen(false)} />
+                  ))}
                   {/* Group C: Plans, Articles & Contact */}
                   <div className="space-y-1">
                     <p className="text-[10px] font-extrabold uppercase text-muted-foreground/80 tracking-wider px-2 mb-1.5 flex items-center gap-1.5">
                       <Compass className="w-3 h-3 text-amber-400" />
-                      Plans &amp; Academy
+                      Academy
                     </p>
                     {exploreLinks.map((item) => (
                       <SidebarNavItem

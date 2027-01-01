@@ -64,6 +64,17 @@ export const Users: CollectionConfig = {
   },
   fields: [
     {
+      name: 'worksheetApproved',
+      label: 'Approve access to assigned PDFs',
+      type: 'checkbox',
+      defaultValue: false,
+      access: { create: isAdminField, update: isAdminField, read: isAdminOrSelfField },
+      admin: {
+        position: 'sidebar',
+        description: 'Only assigned PDF materials can be opened. Clear to revoke access.',
+      },
+    },
+    {
       name: 'trainingGroup',
       label: 'Training groups',
       hasMany: true,

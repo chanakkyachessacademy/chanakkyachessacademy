@@ -317,7 +317,9 @@ export default function FenConverterPage() {
 
           <div className="grid grid-cols-1 gap-4">
             <StockfishPanel fen={fen} onEvalUpdate={(score) => setEvalScore(score)} />
-            <AiFenExplainer fen={fen} orientation={orientation} />
+            <div id="ai-analyzer" className="scroll-mt-28">
+              <AiFenExplainer fen={fen} orientation={orientation} />
+            </div>
             <div className="border p-4 rounded-xl bg-card shadow-sm space-y-2">
               <h3 className="font-semibold text-sm">Import PGN</h3>
               <PgnLoader onLoad={setFen} />

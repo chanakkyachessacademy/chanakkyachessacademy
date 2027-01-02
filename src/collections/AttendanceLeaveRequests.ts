@@ -1,3 +1,4 @@
+import { studentOptions } from '@/access/studentOptions'
 import { APIError, type CollectionConfig } from 'payload'
 import { assignedSessionAccess, isAdmin } from '@/access/attendance'
 import { academyDate } from '@/lib/academy/maintenance'
@@ -21,7 +22,7 @@ export const AttendanceLeaveRequests: CollectionConfig = {
     delete: isAdmin,
   },
   fields: [
-    { name: 'student', type: 'relationship', relationTo: 'users', required: true, index: true },
+    { name: 'student', type: 'relationship', relationTo: 'users', filterOptions: studentOptions, required: true, index: true },
     { name: 'batch', type: 'relationship', relationTo: 'batches', required: true, index: true },
     {
       name: 'date', type: 'text', required: true,

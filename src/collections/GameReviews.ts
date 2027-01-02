@@ -1,3 +1,4 @@
+import { studentOptions } from '@/access/studentOptions'
 import { type CollectionConfig, type Access, type AccessResult, APIError } from 'payload'
 import { isAdmin, isAdminField } from '@/access/user-access'
 import { coachRoster } from '@/access/coach-roster'
@@ -63,7 +64,7 @@ export const GameReviews: CollectionConfig = {
     }],
   },
   fields: [
-    { name: 'student', type: 'relationship', relationTo: 'users', required: true, index: true, access: { update: isAdminField } },
+    { name: 'student', type: 'relationship', relationTo: 'users', filterOptions: studentOptions, required: true, index: true, access: { update: isAdminField } },
     { name: 'game', type: 'relationship', relationTo: 'games', required: true },
     { name: 'requestNote', type: 'textarea', label: 'What would you like reviewed?' },
     {
@@ -82,6 +83,7 @@ export const GameReviews: CollectionConfig = {
       name: 'assignedCoach',
       type: 'relationship',
       relationTo: 'users',
+      filterOptions: { roles: { equals: 'coach' } },
       label: 'Assigned Coach',
       admin: { position: 'sidebar' },
     },

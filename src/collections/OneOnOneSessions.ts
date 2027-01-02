@@ -1,3 +1,4 @@
+import { studentOptions } from '@/access/studentOptions'
 import type { CollectionConfig, Access, AccessResult } from 'payload'
 import { isCoachOrAdmin, isAdmin } from '@/access/attendance'
 import { sanitizePGN, sanitizeText } from '@/utilities/sanitizeChessInput'
@@ -59,6 +60,7 @@ export const OneOnOneSessions: CollectionConfig = {
       name: 'student',
       type: 'relationship',
       relationTo: 'users',
+      filterOptions: studentOptions,
       required: true,
       admin: {
         description: 'The student who booked this session.',
@@ -68,6 +70,7 @@ export const OneOnOneSessions: CollectionConfig = {
       name: 'coach',
       type: 'relationship',
       relationTo: 'users',
+      filterOptions: { roles: { equals: 'coach' } },
       required: true,
       admin: {
         description: 'The coach who will conduct this session.',

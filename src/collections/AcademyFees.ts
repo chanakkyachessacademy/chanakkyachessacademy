@@ -1,3 +1,4 @@
+import { studentOptions } from '@/access/studentOptions'
 import type { CollectionConfig } from 'payload'
 import { isAdmin } from '@/access/attendance'
 import { isAdminField } from '@/access/user-access'
@@ -28,7 +29,7 @@ export const AcademyFees: CollectionConfig = {
     { name: 'settledOrder', type: 'text', admin: { hidden: true },
       access: { read: isAdminField, create: () => false, update: () => false } },
     { name: 'title', type: 'text', required: true, maxLength: 120 },
-    { name: 'student', type: 'relationship', relationTo: 'users', required: true, index: true },
+    { name: 'student', type: 'relationship', relationTo: 'users', filterOptions: studentOptions, required: true, index: true },
     {
       type: 'row',
       fields: [

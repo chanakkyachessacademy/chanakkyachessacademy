@@ -48,6 +48,7 @@ export const AttendanceSessions: CollectionConfig = {
       name: 'coach',
       type: 'relationship',
       relationTo: 'users',
+      filterOptions: { roles: { in: ['coach', 'admin'] } },
       defaultValue: ({ user }) => user?.id,
     },
     {

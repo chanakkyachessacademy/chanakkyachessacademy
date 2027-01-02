@@ -1,3 +1,4 @@
+import { studentOptions } from '@/access/studentOptions'
 import type { CollectionConfig, Where } from 'payload'
 import { APIError } from 'payload'
 import { isClockTime, weeklyConflict } from '@/lib/academy/schedule'
@@ -112,6 +113,7 @@ export const Batches: CollectionConfig = {
       access: { read: staffOnly, update: adminOnly },
       type: 'relationship',
       relationTo: 'users',
+      filterOptions: { roles: { equals: 'coach' } },
       hasMany: true,
       label: 'Assigned Coaches',
     },
@@ -120,6 +122,7 @@ export const Batches: CollectionConfig = {
       access: { read: staffOnly, update: adminOnly },
       type: 'relationship',
       relationTo: 'users',
+      filterOptions: studentOptions,
       hasMany: true,
       label: 'Enrolled Students',
     },

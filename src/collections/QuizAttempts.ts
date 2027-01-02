@@ -1,3 +1,4 @@
+import { studentOptions } from '@/access/studentOptions'
 import type { CollectionConfig } from 'payload'
 import { coachQuizAttempts } from '@/access/quiz-roster'
 import { isAdmin } from '@/access/attendance'
@@ -35,6 +36,7 @@ export const QuizAttempts: CollectionConfig = {
       name: 'student',
       type: 'relationship',
       relationTo: 'users',
+      filterOptions: studentOptions,
       required: true,
       access: { update: () => false },
       index: true,

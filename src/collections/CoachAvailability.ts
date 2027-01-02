@@ -37,6 +37,7 @@ export const CoachAvailability: CollectionConfig = {
       name: 'coach',
       type: 'relationship',
       relationTo: 'users',
+      filterOptions: { roles: { equals: 'coach' } },
       required: true,
       admin: {
         description: 'The coach whose availability this record represents.',

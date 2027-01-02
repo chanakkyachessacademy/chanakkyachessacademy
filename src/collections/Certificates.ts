@@ -1,3 +1,4 @@
+import { studentOptions } from '@/access/studentOptions'
 import { APIError, type CollectionConfig } from 'payload'
 import { isAdmin } from '../access/user-access'
 import { getPortal } from '../lib/portal'
@@ -58,7 +59,7 @@ export const Certificates: CollectionConfig = {
     ],
   },
   fields: [
-    { name: 'student', type: 'relationship', relationTo: 'users', required: true, index: true },
+    { name: 'student', type: 'relationship', relationTo: 'users', filterOptions: studentOptions, required: true, index: true },
     { name: 'recipient', type: 'text', required: true, admin: { readOnly: true } },
     { name: 'event', type: 'text', required: true, maxLength: 100 },
     { name: 'result', type: 'text', required: true, maxLength: 70 },

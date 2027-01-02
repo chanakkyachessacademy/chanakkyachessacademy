@@ -1,3 +1,4 @@
+import { studentOptions } from '@/access/studentOptions'
 import { APIError, type CollectionConfig } from 'payload'
 import { isAdmin } from '@/access/user-access'
 import { coachRoster } from '@/access/coach-roster'
@@ -41,7 +42,7 @@ export const CourseEnrolments: CollectionConfig = {
     }],
   },
   fields: [
-    { name: 'student', type: 'relationship', relationTo: 'users', required: true },
+    { name: 'student', type: 'relationship', relationTo: 'users', filterOptions: studentOptions, required: true },
     { name: 'course', type: 'relationship', relationTo: 'courses', required: true },
   ],
 }

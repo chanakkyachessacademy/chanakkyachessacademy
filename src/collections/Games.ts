@@ -1,3 +1,4 @@
+import { studentOptions } from '@/access/studentOptions'
 import type { CollectionConfig } from 'payload'
 import { authenticated } from '../access/authenticated'
 import { isCoachOrAdmin, isAdmin } from '@/access/attendance'
@@ -233,6 +234,7 @@ export const Games: CollectionConfig = {
                       name: 'student',
                       type: 'relationship',
                       relationTo: 'users',
+                      filterOptions: studentOptions,
                       label: 'Academy Student (Optional link)',
                     },
                   ],
@@ -275,6 +277,7 @@ export const Games: CollectionConfig = {
                       name: 'student',
                       type: 'relationship',
                       relationTo: 'users',
+                      filterOptions: studentOptions,
                       label: 'Academy Student (Optional link)',
                     },
                   ],

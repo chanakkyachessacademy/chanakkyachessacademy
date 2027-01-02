@@ -1,3 +1,4 @@
+import { studentOptions } from '@/access/studentOptions'
 import type { CollectionConfig } from 'payload'
 import { isAdmin } from '@/access/user-access'
 import { feeReminderStages } from '@/lib/academy/whatsapp-fee-format'
@@ -9,7 +10,7 @@ export const WhatsAppFeeReminders: CollectionConfig = {
   fields: [
     { name: 'stage', type: 'select', required: true, options: [...feeReminderStages.map(({ id, label }) => ({ value: id, label })), 'test'] },
     { name: 'fee', type: 'relationship', relationTo: 'academy-fees' },
-    { name: 'student', type: 'relationship', relationTo: 'users' },
+    { name: 'student', type: 'relationship', relationTo: 'users', filterOptions: studentOptions },
     { name: 'studentName', type: 'text', required: true },
     { name: 'feeTitle', type: 'text', required: true },
     { name: 'maskedNumber', type: 'text', required: true },

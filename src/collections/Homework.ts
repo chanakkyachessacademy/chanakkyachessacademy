@@ -1,3 +1,4 @@
+import { studentOptions } from '@/access/studentOptions'
 import { Chess } from 'chess.js'
 import type { Access, CollectionConfig } from 'payload'
 import { APIError } from 'payload'
@@ -197,8 +198,8 @@ export const Homework: CollectionConfig = {
       admin: { hidden: true },
       access: { create: () => false, update: () => false },
     },
-    { name: 'student', type: 'relationship', relationTo: 'users', required: true, index: true },
-    { name: 'coach', type: 'relationship', relationTo: 'users', required: true, index: true },
+    { name: 'student', type: 'relationship', relationTo: 'users', filterOptions: studentOptions, required: true, index: true },
+    { name: 'coach', type: 'relationship', relationTo: 'users', filterOptions: { roles: { in: ['coach', 'admin'] } }, required: true, index: true },
     { name: 'title', type: 'text', required: true, maxLength: 120 },
     { name: 'instructions', type: 'textarea', required: true, maxLength: 5000 },
     {

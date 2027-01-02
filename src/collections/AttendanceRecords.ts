@@ -1,3 +1,4 @@
+import { studentOptions } from '@/access/studentOptions'
 import type { CollectionConfig } from 'payload'
 import { validateCoachAttendance, assignedRecordAccess, isCoachOrAdmin, isAdmin, ownAttendanceOnly } from '@/access/attendance'
 
@@ -28,6 +29,7 @@ export const AttendanceRecords: CollectionConfig = {
       name: 'student',
       type: 'relationship',
       relationTo: 'users',
+      filterOptions: studentOptions,
       required: true,
       index: true,
     },

@@ -27,6 +27,9 @@ importers:
 
   .:
     dependencies:
+      '@hyzyla/pdfium':
+        specifier: 3.0.1
+        version: 3.0.1
       '@payloadcms/admin-bar':
         specifier: 3.94.2
         version: 3.94.2(react-dom@19.2.9(react@19.2.9))(react@19.2.9)
@@ -1097,6 +1100,10 @@ packages:
   '@humanwhocodes/retry@0.4.3':
     resolution: {integrity: sha512-bV0Tgo9K4hfPCek+aMAn81RppFKv2ySDQeMoSZuvTASywNTnVJCArCZE2FWqpvIatKu7VMRLWlR1EazvVhDyhQ==}
     engines: {node: '>=18.18'}
+
+  '@hyzyla/pdfium@3.0.1':
+    resolution: {integrity: sha512-/SyNGvZh/XVIKRrKtLpAzowo8nLKWXRz3bQ2yJxoHrYsvhkIuW1q2MlmvMqekMtfy7+eAHp5gOHlp2xwGj9niQ==}
+    engines: {node: '>=22'}
 
   '@img/colour@1.1.0':
     resolution: {integrity: sha512-Td76q7j57o/tLVdgS746cYARfSyxk8iEfRxewL9h4OMzYhbW4TAcppl0mT4eyqXddh6L/jwoM75mo7ixa/pCeQ==}
@@ -7090,6 +7097,8 @@ snapshots:
   '@humanwhocodes/module-importer@1.0.1': {}
 
   '@humanwhocodes/retry@0.4.3': {}
+
+  '@hyzyla/pdfium@3.0.1': {}
 
   '@img/colour@1.1.0': {}
 

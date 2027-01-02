@@ -49,6 +49,7 @@ export function signInDestination(user: Parameters<typeof getPortal>[0], request
   if (pathname === '/attendance' && portal === 'coach') return '/coach/attendance'
   if (pathname === '/attendance' && portal === 'admin') return '/admin/collections/attendance-sessions'
   const destination = pathname + search + target.hash
+  if (portal === 'student' && pathname === '/resources') return destination
   const targetPortal = /^\/admin(?:\/|$)/.test(pathname) ? 'admin' : (Object.keys(portalHome) as Portal[]).find((key) =>
     pathname === portalHome[key] || pathname.startsWith(`${portalHome[key]}/`),
   )

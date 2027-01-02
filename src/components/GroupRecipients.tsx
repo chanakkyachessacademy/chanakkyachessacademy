@@ -2,7 +2,13 @@
 
 import { Button, useForm, useFormFields } from '@payloadcms/ui'
 
-export function GroupRecipients({ groups }: { groups: { name: string; ids: string[] }[] }) {
+export function GroupRecipients({
+  groups,
+  approvedIds,
+}: {
+  approvedIds: string[]
+  groups: { name: string; ids: string[] }[]
+}) {
   const { dispatchFields, setModified } = useForm()
   const value = useFormFields(([fields]) => fields.students?.value)
   const selected = new Set<string>(Array.isArray(value) ? value : [])
@@ -11,8 +17,8 @@ export function GroupRecipients({ groups }: { groups: { name: string; ids: strin
       <legend>Training groups</legend>
       <p>
         {groups.length
-          ? 'Add current members of one or more homework groups. Future membership changes will leave this list unchanged.'
-          : 'Create training groups in Homework, or choose individual students below.'}
+          ? 'Add current members of one or more training groups. Future membership changes will leave this list unchanged.'
+          : 'Assign training groups in Users, or choose individual students below.'}
       </p>
       {groups.map(({ name, ids }) => {
         const count = ids.filter((id) => !selected.has(id)).length
@@ -35,7 +41,10 @@ export function GroupRecipients({ groups }: { groups: { name: string; ids: strin
           </Button>
         )
       })}
-      <p>{selected.size} selected</p>
+      <p>
+        {selected.size} selected · {approvedIds.filter((id) => selected.has(id)).length} approved to
+        read now. Review recipients before saving.
+      </p>
     </fieldset>
   )
 }

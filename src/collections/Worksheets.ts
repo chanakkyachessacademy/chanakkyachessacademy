@@ -9,9 +9,7 @@ export const Worksheets: CollectionConfig = {
     create: isAdmin,
     update: isAdmin,
     delete: isAdmin,
-    read: ({ req }) =>
-      isAdmin({ req }) ||
-      (req.user?.worksheetApproved === true ? { students: { in: [req.user.id] } } : false),
+    read: isAdmin,
   },
   fields: [
     { name: 'title', type: 'text', required: true },
@@ -26,16 +24,16 @@ export const Worksheets: CollectionConfig = {
       filterOptions: { roles: { equals: 'user' } },
       admin: {
         description:
-          'Add individual students or remove names here. Only approved recipients can open this PDF.',
+          'Leave empty for the staff library. Only approved recipients can read this PDF as students.',
       },
       type: 'relationship',
       relationTo: 'users',
       hasMany: true,
-      required: true,
       access: { read: ({ req }) => Boolean(req.user?.roles.includes('admin')) },
     },
     {
       name: 'pdf',
+      access: { read: ({ req }) => Boolean(req.user?.roles.includes('admin')) },
       type: 'textarea',
       required: true,
       admin: { components: { Field: '/components/WorksheetField#WorksheetField' } },

@@ -1810,12 +1810,12 @@ export interface Coach {
  * via the `definition` "worksheets".
  */
 export interface Worksheet {
-  /**
-   * Add individual students or remove names here. Only approved recipients can open this PDF.
-   */
   id: string;
   title: string;
-  students: (string | User)[];
+  /**
+   * Leave empty for the staff library. Only approved recipients can read this PDF as students.
+   */
+  students?: (string | User)[] | null;
   pdf: string;
   updatedAt: string;
   createdAt: string;

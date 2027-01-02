@@ -44,6 +44,7 @@
     "skills:install": "npx --yes skills@1.5.18 add payloadcms/skills --skill payload --agent codex --yes"
   },
   "dependencies": {
+    "@hyzyla/pdfium": "3.0.1",
     "@payloadcms/admin-bar": "3.94.2",
     "@payloadcms/db-mongodb": "3.94.2",
     "@payloadcms/email-resend": "3.94.2",

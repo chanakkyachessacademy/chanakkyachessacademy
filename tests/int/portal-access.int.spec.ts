@@ -15,6 +15,7 @@ describe('portal access', () => {
     const student = { roles: ['user'] }
     expect(signInDestination(student, '/dashboard/fees?payment=processing')).toBe('/dashboard/fees?payment=processing')
     expect(signInDestination(student, '/quizzes/123')).toBe('/dashboard/quizzes/123')
+    expect(signInDestination(student, '/resources')).toBe('/resources')
     const invitation = '/play/simuls/521000000000000000000001/521000000000000000000002'
     expect(signInDestination(student, invitation)).toBe(invitation)
     expect(signInDestination({ roles: ['coach'] }, '/coach/schedule/branches')).toBe('/coach/schedule/branches')

@@ -42,6 +42,7 @@ const coachSections: NavSection[] = [
       { href: '/coach/quizzes', label: 'Quizzes', icon: ClipboardList },
       { href: '/coach/courses', label: 'Courses', icon: BookOpen },
       { href: '/coach/puzzle-library', label: 'Puzzle Library', icon: Sparkles },
+      { href: '/coach/pdf-library', label: 'PDF Library', icon: BookOpen },
       { href: '/coach/attendance', label: 'Attendance Hub', icon: CalendarCheck },
     ],
   },
@@ -66,6 +67,7 @@ const studentSections = (guardian?: boolean): NavSection[] => [
     title: 'Learning',
     items: [
       { href: '/dashboard', label: 'Overview', icon: LayoutDashboard },
+      { href: '/resources', label: 'PDF materials', icon: BookOpen },
       { href: '/dashboard/classrooms', label: 'Live Classrooms', icon: Video },
       { href: '/dashboard/openings', label: 'Opening academy', icon: BookOpen },
       { href: '/dashboard/quizzes', label: 'Quizzes', icon: ClipboardList },

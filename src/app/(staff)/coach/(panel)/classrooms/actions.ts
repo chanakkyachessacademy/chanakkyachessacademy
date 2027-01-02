@@ -5,7 +5,8 @@ import config from '@payload-config'
 import { DEFAULT_POSITION } from 'chess.js'
 import { revalidatePath } from 'next/cache'
 import { redirect } from 'next/navigation'
-import { APIError, getPayload } from 'payload'
+import { weeklyClasses } from '@/lib/weekly-classes'
+import { APIError, getPayload, createLocalReq, initTransaction, commitTransaction, killTransaction } from 'payload'
 import { requireCoachUser } from '../require-coach-user'
 
 const objectId = /^[a-f0-9]{24}$/i
@@ -50,7 +51,11 @@ export async function createClassroom(_state: Result, form: FormData): Promise<R
   if (audience === 'private' && (!students.length || students.some((id) => !objectId.test(id)))) {
     return { error: 'Choose at least one student from your assigned batches.' }
   }
-  if (!active && (!/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}$/.test(scheduled) ||
+  const recurring = form.get('intent') === 'weekly'
+  const series = weeklyClasses(String(form.get('from')), String(form.get('until')), String(form.get('time')), form.getAll('days').map(String))
+  if (recurring && series.error) return { error: series.error }
+  if (recurring && series.dates[0].getTime() <= Date.now()) return { error: 'Choose a future first class in IST.' }
+  if (!active && !recurring && (!/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}$/.test(scheduled) ||
       !Number.isFinite(startsAt.getTime()) || startsAt.getTime() <= Date.now() ||
       new Date(startsAt.getTime() + 330 * 60_000).toISOString().slice(0, 16) !== scheduled)) {
     return { error: 'Choose a future date and time in IST, or select Start now.' }
@@ -67,25 +72,36 @@ export async function createClassroom(_state: Result, form: FormData): Promise<R
   }
 
   const payload = await getPayload({ config })
-  let id: string
+  const req = await createLocalReq({ user }, payload)
+  const transactional = recurring && await initTransaction(req)
+  const ids: string[] = []
   try {
-    const room = await payload.create({
-      collection: 'classrooms', overrideAccess: false, user, depth: 0,
-      data: {
-        title, videoProvider, coach: user.id, startsAt: startsAt.toISOString(), active, fen: DEFAULT_POSITION,
-        ...(audience === 'private' ? { students } : { batch }),
-        ...(videoUrl ? { videoUrl } : {}),
-      },
-    })
-    id = room.id
+    for (const date of recurring ? series.dates : [startsAt]) {
+      const room = await payload.create({
+        collection: 'classrooms', overrideAccess: false, user, req, depth: 0,
+        data: {
+          title, videoProvider, coach: user.id, startsAt: date.toISOString(), active, fen: DEFAULT_POSITION,
+          ...(audience === 'private' ? { students } : { batch }),
+          ...(videoUrl ? { videoUrl } : {}),
+        },
+      })
+      ids.push(room.id)
+    }
+    if (transactional) await commitTransaction(req)
   } catch (error) {
+    if (transactional) await killTransaction(req)
+    else if (ids.length) {
+      // Standalone MongoDB has no transactions. Undo only this request's new rooms.
+      await payload.delete({ collection: 'classrooms', overrideAccess: true,
+        where: { id: { in: ids }, coach: { equals: user.id } } })
+    }
     if (error instanceof APIError && error.status === 403) {
       return { error: 'Choose an assigned active batch or students from your assigned active batches.' }
     }
     throw error
   }
   revalidatePath('/coach/classrooms')
-  redirect('/coach/classrooms/' + id)
+  redirect(recurring ? '/coach/classrooms' : '/coach/classrooms/' + ids[0])
 }
 
 export async function setClassroomActive(id: string, active: boolean, _state: Result): Promise<Result> {

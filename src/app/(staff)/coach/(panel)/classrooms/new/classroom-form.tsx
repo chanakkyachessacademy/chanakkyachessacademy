@@ -4,6 +4,7 @@ import { useActionState, useState } from 'react'
 import { CalendarClock, LockKeyhole, Radio, Users, Video } from 'lucide-react'
 import { Button } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
+import { weeklyClasses } from '@/lib/weekly-classes'
 import { createClassroom } from '../actions'
 
 type BatchOption = { id: string; name: string; students: { id: string; name: string }[] }
@@ -21,13 +22,19 @@ export function ClassroomForm({ batches, jitsi }: { batches: BatchOption[]; jits
   const [batchId, setBatchId] = useState(batches.length === 1 ? batches[0].id : '')
   const [students, setStudents] = useState<string[]>([])
   const [audience, setAudience] = useState<'batch' | 'private'>('batch')
-  const [timing, setTiming] = useState<'start' | 'schedule'>('start')
+  const [timing, setTiming] = useState<'start' | 'schedule' | 'weekly'>('start')
   const [title, setTitle] = useState('')
   const [videoUrl, setVideoUrl] = useState('')
   const [startsAt, setStartsAt] = useState('')
   const [state, submit, pending] = useActionState(createClassroom, {})
   const batch = batches.find(({ id }) => id === batchId)
   const isPrivate = audience === 'private'
+  const weekly = timing === 'weekly'
+  const [days, setDays] = useState<string[]>([])
+  const [from, setFrom] = useState('')
+  const [until, setUntil] = useState('')
+  const [time, setTime] = useState('')
+  const { dates, error } = weeklyClasses(from, until, time, days)
   const scheduled = timing === 'schedule'
 
   return (
@@ -86,16 +93,43 @@ export function ClassroomForm({ batches, jitsi }: { batches: BatchOption[]; jits
         </fieldset>
         <fieldset className="space-y-2 border-t pt-4">
           <legend className="text-sm font-medium">When will the class start?</legend>
-          <div className="grid grid-cols-2 gap-2">
+          <div className="grid sm:grid-cols-3 gap-2">
             <label className={optionClass}>
-              <input type="radio" name="intent" value="start" checked={!scheduled} onChange={() => setTiming('start')} className="accent-primary" />
+              <input type="radio" name="intent" value="start" checked={timing === 'start'} onChange={() => setTiming('start')} className="accent-primary" />
               <Radio aria-hidden="true" className="hidden size-4 sm:block" /> Right now
             </label>
             <label className={optionClass}>
               <input type="radio" name="intent" value="schedule" checked={scheduled} onChange={() => setTiming('schedule')} className="accent-primary" />
               <CalendarClock aria-hidden="true" className="hidden size-4 sm:block" /> Schedule for later
             </label>
+            <label className={optionClass}>
+              <input type="radio" name="intent" value="weekly" checked={weekly} onChange={() => setTiming('weekly')} className="accent-primary" />
+              Repeat weekly
+            </label>
           </div>
+          {weekly && <div className="space-y-4 pt-2 text-sm">
+            <fieldset>
+              <legend className="mb-2 font-medium">Class days</legend>
+              <div className="flex flex-wrap gap-2">
+                {['Mon','Tue','Wed','Thu','Fri','Sat','Sun'].map((label,index) => {
+                  const day = String((index + 1) % 7)
+                  return <label className={optionClass} key={day}>
+                    <input type="checkbox" name="days" value={day} checked={days.includes(day)}
+                      onChange={e => setDays(e.target.checked ? [...days, day] : days.filter(d => d !== day))} />
+                    {label}
+                  </label>
+                })}
+              </div>
+            </fieldset>
+            <div className="grid gap-3 sm:grid-cols-3">
+              <label className="min-w-0">Start date<Input type="date" name="from" required value={from} onChange={e=>setFrom(e.target.value)} /></label>
+              <label className="min-w-0">End date<Input type="date" name="until" required value={until} onChange={e=>setUntil(e.target.value)} /></label>
+              <label className="min-w-0">Start time (IST)<Input type="time" name="time" required value={time} onChange={e=>setTime(e.target.value)} /></label>
+            </div>
+            <p>Up to one year, including both dates. Each class uses the same meeting settings.</p>
+            <p aria-live="polite" className="font-medium">{error || dates.length + ' classes · ' +
+              [dates[0], dates[dates.length-1]].map(date=>date.toLocaleDateString('en-GB',{timeZone:'Asia/Kolkata',dateStyle:'medium'})).join(' – ')}</p>
+          </div>}
           {scheduled && (
             <div className="space-y-2 pt-1">
               <label htmlFor="classroom-start" className="text-sm font-medium">Scheduled start (IST)</label>
@@ -132,13 +166,13 @@ export function ClassroomForm({ batches, jitsi }: { batches: BatchOption[]; jits
         <dl className="space-y-3 text-sm">
           <div><dt className="text-muted-foreground">Access</dt><dd className="font-medium">{isPrivate ? `${students.length} selected` : batch?.name || 'Choose a batch'}</dd></div>
           <div className="flex items-start gap-2"><CalendarClock aria-hidden="true" className="mt-0.5 size-4 shrink-0 text-muted-foreground" />
-            <dt className="sr-only">Start</dt><dd>{scheduled ? 'Coach opens the room at class time' : 'Students can join as soon as you start'}</dd></div>
+            <dt className="sr-only">Start</dt><dd>{weekly || scheduled ? 'Coach opens the room at class time' : 'Students can join as soon as you start'}</dd></div>
           <div className="flex items-start gap-2"><Video aria-hidden="true" className="mt-0.5 size-4 shrink-0 text-muted-foreground" />
             <dt className="sr-only">Meeting</dt><dd>{options.find(([id]) => provider === id)?.[1]}</dd></div>
         </dl>
         {state.error && <p role="alert" className="rounded-lg bg-destructive/10 p-3 text-sm text-destructive">{state.error}</p>}
-        <Button className="h-11 w-full" disabled={pending || (isPrivate ? students.length === 0 : !batchId)}>
-          {pending ? 'Creating classroom…' : scheduled ? 'Schedule classroom' : 'Start now'}
+        <Button className="h-11 w-full" disabled={pending || (weekly && !!error) || (isPrivate ? students.length === 0 : !batchId)}>
+          {pending ? 'Creating classes...' : weekly ? 'Schedule classes (' + dates.length + ')' : scheduled ? 'Schedule classroom' : 'Start now'}
         </Button>
       </aside>
     </form>

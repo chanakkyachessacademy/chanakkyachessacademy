@@ -25,7 +25,7 @@ export async function GET(request: Request) {
   if (kind === 'classrooms' || kind === 'next-class') {
     const { docs } = await payload.find({
       collection: 'classrooms', select: { title: true, startsAt: true, active: true, batch: true, student: true },
-      user, overrideAccess: false, depth: 0, sort: kind === 'next-class' ? 'startsAt' : '-startsAt', limit: kind === 'next-class' ? 1 : 50,
+      user, overrideAccess: false, depth: 0, sort: kind === 'next-class' ? 'startsAt' : '-startsAt', ...(kind === 'next-class' ? { limit: 1 } : { pagination: false }),
       ...(kind === 'next-class' ? { where: { startsAt: { greater_than_equal: new Date().toISOString() } } } : {}),
     }).catch((error: unknown) => {
       // Students without a batch have no classroom access yet.

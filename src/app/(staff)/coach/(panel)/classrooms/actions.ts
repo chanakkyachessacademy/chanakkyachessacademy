@@ -52,9 +52,9 @@ export async function createClassroom(_state: Result, form: FormData): Promise<R
     return { error: 'Choose at least one student from your assigned batches.' }
   }
   const recurring = form.get('intent') === 'weekly'
-  const series = weeklyClasses(String(form.get('from')), String(form.get('until')), String(form.get('time')), form.getAll('days').map(String))
+  const series = weeklyClasses(String(form.get('from')), String(form.get('until')), String(form.get('time')), form.getAll('days').map(String), Date.now())
   if (recurring && series.error) return { error: series.error }
-  if (recurring && series.dates[0].getTime() <= Date.now()) return { error: 'Choose a future first class in IST.' }
+
   if (!active && !recurring && (!/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}$/.test(scheduled) ||
       !Number.isFinite(startsAt.getTime()) || startsAt.getTime() <= Date.now() ||
       new Date(startsAt.getTime() + 330 * 60_000).toISOString().slice(0, 16) !== scheduled)) {
@@ -74,13 +74,14 @@ export async function createClassroom(_state: Result, form: FormData): Promise<R
   const payload = await getPayload({ config })
   const req = await createLocalReq({ user }, payload)
   const transactional = recurring && await initTransaction(req)
+  const seriesId = crypto.randomUUID()
   const ids: string[] = []
   try {
     for (const date of recurring ? series.dates : [startsAt]) {
       const room = await payload.create({
         collection: 'classrooms', overrideAccess: false, user, req, depth: 0,
         data: {
-          title, videoProvider, coach: user.id, startsAt: date.toISOString(), active, fen: DEFAULT_POSITION,
+          seriesId, title, videoProvider, coach: user.id, startsAt: date.toISOString(), active, fen: DEFAULT_POSITION,
           ...(audience === 'private' ? { students } : { batch }),
           ...(videoUrl ? { videoUrl } : {}),
         },

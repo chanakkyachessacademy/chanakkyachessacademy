@@ -1,9 +1,9 @@
 const day = 86400000
 const offset = 330 * 60000
 
-export function weeklyClasses(start: string, end: string, time: string, days: string[]) {
+export function weeklyClasses(start: string, end: string, time: string, days: string[], now = -Infinity) {
   const dates: Date[] = []
-  const fail = (error: string) => ({ dates, error })
+  const fail = (error: string) => ({ dates, error, skipped: 0 })
   const valid = (s: string) => /^\d{4}-\d{2}-\d{2}$/.test(s) &&
     Number.isFinite(Date.parse(s)) && new Date(s).toISOString().startsWith(s)
   if (!valid(start) || !valid(end) || !/^([01]\d|2[0-3]):[0-5]\d$/.test(time))
@@ -20,5 +20,10 @@ export function weeklyClasses(start: string, end: string, time: string, days: st
       dates.push(new Date(date + (hour * 60 + minute) * 60000 - offset))
     }
   }
-  return dates.length ? { dates, error: '' } : fail('No selected weekdays fall within these dates.')
+  if (!dates.length) return fail('No selected weekdays fall within these dates.')
+  const upcoming = dates.filter(date => date.getTime() > now)
+  if (!upcoming.length) {
+    return { dates: upcoming, skipped: dates.length, error: 'No upcoming classes. Choose a later time in IST or extend the end date.' }
+  }
+  return { dates: upcoming, error: '', skipped: dates.length - upcoming.length }
 }

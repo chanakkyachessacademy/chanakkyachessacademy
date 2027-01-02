@@ -1,6 +1,6 @@
 'use client'
 
-import { useActionState, useState } from 'react'
+import { useActionState, useEffect, useState } from 'react'
 import { CalendarClock, LockKeyhole, Radio, Users, Video } from 'lucide-react'
 import { Button } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
@@ -34,7 +34,15 @@ export function ClassroomForm({ batches, jitsi }: { batches: BatchOption[]; jits
   const [from, setFrom] = useState('')
   const [until, setUntil] = useState('')
   const [time, setTime] = useState('')
-  const { dates, error } = weeklyClasses(from, until, time, days)
+  const [now, setNow] = useState(Date.now)
+  useEffect(() => {
+    if (!weekly) return
+    const refresh = () => setNow(Date.now())
+    refresh()
+    const timer = window.setInterval(refresh, 15000)
+    return () => window.clearInterval(timer)
+  }, [weekly])
+  const { dates, error, skipped } = weeklyClasses(from, until, time, days, now)
   const scheduled = timing === 'schedule'
 
   return (
@@ -126,6 +134,7 @@ export function ClassroomForm({ batches, jitsi }: { batches: BatchOption[]; jits
               <label className="min-w-0">End date<Input type="date" name="until" required value={until} onChange={e=>setUntil(e.target.value)} /></label>
               <label className="min-w-0">Start time (IST)<Input type="time" name="time" required value={time} onChange={e=>setTime(e.target.value)} /></label>
             </div>
+            {!!skipped && <p>Skipping {skipped} past {skipped === 1 ? 'class' : 'classes'}. Only upcoming sessions will be scheduled.</p>}
             <p>Up to one year, including both dates. Each class uses the same meeting settings.</p>
             <p aria-live="polite" className="font-medium">{error || dates.length + ' classes · ' +
               [dates[0], dates[dates.length-1]].map(date=>date.toLocaleDateString('en-GB',{timeZone:'Asia/Kolkata',dateStyle:'medium'})).join(' – ')}</p>

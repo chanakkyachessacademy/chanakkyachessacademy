@@ -24,3 +24,14 @@ test('rejects invalid dates, times and empty schedules', () => {
     ['2027-02-01','2027-01-31','09:00','1'],
   ]) assert.ok(weeklyClasses(start,end,time,Array.from(days)).error)
 })
+
+test('weekly classes skip elapsed IST slots but keep the original end date', () => {
+  const now = Date.parse('2027-02-01T12:30:00Z')
+  const series = weeklyClasses('2027-02-01', '2027-02-08', '18:00', ['1'], now)
+  assert.equal(series.skipped, 1)
+  assert.deepEqual(series.dates.map(d => d.toISOString()), ['2027-02-08T12:30:00.000Z'])
+  assert.equal(weeklyClasses('2027-02-01', '2027-02-01', '18:01', ['1'], now).dates.length, 1)
+  const past = weeklyClasses('2027-02-01', '2027-02-01', '17:59', ['1'], now)
+  assert.equal(past.dates.length, 0)
+  assert.match(past.error, /No upcoming classes/)
+})

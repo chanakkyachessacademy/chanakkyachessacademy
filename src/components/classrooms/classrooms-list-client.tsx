@@ -10,13 +10,9 @@ import { cn } from '@/utilities/ui'
 import { SnapshotStatus, usePortalSnapshot } from '@/components/auth/device-snapshot'
 import { CopyStudentLink } from './copy-student-link'
 
-export interface ClassroomItem {
-  id: string
-  title: string
-  startsAt: string
-  active?: boolean | null
-  privateLesson?: boolean
-}
+import { classroomCards, type ClassroomItem } from '@/lib/classroom-series'
+
+const weekday = new Intl.DateTimeFormat('en-IN', { weekday: 'short', timeZone: 'Asia/Kolkata' })
 
 function relativeHint(startsAt: string, nowMs: number, active?: boolean | null) {
   if (active) return 'Session in progress'
@@ -54,23 +50,8 @@ export function ClassroomsListClient({
     [],
   )
 
-  const { upcomingAndLive, past } = useMemo(() => {
-    const up: ClassroomItem[] = []
-    const prev: ClassroomItem[] = []
-    for (const room of view ?? []) {
-      const time = new Date(room.startsAt).getTime()
-      if (room.active || time >= nowMs) {
-        up.push(room)
-      } else {
-        prev.push(room)
-      }
-    }
-    up.sort((a, b) => {
-      if (Boolean(a.active) !== Boolean(b.active)) return a.active ? -1 : 1
-      return new Date(a.startsAt).getTime() - new Date(b.startsAt).getTime()
-    })
-    return { upcomingAndLive: up, past: prev }
-  }, [view, nowMs])
+  const upcomingAndLive = useMemo(() => classroomCards(view ?? [], nowMs, false), [view, nowMs])
+  const past = useMemo(() => classroomCards(view ?? [], nowMs, true), [view, nowMs])
 
   const activeList = tab === 'upcoming' ? upcomingAndLive : past
   const liveCount = upcomingAndLive.filter((r) => r.active && Date.parse(r.startsAt) <= nowMs).length
@@ -162,7 +143,7 @@ export function ClassroomsListClient({
             const hint = relativeHint(room.startsAt, nowMs, live)
             return (
               <li
-                key={room.id}
+                key={room.seriesId || room.id}
                 className={cn(
                   'flex flex-col justify-between gap-4 rounded-2xl border bg-card p-5 shadow-xs transition-all',
                   live
@@ -187,7 +168,7 @@ export function ClassroomsListClient({
                       </Badge>
                     )}
                     <span className="font-mono text-xs text-muted-foreground">
-                      {dateFormat.format(new Date(room.startsAt))} IST
+                      {room.sessions.length > 1 && !live && tab === 'upcoming' && 'Next · '}{dateFormat.format(new Date(room.startsAt))} IST
                     </span>
                   </div>
                   <h2 className="break-words text-lg font-bold text-foreground">{room.title}</h2>
@@ -195,12 +176,35 @@ export function ClassroomsListClient({
                     {room.privateLesson ? <LockKeyhole aria-hidden="true" className="size-4" /> : <Users aria-hidden="true" className="size-4" />}
                     {room.privateLesson ? 'Private lesson' : 'Batch lesson'}
                   </p>
+                  {room.sessions.length > 1 && (
+                    <details className="mt-3 text-sm">
+                      <summary className="cursor-pointer rounded-lg bg-muted px-3 py-2 font-medium">
+                        View schedule · {room.sessions.length} sessions
+                      </summary>
+                      <ul className="mt-2 max-h-56 divide-y overflow-y-auto">
+                        {room.sessions.map(session => {
+                          const running = session.active && Date.parse(session.startsAt) <= nowMs
+                          const date = new Date(session.startsAt)
+                          return (
+                            <li key={session.id} className="flex flex-wrap items-center justify-between gap-2 py-2">
+                              <span>{weekday.format(date)}, {dateFormat.format(date)} IST</span>
+                              {(isCoach || running) && (
+                                <Link className="font-semibold underline" href={basePath + '/' + session.id}>
+                                  {running ? 'Join live' : 'Open'}
+                                </Link>
+                              )}
+                            </li>
+                          )
+                        })}
+                      </ul>
+                    </details>
+                  )}
                 </div>
 
                 <div className="flex flex-wrap items-center justify-between gap-2 border-t border-border/60 pt-3">
                   {isCoach && room.active && <CopyStudentLink id={room.id} />}
 
-                  <Button
+                  {!isCoach && !live ? <span className="text-sm text-muted-foreground">Join when your coach starts the class.</span> : <Button
                     asChild
                     variant={live ? 'default' : 'outline'}
                     className={cn(
@@ -213,7 +217,7 @@ export function ClassroomsListClient({
                       {live ? 'Join Live Room' : isCoach ? 'Open Classroom' : 'Enter Room'}
                       <ArrowRight aria-hidden="true" className="ml-1.5 size-3.5" />
                     </a>
-                  </Button>
+                  </Button>}
                 </div>
               </li>
             )

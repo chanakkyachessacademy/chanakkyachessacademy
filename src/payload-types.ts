@@ -360,6 +360,7 @@ export interface Batch {
  */
 export interface Classroom {
   id: string;
+  seriesId?: string | null;
   title: string;
   batch?: (string | null) | Batch;
   coach: string | User;
@@ -2584,6 +2585,7 @@ export interface BatchesSelect<T extends boolean = true> {
  * via the `definition` "classrooms_select".
  */
 export interface ClassroomsSelect<T extends boolean = true> {
+  seriesId?: T;
   title?: T;
   batch?: T;
   coach?: T;

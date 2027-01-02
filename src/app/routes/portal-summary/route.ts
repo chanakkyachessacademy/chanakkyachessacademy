@@ -1,9 +1,14 @@
+import { classroomSummaries } from '@/lib/classroom-series'
 import config from '@payload-config'
-import { Forbidden, getPayload } from 'payload'
+import { getPayload } from 'payload'
 import { getCurrentUser } from '@/lib/auth'
 import { getPortal } from '@/lib/portal'
 
 export const dynamic = 'force-dynamic'
+const classroomFields = {
+  title: true, startsAt: true, active: true, batch: true, student: true,
+  students: true, coach: true, createdAt: true, seriesId: true,
+} as const
 const options = { headers: { 'Cache-Control': 'private, no-store' } }
 
 export async function GET(request: Request) {
@@ -23,18 +28,29 @@ export async function GET(request: Request) {
 
   const payload = await getPayload({ config })
   if (kind === 'classrooms' || kind === 'next-class') {
+    if (portal === 'student') {
+      // Invitations need titles and times before the room opens. Never return the meeting URL or roster.
+      const {docs:batches}=await payload.find({collection:'batches',overrideAccess:true,depth:0,pagination:false,
+        where:{isActive:{equals:true},students:{equals:user.id}},select:{coaches:true}})
+      if(!batches.length)return Response.json([],options)
+      const coaches=[...new Set(batches.flatMap(b=>b.coaches??[]).map(c=>typeof c==='string'?c:c.id))]
+      const future={startsAt:{greater_than_equal:new Date().toISOString()}}
+      const {docs:rooms}=await payload.find({collection:'classrooms',overrideAccess:true,depth:0,
+        select: classroomFields,
+        sort:'startsAt',...(kind==='next-class'?{limit:1}:{pagination:false}),
+        where:{and:[kind==='next-class'?future:{or:[future,{active:{equals:true}}]},
+          {or:[
+            {batch:{in:batches.map(b=>b.id)},or:[{student:{exists:false}},{student:{equals:null}},{student:{equals:user.id}}]},
+            {coach:{in:coaches},students:{equals:user.id}},
+          ]}]}})
+      return Response.json(classroomSummaries(rooms),options)
+    }
     const { docs } = await payload.find({
-      collection: 'classrooms', select: { title: true, startsAt: true, active: true, batch: true, student: true },
+      collection: 'classrooms', select: classroomFields,
       user, overrideAccess: false, depth: 0, sort: kind === 'next-class' ? 'startsAt' : '-startsAt', ...(kind === 'next-class' ? { limit: 1 } : { pagination: false }),
       ...(kind === 'next-class' ? { where: { startsAt: { greater_than_equal: new Date().toISOString() } } } : {}),
-    }).catch((error: unknown) => {
-      // Students without a batch have no classroom access yet.
-      if (portal === 'student' && error instanceof Forbidden) return { docs: [] }
-      throw error
     })
-    return Response.json(docs.map(({ id, title, startsAt, active, batch, student }) => ({
-      id, title, startsAt, active, privateLesson: Boolean(student) || !batch,
-    })), options)
+    return Response.json(classroomSummaries(docs), options)
   }
   if (kind === 'schedule') {
     const { docs } = await payload.find({

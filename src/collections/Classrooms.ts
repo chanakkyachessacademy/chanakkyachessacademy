@@ -104,13 +104,17 @@ export const Classrooms: CollectionConfig = {
       }
       if (role === 'coach') return { or: [batchAccess, { coach: { equals: id } }] }
       if (!ids.length) return false
-      if (role === 'student') return {
-        or: [batchAccess, { active: { equals: true }, students: { equals: id } }],
+      if (role === 'student') {
+        const {docs:batches}=await req.payload.find({collection:'batches',req,overrideAccess:true,depth:0,
+          pagination:false,where:{id:{in:ids}},select:{coaches:true}})
+        const coaches=batches.flatMap(b=>b.coaches??[]).map(c=>typeof c==='string'?c:c.id)
+        return {or:[batchAccess,{active:{equals:true},students:{equals:id},coach:{in:coaches}}]}
       }
       return batchAccess
     },
   },
   fields: [
+    { name: 'seriesId', type: 'text', maxLength: 64, admin: { hidden: true }, access: { update: () => false } },
     { name: 'title', type: 'text', required: true, maxLength: 120, access: { update: isAdminField } },
     { name: 'batch', type: 'relationship', relationTo: 'batches', index: true, access: { update: isAdminField } },
     { name: 'coach', type: 'relationship', relationTo: 'users', required: true, index: true, access: { update: isAdminField },
